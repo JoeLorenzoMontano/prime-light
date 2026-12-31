@@ -1,0 +1,17 @@
+Prime Light | pilot | 20 us drive with 100 ns rise and fall
+* Ground = common generator and scope return. Probe at OUT.
+* Rinternal represents the generator output. Do not add a second 50 ohms.
+* Calibrate to 1.1 V high into high impedance, 0 V low. 100 Hz repetition.
+Vgen src 0 PULSE(0 1.1 50u 100n 100n 19.9u 10m)
+Rinternal src jack 50
+Rseries jack out 60
+Rshunt out 0 11
+Rscope out 0 1Meg
+Cscope out 0 20p
+Rtest out a 10
+Ltest a b 1m
+Ctest b 0 100n
+.options reltol=1e-8 abstol=1e-15 vntol=1e-12
+.tran 0.2u 2.55m 0 50n
+.print tran v(out)
+.end

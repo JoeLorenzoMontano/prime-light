@@ -1,0 +1,8 @@
+noise_rms_relative_to_late_peak,trials,mean_matches,no_extras_all_matched
+0,100,10.0,100
+1e-07,100,10.0,100
+1e-06,100,10.0,100
+1e-05,100,10.0,100
+0.0001,100,10.0,100
+0.001,100,9.2,44
+0.01,100,1.35,0

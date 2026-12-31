@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The optical shell · Prime Light</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<header><a href="./" class="logo"><svg width="32" height="32" viewBox="0 0 34 34"><g stroke-width="3" stroke-linecap="round"><path stroke="#63edff" d="M2 15v5M7 10v14"/><path stroke="#8aa3ff" d="M12 4v24M17 10v14"/><path stroke="#cb9fff" d="M22 6v22M27 12v10"/><path stroke="#ffa1bf" d="M32 15v4"/></g></svg>Prime Light</a><nav><a href="./#paths">← Path test</a><a href="#method">The math</a><a href="#data">Data ↓</a></nav></header>
+<main>
+<div class="headline"><div><small>Experiment 05 &nbsp; / &nbsp; Simulated optics</small>
+<h1>The optical <em>shell</em></h1></div><button id="reset">↺ &nbsp; Reset</button></div>
+<p class="lead">Can one curved wave replace a list of prime numbers? Tune the drive and watch the simulated field cancel.</p>
+<section class="instrument">
+ <div class="upper">
+  <div class="shell"><div class="top"><small>01 &nbsp; Radial field</small><button id="pause">Ⅱ &nbsp; Pause</button></div>
+   <canvas id="rings" aria-label="Cross section of the shell. Gold and cyan show opposite signs of the y component of a transverse electric dipole."></canvas>
+   <div class="key"><span class="minus">−Eᵧ</span><i></i><span class="plus">+Eᵧ</span> <span id="samples"></span></div>
+  </div>
+  <div class="chain"><div class="top"><small>02 &nbsp; Field addition</small><span class="badge" id="condition"></span></div>
+   <canvas id="vectors" aria-label="Head to tail sum of complex readings. A short distance between the start and end means destructive interference."></canvas>
+   <div class="key"><span class="plus">● Start</span> <span class="minus">● End</span> <span id="power"></span></div>
+  </div>
+ </div>
+ <div class="strip">
+  <div class="tuning">
+   <button id="prev" aria-label="Previous local minimum">‹</button>
+   <div class="drive"><small>Drive t</small><output id="drive"></output></div>
+   <button id="nextmin" aria-label="Next local minimum">›</button>
+   <div class="range"><input id="t" aria-label="Drive coordinate t" type="range" min="10" max="100" step=".000001" value="14.134726"></div>
+   <button id="find">Nearest dip</button>
+  </div>
+  <div class="readings"><span id="wave"></span><span id="match"></span></div>
+ </div>
+ <div class="top line"><small>03 &nbsp; Received power · dB</small><label class="check"><input type="checkbox" id="truth" checked> Reference zeros</label></div>
+ <div id="graph"><canvas id="chart" aria-label="Received power plotted against drive t. Tap to select a frequency."></canvas></div>
+ <div class="key legend"><span class="plus">● Deep minimum</span><span class="ref">┊ Reference</span><span>– – Threshold</span><span id="count"></span></div>
+ <div class="stats" id="stats" aria-live="polite"></div>
+</section>
+<div class="presets"><strong>Try a test</strong><button id="coarse">8 layers</button><button id="fine">64 layers</button><button id="air">Free-space exit</button><button id="slip">Shift 0.05 rad</button><button id="higher">Higher band</button><button id="oneside">One side</button></div>
+<section class="setup">
+ <div class="selectors">
+ <label>Drive range<select id="band"><option value="10">10 – 100</option><option value="700">700 – 800</option></select></label>
+ <label>Virtual samples<select id="size"></select></label>
+ <label>Index profile<select id="layers"></select></label>
+ <label>Receiver<select id="read"><option value="taper">Alternating · tapered</option><option value="raw">Alternating · flat</option><option value="same">One side · tapered</option><option value="plain">One side · flat</option></select></label>
+ </div>
+ <div class="shift"><label for="phase">Phase error per doubling <output id="angle"></output></label><input id="phase" type="range" min="-0.1" max="0.1" value="0" step="0.001"><button id="cal">Zero phase error</button></div>
+ <label class="check boundary"><input type="checkbox" id="exit"> Let light escape into vacuum (layered models)</label><p id="context"></p>
+</section>
+<p class="note">Drag across the chart or step between minima. The dots show computed dips even when the line is too narrow to resolve on screen. The ring animation slows the field oscillation and uses false color. The vector diagram rescales to fit. The animation rotates phase at a fixed drive. Dips below −80 dB are clipped in the plot.</p>
+<div class="guide"><strong>What to watch</strong><p>Each line in the addition diagram is one virtual reading. When its orange endpoint meets the green start, almost no signal remains. Choose <b>8 layers</b>, then <b>64 layers</b>. Both models use the same 33 radial readings. Only the material profile changes.</p><p>Choose <b>Free-space exit</b> to let radiation leave the 64-layer shell. The 29 matches survive, but mean error rises from 0.0020 to 0.0077. Outer reflections matter even when the match count looks perfect.</p></div>
+<div id="method" class="sectionhead"><small>Field notes &nbsp; / &nbsp; What the experiment solves</small><h2>Where the logarithm comes from</h2></div>
+<div class="notes">
+<article>
+<h3>One material rule</h3>
+<p>Imagine a hollow sphere. Traveling outward from radius a to 2a, the refractive index drops from 2 to 1 according to n(r) = 2a/r. Light accumulates phase more slowly as it moves out. Each doubling of radius adds the same optical distance.</p>
+<div class="equation">∫<sub>a</sub><sup>r</sup> (2a / x) dx = 2a ln(r/a)</div>
+<p>The wave equation gives us an extra result. For one traveling dipole wave, the tangential field also shrinks as the inverse square root of radius. Both effects come from the same profile.</p>
+<div class="equation">F(q) = q<sup>−½</sup> exp(−i t ln q) &nbsp; · &nbsp; q = r/a</div>
+<p>The speed of light sets the physical scale. With a fixed shell, changing the vacuum wavelength changes the drive. We chose 1,550 nm at t = 750, so a ≈ 92.51 μm. The lower band would span a much wider range of wavelengths. The model assumes a lossless material with no dispersion.</p>
+</article>
+<article>
+<h3>Reuse a single radial span</h3>
+<p>A direct reading at every radius a, 2a, …, 64a would demand a 64:1 index range. The ideal field has a useful symmetry. Scale factors multiply.</p>
+<div class="equation">F(12) = F(2)³ F(1.5)</div>
+<p>So 33 evenly spaced complex readings between a and 2a, including the endpoints, can synthesize 64 virtual samples. The code uses n = 2ᵏq with 1 ≤ q &lt; 2. The same rule works at larger sizes.</p>
+<p>This folding step is digital. It needs a common phase reference, and the endpoint error repeats k times. For a layered shell we apply the same reconstruction to imperfect fields and score the result.</p>
+</article>
+<article>
+<h3>Two ways to combine the light</h3>
+<p>Imagine identical y-oriented detectors at +a, −2a, +3a, −4a along the x axis. A transverse electric dipole reverses its y direction across the center. This gives the alternating signs. In the folded simulation we apply those signs digitally. “One side” keeps every sign positive.</p>
+<p>The tapered receiver gradually reduces the outer half of the virtual readings to zero. The flat receiver keeps full weight. Try switching between them with the same material.</p>
+<div class="equation">η(s) = (1 − 2<sup>1−s</sup>) ζ(s) &nbsp; · &nbsp; s = ½ + it</div>
+<p>With infinitely many alternating readings the sum equals η. On this line the factor multiplying ζ cannot vanish. A finite receiver gives approximate dips. The one-sided sum has no such ordinary convergence here, even when a finite tapered scan works very well.</p>
+</article>
+<article>
+<h3>What happens if we close the shell?</h3>
+<p>With perfect conducting walls at a and 2a, the tangential electric field must vanish at both ends. The two traveling waves form standing waves with regularly spaced values of t for this dipole family.</p>
+<div class="equation">tⱼ = jπ / ln 2 &nbsp; · &nbsp; Δt ≈ 4.5324</div>
+<svg id="comb" viewBox="0 0 380 112" role="img" aria-label="Closed shell levels and reference zeros between 10 and 60"></svg>
+<p>Those levels miss the varying gaps of the zeros. This design explains how a driven field can generate the terms in a sum. The question of a system whose natural frequencies themselves equal the zeros remains open.</p>
+</article>
+</div>
+<details><summary>Derive the field from Maxwell’s equations</summary>
+<p>Use an isotropic nonmagnetic shell, relative permittivity (2a/r)², and time convention exp(+iωτ). Set the angular field to ẑ × r̂ and the radial factor to F. For this transverse electric dipole, ℓ = 1. Write U = qF, K = 2aω/c = 4πa/λ₀. The separated equation becomes</p>
+<div class="equation">U″(q) + [(K² − 2) / q²] U(q) = 0.</div>
+<p>Substituting U = qᵝ gives β(β − 1) + K² − 2 = 0. For K &gt; 3/2 the two roots are ½ ± it, where t = √(K² − 9/4). Divide by q and choose the outward branch to get F. The exponent ½ is a consequence of this geometry and field component. It supplies no independent proof about where zeta zeros lie.</p>
+<p>For the layered version we freeze the refractive index at each layer midpoint. The exact basis in each layer is exp(±ibq)(1 ± i/(bq)) with b = K/q<sub>mid</sub>. We propagate U and U′ continuously inward with an ideal matched continuation at the outer surface, U′/U = (½ − it)/2. We divide all fields by the inner reading. With a free-space exit instead, match U and U′ to the outgoing dipole wave exp(−iKq/2)(1 − 2i/(Kq)) at q = 2. This permits reflections from the transition. Near-field probes still have no loading in either model.</p>
+</details>
+<details><summary>How the scan is scored</summary>
+<p>The calculation has no prime list or zero heights as inputs. At every step of 0.01 in t it sums the signed complex readings and squares the magnitude, referenced to the first tap. This is a relative signal, not optical power gain. The tapered weight is ½[1 + cos(π max(0, 2n/N − 1))].</p>
+<p>We refine every interior grid minimum with 43 ternary-search iterations. Dips with power below 0.01 (−20 dB) count as candidates. In increasing order, a dip matches the nearest unused reference within ±0.05 in t. The references here are separated by more than twice the tolerance. The errors summarize matched dips only. Extra dips and missed zeros count separately. No reference is used to move or find the dips.</p>
+<p>These are numerical comparisons against known data, not measurements. The scan step, detection threshold and assumed medium all matter. The 700–800 band uses more virtual probes. A successful run does not guarantee that a fixed number will keep working at higher frequencies.</p></details>
+<p><a href="ringdown.html">Continue to the ringdown lab · Can the geometry select its own frequencies? →</a></p><div id="data" class="sectionhead"><small>Test bench &nbsp; / &nbsp; Repeatability</small><h2>How precise must the phase be?</h2></div>
+<div class="notes tests"><article>
+<p>For each trial we perturbed each normalized probe phase independently, including the endpoint used for folding. Each offset stayed fixed across the entire lower band. A perfect trial matched all 29 zeros without an extra deep dip.</p>
+<div id="noise"></div>
+<p>Each bar covers 2,000 runs with 64 virtual samples and a smooth shell. We used fixed Gaussian offsets per probe and a parabolic fit to each sampled minimum. Error sizes are standard deviations. The slider above tests a different failure, one systematic phase error per doubling.</p>
+</article><article>
+<h3>Reproduce the experiment</h3>
+<p>The browser runs your sweep locally. The Python version independently computes the layer transfer and uses mpmath for the reference zeros. Run the full comparison with Python 3, NumPy and mpmath.</p>
+<code>python shell.py --full</code>
+<p>Use the scale test for a larger batch on your own CPU. Each worker runs a separate group of phase perturbations.</p>
+<code>python shell.py --trials 2000 --workers 4</code>
+<div class="files"><a href="data/shell.py" download>Python runner ↓</a><a href="data/summary.csv" download>Results ↓</a><a href="data/exits.csv" download>Free-space exit ↓</a><a href="data/dips.csv" download>All dips ↓</a><a href="data/phase_batch.csv" download>Phase trials ↓</a><a href="data/reference.csv" download>References ↓</a></div></article></div>
+<details><summary>Sources and related optics</summary>
+<p><a href="https://pure-oai.bham.ac.uk/ws/files/180500740/PhysRevA.105.033522.pdf">Sztranyovszky, Langbein &amp; Muljarov (2022), Eq. 11</a> gives the radial Maxwell equation. We substituted the inverse-radius profile, selected the dipole and developed the folding test here.</p>
+<p><a href="https://dlmf.nist.gov/25.2.E3">NIST DLMF, Eq. 25.2.3</a> gives the alternating representation of ζ. <a href="https://arxiv.org/abs/2408.01095">Yu, Piao &amp; Park (2024)</a> studied optical scattering with logarithmically spaced elements. Here the material profile generates the phase at uniformly spaced radii. No novelty claim is implied.</p>
+</details>
+<footer><a href="./">← Back to Prime Light</a><a href="ringdown.html">Ringdown lab →</a></footer>
+</main>
+<script src="field.js"></script><script src="truth.js"></script><script src="shell.js"></script>
+</body></html>
