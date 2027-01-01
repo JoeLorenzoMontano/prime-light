@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime Light · The hidden primes</title>
+<style>
+:root{color-scheme:dark;--ink:#f1f6ff;--dim:#b1c1d9;--line:#2a3b55;--mint:#78efd1;--sun:#ffc082;--iris:#c4adff;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 94% 0,#193850,transparent 64%) top/100% 800px no-repeat,#08101e;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}main,nav,footer{width:min(1030px,91%);margin:auto}nav,footer,.line,.buttons{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav,footer{font-size:14px;padding:21px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:48px;color:var(--dim)}nav a{font-weight:680;color:var(--ink);text-decoration:none}nav a:last-child,a{color:var(--mint)}a{text-underline-offset:4px}nav svg{vertical-align:middle;margin-right:9px}header{padding:40px 0 20px}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.04em;line-height:1.08}h1{font-size:clamp(40px,6.5vw,72px);margin:13px 0 18px}h2{font-size:clamp(27px,4vw,41px);margin:8px 0 16px}h3{font-size:21px;margin-bottom:9px}p{max-width:830px;color:var(--dim);margin:10px 0}header p{font-size:clamp(17px,2vw,20px)}.tag,.tiny{font:650 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mint)}.tiny{color:var(--dim);letter-spacing:.065em}.surface,.pane{border-radius:20px;border:1px solid var(--line);background:linear-gradient(130deg,#12253b,#0f1a2b);padding:clamp(15px,2.5vw,28px)}.pane{border-radius:15px;background:#0a1525;padding:18px}.space{margin:50px 0 18px}.two,.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stats{grid-template-columns:repeat(3,1fr);margin:20px 0}.small,.insight{font-size:14px;color:var(--dim)}.insight{margin:17px 0 0;border-radius:12px;padding:14px 16px;background:#142d42;color:#d8eaf8;max-width:none}.buttons{justify-content:flex-start;gap:8px;margin-top:12px}button,input{font:inherit;accent-color:var(--mint)}button{border:1px solid #41607c;border-radius:11px;background:#1b3148;color:var(--ink);font-size:14px;padding:10px 14px;cursor:pointer;font-weight:630}button.primary{color:#062a27;background:var(--mint);border-color:var(--mint)}button:hover{border-color:var(--mint)}button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}input[type=range]{width:100%;margin:14px 0;display:block}.big,output{font-family:var(--mono);font-variant-numeric:tabular-nums}.big{font-size:clamp(21px,3vw,34px);font-weight:620;line-height:1.3;letter-spacing:-.05em}.mint{color:var(--mint)}.sun{color:var(--sun)}.iris{color:var(--iris)}.rail{background:#263955;height:9px;border-radius:10px;overflow:hidden;margin:8px 0 17px}.rail i{height:100%;display:block;background:var(--iris)}.plot{display:grid;grid-template-columns:repeat(13,1fr);gap:7px;margin:16px 0 2px}.col{text-align:center;font:13px var(--mono);min-width:0;color:var(--dim)}.rod{height:118px;background:#0b182a;border:1px solid #263952;border-radius:8px;display:flex;align-items:end;overflow:hidden;margin:7px 0}.rod i{display:block;width:100%;background:linear-gradient(#84f4dd,#2d968f);border-radius:6px 6px 0 0}.off i{background:#364661}.toggle{border:1px solid var(--iris);background:#201b3b;border-radius:9px;color:var(--ink)}.toggle .rod{border-color:var(--iris)}.change .rod i{background:var(--sun)}.statbox{border-left:2px solid var(--line);padding-left:15px}.statbox:first-child{border-color:var(--mint)}.top{margin-top:20px}.rule{border-top:1px solid var(--line);margin-top:19px;padding-top:17px}.numbers{font:14px var(--mono);color:var(--mint);overflow-wrap:anywhere}details{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:630;color:var(--mint)}strong{color:#eff7fc}table{border-collapse:collapse;width:100%;text-align:right;font:15px var(--mono)}td,th{padding:11px 5px;border-bottom:1px solid var(--line)}th{font:600 13px system-ui,Arial,sans-serif;color:var(--dim)}td:first-child,th:first-child{text-align:left}td:first-child{font:600 15px system-ui,Arial,sans-serif}#status{min-height:3.1em}#that{font-size:17px}
+@media(max-width:720px){.two{grid-template-columns:minmax(0,1fr);gap:12px}.space{margin-top:35px}.surface,.pane{padding:15px;border-radius:15px}.buttons{gap:7px}button{font-size:13px;padding:9px 11px}header{padding-top:26px}.stats{gap:6px}.tag,.tiny{font-size:11px}.statbox{padding-left:8px}.rod{height:96px}.plot{gap:3px}.col{font-size:10px}.offset{display:none}.tiny{letter-spacing:.035em}td,th,td:first-child{font-size:13px}.insight{padding:12px}.small{font-size:13px}nav{padding:17px 0}}
+@supports not (aspect-ratio:1 / 1){.buttons button{margin:3px 5px 3px 0}.rod{align-items:flex-end}}
+.dots{display:grid;grid-template-columns:repeat(35,minmax(0,1fr));gap:5px;padding:8px 1px}.dots i{background:#293e55;display:flex;border-radius:50%;align-items:center;justify-content:center;color:var(--sun);font:bold 15px Arial;font-style:normal;aspect-ratio:1/1;height:auto}.dots i.yes{background:var(--mint)}.dots .marked{outline:1px solid var(--sun);outline-offset:1px}#limit{scroll-margin:16px}@supports not (aspect-ratio:1 / 1){.dots i{height:18px}}@media(max-width:720px){.dots{grid-template-columns:repeat(12,minmax(0,1fr));gap:7px}.dots i{max-width:26px}}
+</style></head><body>
+<nav><a href="index.html"><svg width="34" height="20" viewBox="0 0 34 20"><path stroke="#78efd1" stroke-width="2" fill="none" d="M0 10H7L11 1L17 19L23 1L27 10H34"/></svg>Prime Light</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/groups">Study &amp; code</a></nav>
+<main>
+<header><div class="tag">Prime reconstruction &nbsp; / &nbsp; Simulated ring</div><h1>The hidden primes</h1>
+<p>We asked a wave about 13 numbers at once. Its answer was a weighted total. By sliding the group along, we recovered every prime from 30,001 to 60,000.</p></header>
+<section class="surface">
+<div class="line"><div class="tag">01 &nbsp; / &nbsp; Pick a group</div><button id="example">Next missed prime</button></div>
+<div class="line top"><label for="index">Center number</label><output class="big" id="center"></output></div>
+<input type="range" id="index" min="0" max="7807" step="1">
+<div class="line tiny"><span id="left"></span><span>Step of 60</span><span id="right"></span></div>
+<div id="bars" class="plot"></div>
+<p class="small">The upper numbers are weights. <span class="mint">Teal bars</span> contribute their weights. Gray bars contribute zero. The highlighted column is the center.</p>
+<div class="stats" aria-live="polite">
+<div class="statbox"><div class="tiny">Wave score</div><div class="big mint" id="measured"></div></div>
+<div class="statbox"><div class="tiny">Rounded</div><div class="big" id="rounded"></div></div>
+<div class="statbox"><div class="tiny">Your total</div><div class="big" id="proposed"></div></div>
+</div>
+<div class="buttons"><button id="flip" class="primary">Flip the center</button><button id="restore">Restore</button></div>
+<p class="insight" id="status" aria-live="polite"></p>
+<details><summary>Which numbers are in this group?</summary><div id="details" class="numbers top"></div>
+<p>The signal uses 16 families of frequencies from a simulated ring with 60 positions. Numbers in the same group have the same remainder on division by 60. We remove estimated contributions from prime powers before rounding.</p></details>
+</section>
+<section class="space"><div class="tag">02 &nbsp; / &nbsp; See the possibilities shrink</div><h2>Which prime pattern fits?</h2>
+<p>The first twelve numbers can start in 4,096 possible prime or composite patterns. Each new total determines the next answer, because the last weight is one. If the answer would be anything other than zero or one, that starting pattern is impossible.</p></section>
+<section class="surface">
+<div class="line"><label for="rows">Overlapping totals used</label><output id="used"></output></div>
+<input id="rows" type="range" min="0" max="488" step="1" value="1">
+<div class="line"><div><div class="tiny">Possible starting patterns</div><output id="remaining" class="big mint"></output></div><button id="solve">Find the unique fit</button></div>
+<div class="rail"><i id="fraction"></i></div>
+<p id="progress" class="small"></p><div class="buttons"><button id="start">Start over</button><button id="step">Use one more total</button></div>
+<p class="insight">This is a live calculation using the recorded wave totals for the selected remainder. The search receives no starting prime labels. Each of the 16 remainder classes had exactly one consistent solution.</p>
+</section>
+<section id="limit" class="space">
+<div class="tag">03 &nbsp; / &nbsp; The exact limit</div><h2>Can one more reading settle it?</h2>
+<p>Start at 24,007 and count by 60. Two different patterns give the same 22 totals for the first 34 numbers. Try adding number 35. This example uses exact totals computed from known primes, separate from the simulation.</p>
+<div class="surface">
+<div class="line"><div class="tag" id="slotcount"></div><button class="primary" id="extend">Add the 23rd total</button></div>
+<div class="small top">Actual prime pattern</div><div class="dots" id="real"></div>
+<div class="small top">Alternative pattern</div><div class="dots" id="alt"></div>
+<p class="small">Each dot represents one number. Filled dots are labeled prime. The outlines highlight disagreements.</p>
+<p class="insight" aria-live="polite" id="verdict"></p>
+<details><summary>Why exactly 35?</summary>
+<p>Every seventh number is a multiple of 7. Above 7, that slot has to be composite. We checked every possible difference between two starting patterns. By position 35, any difference that still fits the totals would force at least one of those multiples to be prime.</p>
+<p>So for these 13 weights, 23 exact totals always tell us the 35 answers. This particular starting point shows why fewer readings can fail. <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/groups/UNIQUE.md">See the proof and its limits</a>.</p></details>
+</div></section>
+<section class="space"><div class="tag">04 &nbsp; / &nbsp; Checks</div><h2>How much did grouping help?</h2>
+<p>There were 8,000 eligible numbers. We ruled out the other 22,000 up front because they were divisible by 2, 3 or 5. A separate sieve supplied the answers after reconstruction.</p></section>
+<section class="two">
+<div class="pane"><table><thead><tr><th>Method</th><th>Errors</th></tr></thead>
+<tbody><tr><td>Overlapping totals</td><td class="mint">0</td></tr><tr><td>One number at a time</td><td>1,599</td></tr><tr><td>Earlier wave method</td><td>1,695</td></tr><tr><td>Randomized phases</td><td>3,641</td></tr></tbody></table>
+<p class="small">Both simulated sampling grids recovered all 2,812 primes and correctly rejected 5,188 other candidates.</p></div>
+<div class="pane"><h3>How close to a mistake?</h3><p>Each total has to be less than 0.5 away from the right integer. Across all 8,000 centers the largest error was 0.3784.</p>
+<div class="line tiny rule"><span>Worst error</span><span>Limit 0.5</span></div><div class="rail"><i style="width:75.67%"></i></div>
+<p class="small">Only the 7,808 groups contained entirely inside the test range were used to find the prime pattern. Each class supplies 488 equations for 500 numbers.</p></div></section>
+<section class="space"><div class="tag">05 &nbsp; / &nbsp; What it means</div><h2>The prime information is in the wave</h2>
+<p>In a separate test, 6,147 ordinary Riemann zero heights sufficed to reconstruct the primes through 4,600. The larger test used additional families of zeros. In both, the mathematics used to construct the signal already has a known link to primes.</p>
+<p>We have a draft argument that a progressively smaller fraction of the target number can suffice as a frequency cutoff for sufficiently large targets. It assumes a complete list of precise complex zeros in that band. The exact range of validity and practical cost remain open questions.</p>
+<p><strong>The experiment tests recovery of encoded information.</strong> It does not establish where the next prime must occur independently of the spectrum or prove the Riemann hypothesis.</p>
+</section></main>
+<footer><span>Prime Light &nbsp; / &nbsp; Reproducible simulation</span><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/groups">Read the proof drafts</a></footer>
+<script src="studies/groups/viewer.js"></script>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const weights=[1,4,10,19,29,37,40,37,29,19,10,4,1];
+const map=new Map(readings.map(r=>[r[0],r]));
+const options=readings.filter(r=>map.has(r[0]-360)&&map.has(r[0]+360));
+const cache=new Map();
+let flip=false,counts=[];
+function sequence(res){
+ if(cache.has(res))return cache.get(res);
+ const seq=readings.filter(r=>r[0]%60===res);
+ let states=Array.from({length:4096},(_,s)=>s);
+ const partial=states.map(s=>weights.slice(0,12).reduce((a,w,i)=>a+w*((s>>(11-i))&1),0));
+ const cnt=[states.length];
+ for(const row of seq.slice(6,-6)){
+  let next=[];
+  for(let s of states){let b=Math.round(row[2])-partial[s];if(b===0||b===1)next.push(((s*2)+b)&4095)}
+  states=next;cnt.push(states.length)
+ }
+ cache.set(res,cnt);return cnt
+}
+function track(){
+ const t=+$('rows').value,count=counts[t];
+ $('used').textContent=t+' / 488';$('remaining').textContent=fmt(count);
+ $('fraction').style.width=100*count/4096+'%';
+ $('progress').textContent='Remainder '+options[+$('index').value][0]%60+' modulo 60. '+(count===1?'One sequence remains. The remaining totals extend and check it.':fmt(4096-count)+' patterns ruled out so far.');
+}
+function draw(){
+ const [n,b,est,single]=options[+$('index').value];
+ $('center').textContent=fmt(n);$('left').textContent=fmt(n-360);$('right').textContent=fmt(n+360);
+ let sum=0,tiles='',names=[];
+ for(let j=0;j<13;j++){
+  const [k,v]=map.get(n+(j-6)*60),w=weights[j],on=j===6&&flip?1-v:v;
+  sum+=on*w;
+  const label=fmt(k)+(on?' adds '+w:' adds 0');
+  names.push(label);
+  tiles+='<div class="col '+(on?'':'off ')+(j===6?'toggle ':'')+(j===6&&flip?'change':'')+'" title="'+label+'">'+w+'<div class="rod"><i style="height:'+(on?Math.max(6,2.5*w):5)+'%"></i></div>'+(on?'1':'0')+'</div>'
+ }
+ $('details').textContent=names.join('   ·   ');$('bars').innerHTML=tiles;
+ $('measured').textContent=est.toFixed(2);$('rounded').textContent=Math.round(est);$('proposed').textContent=sum;
+ $('proposed').style.color=flip?'var(--sun)':'var(--mint)';
+ $('flip').textContent=flip?'Undo flip':'Flip the center';
+ const mismatch=(single>.5)!==Boolean(b);
+ $('status').textContent=flip?'Flipping just this position changes the total by 40. Check the neighboring groups and this change would also affect their totals.':fmt(n)+(b?' is prime. ':' is composite. ')+'Its individual score was '+single.toFixed(3)+', '+(mismatch?'on the wrong side of':'consistent with')+' the 0.5 cutoff for its true label. The group total fits.';
+ counts=sequence(n%60);track()
+}
+$('index').max=options.length-1;$('index').value=options.findIndex(r=>r[0]===40529);
+$('index').oninput=()=>{flip=false;draw()};
+$('example').onclick=()=>{let i=+$('index').value;do{i=(i+1)%options.length}while(!(options[i][1]&&options[i][3]<=.5));$('index').value=i;flip=false;draw()};
+$('flip').onclick=()=>{flip=!flip;draw()};$('restore').onclick=()=>{flip=false;draw()};
+$('rows').oninput=track;$('solve').onclick=()=>{$('rows').value=counts.indexOf(1);track()};
+$('step').onclick=()=>{$('rows').value=Math.min(488,1+Number($('rows').value));track()};
+$('start').onclick=()=>{$('rows').value=0;track()};draw()
+function primeAt(i){
+ const n=24007+60*i;
+ for(let p=2;p*p<=n;p++)if(n%p===0)return 0;
+ return 1
+}
+const realBits=Array.from({length:35},(_,i)=>primeAt(i));
+const altBits=realBits.slice(0,34).map((b,i)=>b-Number(i%5===4)+Number(i%5===2));
+const sumAt=(bits,s)=>weights.reduce((a,w,j)=>a+w*bits[s+j],0);
+let extended=false;
+function showLimit(){
+ const len=extended?35:34;
+ $('slotcount').textContent=len+' numbers   /   '+(len-12)+' totals';
+ $('extend').textContent=extended?'Remove the last total':'Add the 23rd total';
+ for(let [k,bits] of [['real',realBits],['alt',altBits]]){
+  let html='';
+  for(let i=0;i<len;i++){
+   const s=bits[i],label=fmt(24007+60*i)+(s===1?' marked prime':s===0?' marked composite':' no possible value');
+   html+='<i title="'+label+'" aria-label="'+label+'" class="'+(s===1?'yes ':'')+(realBits[i]!==altBits[i]?'marked':'')+'">'+(s===undefined?'×':'')+'</i>'
+  }
+  $(k).innerHTML=html
+ }
+ const a=sumAt(altBits.concat(0),22),v=sumAt(realBits,22);
+ $('verdict').textContent=extended?'The 23rd total is '+v+'. The alternative can only make '+a+' or '+(a+1)+'. It would need a value of −1 at 26,047, which is impossible. Only the actual pattern survives.':'Both patterns fit every reading so far. The first total is '+sumAt(realBits,0)+' and the 22nd is '+sumAt(realBits,21)+'. Thirteen positions disagree.'
+}
+$('extend').onclick=()=>{extended=!extended;showLimit()};showLimit()
+</script></body></html>

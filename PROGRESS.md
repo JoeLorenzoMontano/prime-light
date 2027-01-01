@@ -6,6 +6,14 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · How 23 readings pin down 35 answers
+
+[An exact result for two filters](studies/groups/UNIQUE.md) grew out of the simulation. For a progression in steps of 60 starting above 7, 23 overlapping totals with our 13 weights always identify the 35 prime indicators uniquely among all binary assignments. The example starting at 24,007 proves that 22 totals can be insufficient. The proof uses an exhaustive integer recurrence and a forced composite every seventh position. [Try the last reading](groups.html#limit).
+
+In the [numerical test](studies/groups/README.md), 7,808 interior totals recovered all 2,812 primes among 8,000 candidates from 30,001 to 60,000. The corresponding point method made 1,599 errors. A separate check using only ordinary zeta heights recovered every label through 4,600. Three of eight noisy paired replays missed the last label. A guarded single reading avoided those errors.
+
+The [sequential proof draft](studies/groups/ONESIDED.md) considers a different, asymptotic question about the necessary input data. It gives a sufficient height of $32768 N/\log N$ for sufficiently large $N$ given the full complex zeros in the band. The numerical experiments cannot validate this asymptotic threshold. The results concern recovery of prime information encoded in the spectrum. Their originality needs review.
+
 ## Update · When both readings agree on a mistake
 
 A two-dimensional scan found 6,147 reference zeros through height 6,500 in each clean run. The independent reference entered only at scoring. With 0.01% gain errors the original two-weight rule accepted 25 extra edge readings in eight trials. Changing the log spacing and weight contrast removed all 25 at the original tolerance and retained every reference match. Stronger independent noise reversed the advantage on missed references.

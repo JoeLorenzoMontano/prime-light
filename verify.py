@@ -114,6 +114,7 @@ def main():
     print(run('studies/ring', 'verify.py').strip())
     print(run('studies/echo', 'verify.py').strip())
     print(run('studies/echo/blind', 'verify.py').strip())
+    print(run('studies/groups', 'verify.py').strip())
     print('All checks passed')
 
 

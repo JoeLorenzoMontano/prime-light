@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[How many readings force a prime pattern?](studies/groups/UNIQUE.md)** · For our 13 weights, 23 exact overlapping totals always determine 35 prime indicators in steps of 60 above 7. With 22 totals a real example has two answers. In a separate simulation, grouping recovered all 2,812 primes from 30,001 to 60,000. [Try the example](groups.html#limit) · [Read the study](studies/groups/README.md) · [Review the asymptotic argument](studies/groups/ONESIDED.md).
+
 **[Can two readings be wrong?](studies/echo/blind/README.md)** · A blind search found 6,147 reference zeros. Revised time settings increased the minimum distance between the filters’ own zeros by more than 66 times through height 6,500. In noisy tests, a simple check on the original settings could work as well with one mix as with two. [Explore the tradeoff](blind.html) · [Inspect the bound](studies/echo/blind/SEPARATION.md).
 
 **[One pulse, five time scales](studies/echo/README.md)** · The way we combine readings can add zeros. For a symmetric source filter that cancels two background terms and adds no zeros anywhere on the closed strip, we derived a minimum of five time scales. Switching from three to five removed 310 edge crossings and kept 1,000 reference matches in simulation. [Try the single sensor](echo.html) · [Check the proof](studies/echo/PROOF.md).
@@ -32,6 +34,7 @@ Visit [the local lab](http://127.0.0.1:8000/). Start with [the hidden radius](ht
 
 | Experiment | What to try |
 | --- | --- |
+| [Prime groups](groups.html) | Change one prime label, solve overlapping totals and see why the 23rd reading matters. |
 | [Blind test](blind.html) | Change the agreement tolerance, noise model and sensor positions. |
 | [Single sensor](echo.html) | Change sensor position, compare three and five time scales and test the size of a simulated ring. |
 | [Ring lab](ring.html) | Compare two probe arrangements, explore a collision forecast and test noise controls. |

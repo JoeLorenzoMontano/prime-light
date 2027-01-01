@@ -1,0 +1,15 @@
+group,method,candidates,primes,false_positives,missed,errors
+forty,path,8000,2812,0,0,0
+forty,grid_b,8000,2812,0,0,0
+forty,point,8000,2812,601,998,1599
+forty,hann,8000,2812,172,1523,1695
+forty,scrambled,8000,2812,1817,1824,3641
+forty,none,8000,2812,0,2812,2812
+forty,all,8000,2812,5188,0,5188
+six,path,5334,1888,0,0,0
+six,grid_b,5334,1888,0,0,0
+six,point,5334,1888,381,533,914
+six,hann,5334,1888,66,1030,1096
+six,scrambled,5334,1888,1228,1214,2442
+six,none,5334,1888,0,1888,1888
+six,all,5334,1888,3446,0,3446

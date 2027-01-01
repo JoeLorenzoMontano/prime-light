@@ -1,0 +1,3 @@
+group,heights,early_errors,start,stop,primes,max_error,wrong_inner_totals,solutions,wrong_labels
+forty,6147,0,1201,4600,426,0.12090947810703057,0,1,0
+six,6147,0,1201,3800,332,0.16259863633860938,0,1,0
