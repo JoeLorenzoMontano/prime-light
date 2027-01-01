@@ -1,10 +1,20 @@
 # What can a ringing wave tell us about its container?
 
-**Research update · December 31, 2026** · [Run the lab](README.md#explore-in-a-browser) · [Repeat the checks](README.md#reproduce-the-experiments)
+**Research update · January 1, 2027** · [Run the lab](README.md#explore-in-a-browser) · [Repeat the checks](README.md#reproduce-the-experiments)
 
 Eight frequencies led us back to a nearly circular wall and a wave speed almost proportional to height. Those assumptions gave good predictions for more tones. **The same eight numbers also fit other walls and speeds.** The next question is which extra measurements would let us tell them apart.
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
+
+## Update · Six consecutive primes with the same wave reading
+
+[Try both examples](occupancy.html) · [Counts, scope and reproduction](studies/triangles/occupancy/README.md) · [Verify all 421 integers](studies/triangles/occupancy/verify_six.py) · [Geometry](studies/triangles/occupancy/MATH.md) · [Lean](studies/triangles/lean/README.md)
+
+A targeted search found six consecutive ordinary primes of the form $1035591569467^2+12j^2$ for $j=1,\ldots,6$. The gaps are 36, 60, 84, 108 and 132. This attains the upper bound of six on a straight line of repeated shortest steps above 7 and the lower bound of 420 for the span of six such points. All six signed readings equal 2,071,183,138,934. We have verified existence. Historical priority and the smallest possible starting number remain open.
+
+In a separate scan with starting prime between 1 and 100 trillion and first gap up to 600, a forecast recorded before counting predicted 416,993 three-prime starts. We counted 416,201. Intervening eligible primes reduce that number to 15,848 consecutive triples. Screening divisors through 31 removed 99.84% of the average log score gain over a linear comparison. We have no general next-prime rule.
+
+[Two-scale follow-up](studies/triangles/occupancy/SCALE.md) · Across all three ranges, one of 74 six-point lines shrank to a pair of prime grid neighbors. The next question is how often that construction works when starting with fresh smaller pairs.
 
 ## Update · Can we predict the next angle?
 

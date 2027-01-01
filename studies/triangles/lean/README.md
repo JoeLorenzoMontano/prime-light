@@ -43,3 +43,19 @@ See also [the separate Lean proof for the three-mode and 81-mode signs](CANCELLA
 ## Lattice steps
 
 Run `lean -DwarningAsError=true studies/triangles/lean/LatticeShells.lean` from the repository root. [LatticeShells.lean](LatticeShells.lean) uses Lean 4.19 and Std. It verifies separation, residue restrictions, the six shortest displacements, the corresponding trace changes, the +24 second difference for identical shortest steps and the existence of a multiple of 7 among seven consecutive positions on such a line. The standard axiom reports list only `propext`, `Quot.sound` and `Classical.choice` across these checks. The analytic estimate and short-gap argument are in the separate [mathematical note](../angles/GEOMETRY.md).
+
+## Six-point runs and contraction
+
+Each new file is independent and uses Lean 4.19.0 and Std. Run the commands below from this folder.
+
+```sh
+lean -DwarningAsError=true Occupancy.lean
+lean -DwarningAsError=true Witness.lean
+lean -DwarningAsError=true Scale.lean
+```
+
+* [Occupancy.lean](Occupancy.lean) checks local divisibility at 5, 7 and 11, the gap relations, and the complete counts of surviving residues up to seven positions at 7. In particular six survive exactly when $s=0$ and $g=6$ modulo 7.
+* [Witness.lean](Witness.lean) uses the forced congruences and the quadratic position equations to verify the mirror pattern modulo 42, the multiples of 49 on each side, and the minimum straight span of 420. It checks the arithmetic of both explicit examples.
+* [Scale.lean](Scale.lean) checks coordinate contraction from the two projections and the eight-position residue table modulo 13.
+
+These files cover the stated integer arithmetic. The [Lucas certificate](../occupancy/verify_six.py) independently proves primality and excludes all other primes in the 421-integer interval. [witness.py](../occupancy/witness.py) checks the finite case for turns. [scale.py](../occupancy/scale.py) checks the two-scale example. The [mathematical note](../occupancy/MATH.md) distinguishes these results from conjectural counts.

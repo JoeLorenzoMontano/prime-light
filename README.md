@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[Six in a line](occupancy.html)** · Six consecutive ordinary primes share a signed four-wave count. They reach the longest straight run and shortest six-point span for the shortest triangular-grid step. Explore a separate test through 100 trillion and see what happens when the grid shrinks by a factor of seven. [Research](studies/triangles/occupancy/README.md) · [Primality certificate](studies/triangles/occupancy/verify_six.py) · [Two scales](studies/triangles/occupancy/SCALE.md) · [Lean checks](studies/triangles/lean/README.md).
+
 **[The +24 rule](angles.html)** · Follow prime points on a triangular grid. Test the next gap, explore 1,533 real attempts and compare shuffled angles with composite controls. [Held-out results](studies/triangles/angles/README.md) · [Geometry and limits](studies/triangles/angles/GEOMETRY.md) · [Lean verification](studies/triangles/lean/LatticeShells.lean).
 
 **[A prime and its square](residues.html)** · Choose a prime, see its triangle and predict the signed wave count at its square. [All 483 squares checked](studies/triangles/trace/README.md) · [Matched primes and composites](studies/triangles/controls/README.md) · [Bound for every fixed phase period](studies/triangles/periods/UNIVERSAL.md) · [Lean cancellation proof](studies/triangles/lean/CANCELLATION.md).

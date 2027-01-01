@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e19">
+<title>Prime Light · Six in a line</title>
+<meta name="description" content="Explore six prime points on a triangular grid. See their increasing gaps and test a prediction made before counting up to 100 trillion.">
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="occupancy.css">
+</head>
+<body>
+<header class="bar wrap">
+<a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
+<nav><a href="#line">The six</a><a href="#sieve">Why 7?</a><a href="#forecast">Forecast test</a></nav>
+<a class="outline" href="index.html#labs">All labs ↗</a>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript to explore the prime points and the forecasts.</noscript>
+<section id="line" class="pairing">
+<div>
+<div class="kicker"><i></i>Prime geometry · 02</div>
+<h1>Six in <em>a line</em></h1>
+<p>The six primes in our first example sit at equal intervals on a triangular grid. On the number line each gap grows by 24. No other prime falls between them.</p>
+<p>For this shortest grid step, six is the longest straight run of primes above 7. These six also span the smallest possible distance of <strong>420</strong>.</p>
+<div class="controls examples"><button data-example="0" aria-pressed="true">All primes</button><button data-example="1" aria-pressed="false">Filtered sequence</button></div>
+<p class="small" id="explain"></p>
+<div class="waveRead">Signed wave count shared by all six <strong id="wave"></strong></div>
+<div class="runhead"><span>Prime in the sequence</span><span>Gap</span><span>Mod 42</span></div>
+<div id="primeList" role="group" aria-label="Choose one of the six primes"></div>
+</div>
+<div class="viz">
+<div class="controlrow"><span class="tag">Point <b id="which">3 / 6</b></span>
+<div class="controls"><button id="prev" aria-label="Previous point">←</button><button id="next" aria-label="Next point">→</button></div></div>
+<canvas width="1160" height="746" id="diagram" role="img" aria-label="Grid points connected to their corresponding integers"></canvas>
+<output id="pointValue"></output><div class="controlrow primeDetail"><span>Offset <b id="offset"></b></span><span>Remainder <b id="rem"></b></span></div>
+<div class="proofline"><button id="verify">Check all 421 integers</button><span class="tag" id="status" aria-live="polite"></span></div>
+<p class="small" id="intervalMsg"></p>
+</div>
+</section>
+<details>
+<summary>How does a step on a grid become a prime?</summary>
+<p>The earlier <a href="residues.html">four-wave experiment</a> gave each prime in this family a point (A, B√3). Its squared distance from the origin is the prime. The signed wave count is 2A. The six points share the same A, so this reading alone cannot distinguish them. We compute it from the exact identity. The top row of the diagram rotates a close-up of the grid so the six points lie horizontally.</p>
+<p>For the first example use A = 1,035,591,569,467 and B = 2, 4, 6, 8, 10, 12. The filtered example uses A = −2,424,536,933. The six values are A² + 3B². Each shortest step has squared length 12, so repeating it grows the gap by 2 × 12. <a href="angles.html">Try the +24 rule →</a></p>
+<p>Every seven consecutive positions on a straight line of shortest steps include a multiple of 7. To get six primes above 7, the first gap must leave 36 when divided by 42. The smallest possible gaps are 36, 60, 84, 108 and 132. They add to 420. The proof also checks possible turns in short runs.</p>
+<p>The last column shows the remainders after division by 42. They read the same in both directions. This constraint applies to every straight six-prime run of these shortest steps. Both examples come from separate targeted searches above the forecast range. For the six-point bound we require equal, shortest steps on this grid. Other arrangements can have different limits.</p>
+<p>The check button runs a deterministic primality test in your browser using exact integers. It tries the first 13 prime bases in the <a href="https://arxiv.org/pdf/1509.00864#page=2">published numerical range</a>. A separate <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/occupancy/verify_six.py">Lucas certificate</a> verifies the six primes using only standard Python. A second search specifically looked for a run with no intervening primes of any kind. We have not established priority or the smallest starting number.</p>
+</details>
+<section id="sieve" class="band">
+<div class="kicker"><i></i>01 · Local divisibility</div>
+<h2>Why a gap of <span>18</span> beats <em>36</em></h2>
+<div class="pairing introtext">
+<p>Take two prime points one shortest step apart. Repeat that step. How often is the third number prime? In our largest test it was almost three times as likely after a gap of 18 as after a gap of 36.</p>
+<p>Try the two gaps below. The seven dots represent possible remainders of the line parameter s after division by 7. We first remove the choices that would spoil either of the first two primes.</p>
+</div>
+<div class="box split">
+<div>
+<div class="controls" aria-label="Choose a starting gap"><button data-gap="3" aria-pressed="true">Gap 18</button><button data-gap="6" aria-pressed="false">Gap 36</button></div>
+<div class="controlrow"><label for="gap">Starting gap <b id="gapValue"></b></label><span>Next gap <b id="gapNext"></b></span></div>
+<input type="range" id="gap" min="0" max="98" value="1">
+<div id="dots" aria-label="Seven parameter remainders"></div>
+<div class="dotkey"><span>Survives</span><span>Third fails</span><span>First pair fails</span></div>
+<p id="residueMsg" aria-live="polite"></p>
+</div>
+<div class="readbox">
+<span class="tag">1 trillion to 100 trillion</span>
+<div class="large" id="rate"></div>
+<p id="rateMsg"></p>
+<div class="controlrow"><span>Pass division by 7</span><b id="passed"></b></div>
+<div class="controlrow"><span>Prime among those passing</span><b id="screened"></b></div>
+</div>
+</div>
+<details><summary>Why does this work?</summary>
+<p>Let g be the first gap divided by 6. The three numbers are (s² + 3t²)/4, using t = g − 2, g + 2 and g + 6 in order. A multiple of 7 occurs exactly when s and either 2t or −2t have the same remainder after division by 7.</p>
+<p>After a gap of 18, every surviving first pair already protects the third number from 7. After a gap of 36, just one of three possible remainders survives. The three-to-one ratio is exact when we count complete residue classes. The observed prime-rate ratio was 2.88. Once we remove multiples of 7, those two rates are 13.08% and 13.70%.</p>
+<p>This test includes prime pairs even if other primes fall between them. Passing a divisibility check alone does not establish primality.</p></details>
+</section>
+<section class="band" id="forecast">
+<div class="kicker"><i></i>02 · Predictions against counts</div>
+<h2>Before we <span>counted</span></h2>
+<p>We <a href="https://github.com/JoeLorenzoMontano/prime-light/commit/60990a8cbba6c61fd867ee95e8003929327f2f50">recorded the prediction on GitHub</a> before testing the largest range. It uses the Bateman–Horn conjecture to estimate how often a line begins with two to six primes. The earlier ranges helped us design this test.</p>
+<div class="box">
+<div class="controls windows"><button data-phase="0" aria-pressed="false">1.2B – 100B</button><button data-phase="1" aria-pressed="false">100B – 1T</button><button data-phase="2" aria-pressed="true">1T – 100T</button></div>
+<table><thead><tr><th>Points</th><th>Model</th><th>Count</th><th>Consecutive</th></tr></thead><tbody id="frequencies"></tbody></table>
+<p class="small">We count starts with a first gap at most 600. A line with six primes enters every row. The last column requires no intervening primes in the 1-modulo-6 sequence. We predicted the counts in the middle, without that extra requirement.</p>
+<div class="readout"><b id="primeRate"></b><p id="primeVsNext"></p></div>
+</div>
+<p>In the largest test, the model forecast the number of three-prime starts to within 0.19%. A comparison that checked the same small divisors through 31 removed over 99% of the model’s advantage in average log score over an ordinary prime-pair model. The gain comes mostly from divisibility.</p>
+<details><summary>How was this checked?</summary>
+<p>We counted all shortest grid steps between two eligible primes with first gap up to 600 in the stated ranges. Each range uses the starting prime to assign a pair. Lean checks the remainder conditions at 7, the gap arithmetic and the straight-line span bound. Separate code checks primality. The six-point example was tested separately by checking every integer in its interval.</p>
+<p>These results explain restrictions on prime positions within a specific grid. They give no general next-prime formula or evidence of a physical origin for Riemann zero frequencies. The Bateman–Horn predictions are conjectural. The calculated examples and the elementary geometry can be checked directly.</p></details>
+</section>
+<section class="band" id="scale">
+<div class="kicker"><i></i>03 · Follow-up after the scan</div>
+<h2>One step becomes <span>seven</span></h2>
+<p>Take two neighbors on the grid. Multiply their coordinates by seven. The endpoints now sit seven steps apart, and their numbers grow by a factor of 49. What happens at the six points in between?</p>
+<div class="box" id="scaleBox">
+<div class="controlrow"><div class="controls"><button data-scale="1">Original pair</button><button data-scale="7">Enlarge 7×</button></div><span class="tag" id="scaleCount"></span></div>
+<div id="rail" role="group" aria-label="Choose a grid point"></div>
+<div class="dotkey"><span>Prime</span><span>Composite</span></div>
+<div class="readout"><b id="scaledNumber"></b><p id="scaleMsg" aria-live="polite"></p></div>
+<div class="controlrow chooseLine"><label for="lineIndex">Example <b id="lineNum"></b> of 74</label><button id="both">Find the prime pair</button></div>
+<input id="lineIndex" type="range" min="1" max="74" value="1">
+</div>
+<p>We started with all 74 lines whose six interior points were prime. Shrinking each segment gave 60 pairs with no prime endpoint, 13 with one and <strong>one pair with two</strong>. In that example all eight numbers we tested are prime across the two scales. Other primes fall between the six interior values. This is a separate example from the consecutive six above.</p>
+<details><summary>Why does every six-point line shrink this way?</summary>
+<p>Extend the line by one step on each side. After division by 7, both coordinates of each endpoint have remainder zero. The two endpoints therefore shrink to grid neighbors with integer coordinates. This follows because each of two linear factors must vanish in the one unoccupied remainder class. It does not require a conjecture about prime frequency.</p>
+<p>There is another restriction at 13. Divide the smaller number gap by six to get d. If d leaves 2, 6, 7 or 11 upon division by 13, at least one of the eight numbers is a multiple of 13. The <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/occupancy/SCALE.md">derivation and checks</a> cover all four classes.</p></details>
+</section>
+</main>
+<footer class="wrap"><a href="angles.html">← The +24 rule</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/occupancy">Research &amp; data ↗</a><a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/lean/Occupancy.lean">Lean proof ↗</a></footer>
+<script src="occupancy-data.js"></script>
+<script src="occupancy.js"></script>
+</body>
+</html>

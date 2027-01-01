@@ -6,6 +6,12 @@
 
 This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
 
+## January 1, 2027 · Six in a line
+
+[Interactive examples](../../occupancy.html) · [Main results](occupancy/README.md) · [Remainder proofs](occupancy/MATH.md) · [Two scales](occupancy/SCALE.md)
+
+Six consecutive ordinary primes can share the signed count 2,071,183,138,934. Equal shortest steps give gaps increasing by 24. A separate scan through 100 trillion distinguishes a prime at the next position from the next prime in the family.
+
 ## Follow-up · Consecutive angles and short runs
 
 [Explore the +24 rule](../../angles.html) · [Test report](angles/README.md) · [Proofs and scope](angles/GEOMETRY.md)

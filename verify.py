@@ -125,6 +125,8 @@ def main():
     print(run('studies/triangles/angles', 'scan.py', '--quick').strip())
     print(run('studies/triangles/angles', 'runs.py', '--quick').strip())
     print(run('studies/triangles/angles', 'export.py', '--check').strip())
+    print(run('studies/triangles/occupancy', 'verify_six.py').strip())
+    print(run('studies/triangles/occupancy', 'scale.py').strip())
     print('All checks passed')
 
 
