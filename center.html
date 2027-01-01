@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e19">
+<title>Prime Light · Follow the middle pair</title>
+<meta name="description" content="Stretch a prime pair on a triangular grid, keep the two middle points and discover why the order of the stretches matters.">
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="center.css">
+</head>
+<body>
+<header class="bar wrap">
+<a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
+<nav><a href="#lab">Experiment</a><a href="#order">The rule</a><a href="#search">The search</a></nav>
+<a class="outline" href="index.html#labs">All labs ↗</a>
+</header>
+<main class="wrap">
+<noscript>This experiment requires JavaScript and BigInt.</noscript>
+<section id="lab" class="twocol">
+<div class="copy">
+<div class="kicker"><i></i>Prime geometry · 04</div>
+<h1>Follow the <br><em>middle pair.</em></h1>
+<p>Start with two dots on a triangular grid. Each dot’s squared distance from the origin is a prime. Stretch the grid and check the dots that fit between the ends.</p>
+<p>If every new dot gives a prime, keep the middle two and stretch again. How many rounds can you get?</p>
+<div class="presets" aria-label="Choose a starting pair">
+<button data-example="0" aria-pressed="true">Three fives</button>
+<button data-example="1" aria-pressed="false">Switch</button>
+<button data-example="2" aria-pressed="false">Two sevens</button>
+</div>
+<p class="note" id="tip"></p>
+</div>
+<div class="tray">
+<div class="row"><span class="label">Prime trail</span><strong id="score"></strong></div>
+<div id="trail" aria-label="Select a dot to inspect its number"></div>
+<div class="row legend"><span>● Prime</span><span>× Composite</span><span>◎ Keep</span></div>
+<div id="reading" aria-live="polite"></div>
+<div class="actions">
+<button class="primary" id="five">Stretch 5×</button>
+<button id="seven">Stretch 7×</button>
+<button id="back">Undo</button>
+<button id="reset">Reset</button>
+</div>
+<p id="status" role="status"></p>
+</div>
+</section>
+<section id="order" class="twocol">
+<div class="copy">
+<div class="kicker"><i></i>The order matters</div>
+<h2>One way to switch.</h2>
+<p>Seven followed by five can work. Once you use five, every later seven puts a multiple of 25 at each end of its six new dots. Both must be composite.</p>
+<p>Try the “Switch” example. Undo the last step and try seven again. Then try five followed by seven on the first pair.</p>
+</div>
+<div class="explain">
+<div class="label">Seven, then five · verified example</div>
+<div class="ribbon"><b>7×</b><i>→</i><b>5×</b><div class="marks" aria-label="Four primes"><span>●</span><span>●</span><span>●</span><span>●</span></div></div>
+<div class="label">Five, then seven · always blocked</div>
+<div class="ribbon"><b>5×</b><i>→</i><b>7×</b><div class="marks" aria-label="Two forced composites and four undetermined positions"><span class="bad">×</span><span>?</span><span>?</span><span>?</span><span>?</span><span class="bad">×</span></div></div>
+<details>
+<summary>Why 25?</summary>
+<p>Double the midpoint coordinates so they are whole numbers. Stretching by five makes both of those numbers divisible by 5. Every later stretch preserves this.</p>
+<p>At sevenfold scale, the farthest two interior points are five half-steps from the center. Their doubled coordinates are multiples of 5, so their integer coordinates are too. Squaring those coordinates puts a factor of 25 in both distances squared.</p>
+</details>
+</div>
+</section>
+<section id="search" class="twocol">
+<div class="copy">
+<div class="kicker"><i></i>Sevenfold stretches only</div>
+<h2>How far apart?</h2>
+<p>Three sevenfold rounds would require 20 primes. The starting gap must be a multiple of 78. Even with that condition, <strong>no pair worked</strong> with a smaller starting prime at or below 2.5 quadrillion in this model.</p>
+<p>We screened the grid using small divisors, then checked all 20 numbers for each of the 176,091 surviving candidates. Larger starting pairs remain an open question.</p>
+<p class="note">These examples concern grid neighbors. Other ordinary primes can lie between their values. We have no general recipe for predicting the next prime.</p>
+</div>
+<div class="tray meter">
+<div class="row"><label class="label" for="depth">Sevenfold rounds</label><output id="rounds" for="depth"></output></div>
+<div id="bars" aria-hidden="true"></div>
+<input type="range" min="1" max="9" value="3" id="depth">
+<div class="row"><span>1 round</span><span>9 rounds</span></div>
+<div class="row measure"><div>Starting gap ≥<strong id="gap"></strong></div><div>Primes needed<strong id="slots"></strong></div></div>
+<p>Each bar shows the smallest gap that passes the divisibility tests, on a log scale. Passing those tests still leaves the question of whether every number is prime.</p>
+</div>
+</section>
+<details class="math">
+<summary>What exactly does a stretch calculate?</summary>
+<p>On this grid a point (a, b) has value a² + 3b². We pick neighbors with squared step length 12 and values p and q, where both exceed 7 and q − p is at least 18. Multiplying coordinates by m scales the endpoint values to m²p and m²q. We skip those composite endpoints.</p>
+<p>For each position i from 1 through m − 1, the browser checks the integer m²p + mi(q − p − 12) + 12i². Only 5 and 7 can make the whole interior prime. Rows show the positions in order, with spacing adjusted to fit. The browser checks each value with exact integer arithmetic.</p>
+<p><a href="expansion.html">Start with a single stretch</a> · <a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/center">See the data, certificates and proofs ↗</a></p>
+</details>
+</main>
+<footer class="wrap"><a href="expansion.html">← One step, twelve primes</a><a href="#lab">Back to the dots ↑</a></footer>
+<script src="occupancy.js"></script>
+<script src="center.js"></script>
+</body>
+</html>

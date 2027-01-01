@@ -6,6 +6,14 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · The middle pair can switch in one direction
+
+[Try the three paths](center.html) · [Proofs and certificates](studies/triangles/center/README.md) · [Search details](studies/triangles/center/HUNT.md)
+
+We found a pair yielding three full fivefold stretches, with 14 primes including the parents. Another pair works at seven followed by five. Once we use five, every subsequent seven has two multiples of 25. The proof applies to the middle pair on this grid.
+
+We checked every eligible starting pair with smaller prime at most 2.5 quadrillion for three sevenfold rounds. None worked. We also showed that every finite collection of the permitted central paths can jointly avoid any finite list of prime divisors when we vary the starting pair. Actual prime chains of arbitrary length remain an open question.
+
 ## Update · Which enlargements work?
 
 [Explore two prime pairs](expansion.html) · [Study and replication](studies/triangles/expansion/README.md) · [Mathematical argument](studies/triangles/expansion/GEOMETRY.md) · [Lean scope](studies/triangles/lean/README.md)

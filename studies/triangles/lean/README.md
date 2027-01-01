@@ -69,3 +69,14 @@ Use Lean 4.19.0 with Std. Run each file independently with the warnings-as-error
 * [Joint.lean](Joint.lean) verifies the common signed sum, the joint tests at 7, 13 and 19 and the twelve example numerators.
 
 The [twelve-prime trial division](../expansion/verify_joint.py) and [fourteen-prime certificate](../expansion/verify_central.py) are standard Python checks. The [central stopping argument and finite branching analysis](../expansion/GEOMETRY.md) are separate from the formalizations.
+
+## Centered paths
+
+[Center.lean](Center.lean) uses Std with Lean 4.19. Run `lean -DwarningAsError=true Center.lean` here.
+
+* `compose` and `middle_gap` check the scaled formulas for the middle positions.
+* `after5_norms` gives divisibility by 25 at both outer positions of a sevenfold stretch once both parameters are divisible by 5.
+* `projection`, `force13`, `force31` and `force37` give necessary congruences when all tested numerators avoid the respective prime through 3, 8 and 9 sevenfold rounds. The Lean projections are twice the projections in the [study](../center/README.md).
+* `mirrored13` checks a congruence for sums of opposite positions. `stop` checks the return divisibility implication under the stated modular hypothesis.
+
+These proofs cover the integer identities and modular steps. The Fermat argument, local construction for arbitrary depth, explicit primality certificates and exhaustive finite search have separate justifications in the study.

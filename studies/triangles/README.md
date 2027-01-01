@@ -6,6 +6,12 @@
 
 This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
 
+## January 1, 2027 · Follow the middle pair
+
+[Interactive paths](../../center.html) · [One-way switch and local tests](center/README.md) · [Bounded search](center/HUNT.md)
+
+A fivefold expansion can follow a sevenfold expansion. A seven after any five forces two composites. We certified paths of three fives and of seven then five, and bounded the starting prime for a possible three sevens from below.
+
 ## January 1, 2027 · Growing a prime pair
 
 [Two examples](../../expansion.html) · [The forward test](expansion/README.md) · [Bounds and the central chain](expansion/GEOMETRY.md)

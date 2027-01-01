@@ -129,6 +129,8 @@ def main():
     print(run('studies/triangles/occupancy', 'scale.py').strip())
     for check in ('verify_joint.py','verify_central.py','verify_branches.py','verify_tree.py'):
         print(run('studies/triangles/expansion', check).strip().splitlines()[-1])
+    for check in ('verify_paths.py', 'verify_gaps.py', 'verify_tree.py'):
+        print(run('studies/triangles/center', check).strip().splitlines()[-1])
     print('All checks passed')
 
 
