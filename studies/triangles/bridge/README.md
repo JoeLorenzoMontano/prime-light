@@ -6,6 +6,8 @@ Can a step chosen in advance support a complete prime pattern? **Yes for every e
 
 A scale $h$ here multiplies **squared** distance. The actual length relative to the shortest step is $\sqrt h$. The scale is neither a prime we are predicting nor a Riemann zero. This is a problem on the integer grid that emerged from the [triangular wave model](../README.md). Its frequencies differ from the original zeta frequencies.
 
+For the general result at almost every eligible prime scale, see the [proof for review](TYPICAL.md), [typeset source](PrimeScales.tex) and [finite inequality in Lean](../lean/OrderedMoments.lean).
+
 ## The finite theorem
 
 For each prime $13\le h\le10000$ with $h\equiv1\bmod6$, choose positive $c,d$ with $h=c^2+3d^2$. Such primes have a unique positive representation by [Hirschhorn, equation (1)](https://www.mat.univie.ac.at/~slc/wpapers/s42hirsch.pdf). The midpoint is $(a,b)$ and the directed step is $(-6d,2c)$, with squared length $12h$ on this grid. For $a>0$ put $r=\max(a,|b|)$. This is a box limit in coordinates, distinct from the geometric step length.
