@@ -106,3 +106,70 @@ if(typeof document!=='undefined'){
   depth();
   render();
 }
+// Two examples deliberately chosen to compare center and side edges.
+const branchSeeds={5:[78066127929919n,78066144330121n],7:[51111694799881n,51111727695493n]};
+function compareEdges(scale,left){
+  if(![5,7].includes(scale)||!Number.isInteger(left)||left<1||left>scale-2)throw new RangeError('Bad edge');
+  const start=stretch(branchSeeds[scale],scale),pair=start.slice(left-1,left+1);
+  const options=[5,7].map(m=>{
+    const nums=stretch(pair,m);
+    return {m,nums,flags:nums.map(primeCheck)};
+  });
+  return {start,pair,options};
+}
+if(typeof module!=='undefined')Object.assign(module.exports,{compareEdges,branchSeeds});
+if(typeof document!=='undefined'){
+  const get=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+  let scale=5,left=1;
+  function pick(m,k){
+    scale=m;left=k;
+    const {start,options}=compareEdges(m,k);
+    const mid=k===(m-1)/2;
+    get('firstCount').textContent=start.length+' primes';
+    get('startFive').setAttribute('aria-pressed',String(m===5));
+    get('startSeven').setAttribute('aria-pressed',String(m===7));
+    get('parents').textContent='Start at '+branchSeeds[m].map(fmt).join(' and ')+'.';
+    const picker=get('pairPicker');
+    if(picker.children.length!==m-1){
+      picker.replaceChildren(...start.map((n,i)=>{
+        const button=document.createElement('button');
+        button.textContent=i+1;
+        button.title=fmt(n);
+        const j=Math.min(i+1,m-2);
+        button.setAttribute('aria-label','Dot '+(i+1)+', '+fmt(n)+'. Choose dots '+j+' and '+(j+1));
+        button.onclick=()=>pick(m,j);
+        return button;
+      }));
+    }
+    Array.from(picker.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===k-1||i===k)));
+    get('prevPair').disabled=k===1;
+    get('nextPair').disabled=k===m-2;
+    get('selectedPair').textContent='Dots '+k+' & '+(k+1)+(mid?' · middle':' · side');
+    for(const {m:n,nums,flags} of options){
+      const mark=get('new'+n);
+      mark.replaceChildren(...nums.map((v,i)=>{
+        const dot=document.createElement('i');
+        dot.textContent=flags[i]?'●':'×';
+        if(!flags[i])dot.className='cross';
+        dot.title=fmt(v)+(flags[i]?' · prime':' · composite');
+        dot.setAttribute('aria-label',dot.title);
+        return dot;
+      }));
+      const count=get('count'+n);
+      count.textContent=flags.filter(Boolean).length+' of '+flags.length;
+      count.classList.toggle('perfect',flags.every(Boolean));
+    }
+    const notes=[];
+    if(mid)notes.push(options[0].flags.every(Boolean)?'All four 5× dots are prime.':'No dot is divisible by 7, but other factors block this 5× row.');
+    else notes.push('At 5×, dot '+(1+options[0].nums.findIndex(v=>v%7n===0n))+' is divisible by 7.');
+    if(m===5)notes.push('At 7×, '+(mid?'dots 1 and 6 are':'dot '+(1+options[1].nums.findIndex(v=>v%25n===0n))+' is')+' divisible by 25.');
+    else if(options[1].flags.every(Boolean))notes.push('All six 7× dots are prime. This side pair works!');
+    else notes.push('Try dots 2 and 3 for another full 7× row.');
+    get('reason').textContent=notes.join(' ');
+  }
+  get('startFive').onclick=()=>pick(5,1);
+  get('startSeven').onclick=()=>pick(7,3);
+  get('prevPair').onclick=()=>pick(scale,left-1);
+  get('nextPair').onclick=()=>pick(scale,left+1);
+  pick(5,1);
+}

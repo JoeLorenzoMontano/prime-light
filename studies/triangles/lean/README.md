@@ -80,3 +80,10 @@ The [twelve-prime trial division](../expansion/verify_joint.py) and [fourteen-pr
 * `mirrored13` checks a congruence for sums of opposite positions. `stop` checks the return divisibility implication under the stated modular hypothesis.
 
 These proofs cover the integer identities and modular steps. The Fermat argument, local construction for arbitrary depth, explicit primality certificates and exhaustive finite search have separate justifications in the study.
+
+## Arbitrary neighboring pairs and repeated fives
+
+* [Five.lean](Five.lean) proves the initial restriction modulo 7, the exact projection and gap tests modulo 19, the divisibility by 133 at six rounds and the factor 19 in the record pair’s fourth row, under the displayed residue hypotheses.
+* [Choice.lean](Choice.lean) proves the parameter updates for a chosen edge. Its middle-pair test assumes the previous scale was 5 or 7, with the first restriction above when it was 5. The theorem on a following 7 proves a multiple of 25 for every choice after a 5.
+
+Both files compile independently with Lean 4.19 and Std. Run `lean -DwarningAsError=true Five.lean` and `lean -DwarningAsError=true Choice.lean` here. The [minimum computation and prime certificates](../branches/README.md) are separate.

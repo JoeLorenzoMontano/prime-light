@@ -12,7 +12,7 @@
 <body>
 <header class="bar wrap">
 <a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
-<nav><a href="#lab">Experiment</a><a href="#order">The rule</a><a href="#search">The search</a></nav>
+<nav><a href="#lab">Experiment</a><a href="#choice">Choose a pair</a><a href="#record">Smallest start</a><a href="#search">The search</a></nav>
 <a class="outline" href="index.html#labs">All labs ↗</a>
 </header>
 <main class="wrap">
@@ -44,11 +44,57 @@
 <p id="status" role="status"></p>
 </div>
 </section>
+<section class="twocol" id="choice">
+<div class="copy">
+<div class="kicker"><i></i>Try a different pair</div>
+<h2>Is the middle special?</h2>
+<p>Now you can choose any two adjacent dots after the first stretch. Try to make another row of primes.</p>
+<p>For a <strong>5× continuation</strong>, only the middle pair has a chance. Every other pair produces a multiple of 7. After a five, a seven always produces a multiple of 25, whichever pair you choose.</p>
+<p class="note">Two sevens allow more freedom. Select “Start with 7×” and try dots 2 and 3. They succeed even though the middle pair fails.</p>
+</div>
+<div class="tray branch">
+<div class="row"><span class="label">First stretch</span><span id="firstCount"></span></div>
+<div class="presets" aria-label="Starting pair and first stretch">
+<button id="startFive" aria-pressed="true">Start with 5×</button>
+<button id="startSeven" aria-pressed="false">Start with 7×</button>
+</div>
+<p id="parents"></p>
+<div class="picker" id="pairPicker" aria-label="Choose the left dot of a pair"></div>
+<div class="row pairLabel"><button id="prevPair" aria-label="Previous pair">←</button><span id="selectedPair"></span><button id="nextPair" aria-label="Next pair">→</button></div>
+<div class="pairResults" aria-live="polite">
+<div class="outcome"><b>5×</b><span class="stripe" id="new5"></span><span id="count5"></span></div>
+<div class="outcome"><b>7×</b><span class="stripe" id="new7"></span><span id="count7"></span></div>
+<p id="reason"></p>
+</div>
+</div>
+</section>
+<section id="record" class="twocol">
+<div class="copy">
+<div class="kicker"><i></i>All neighboring pairs</div>
+<h2>The first three-round win.</h2>
+<p>The smallest starting prime we verified for three complete rounds is <strong>78,066,127,929,919</strong>. Three fives give 14 primes. On the fourth five the first new dot is divisible by 19. All four dots fail.</p>
+<p>We checked every smaller eligible start, including every way to choose the next neighboring pair. For four straight fives we extended the search to a starting prime of 2.5 quadrillion. No pair completed all four.</p>
+<p class="note"><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/branches">See the search, examples and proof ↗</a></p>
+</div>
+<div class="explain">
+<div class="label">Three rounds · smallest starting value</div>
+<div class="recordNum">78,066,127,929,919</div>
+<div class="recordRow"><span>Starting pair</span><span>2 primes</span></div>
+<div class="recordRow"><span>First 5×</span><span>+ 4 primes</span></div>
+<div class="recordRow"><span>Second 5×</span><span>+ 4 primes</span></div>
+<div class="recordRow"><span>Third 5×</span><span>+ 4 primes</span></div>
+<div class="recordRow stop"><span>Fourth 5×</span><span>0 of 4</span></div>
+<details><summary>How can we rule out smaller starts?</summary>
+<p>The starting value gives an upper limit on both grid coordinates we need to search. We used small divisors to rule out most choices, then tested the survivors. For the five remaining candidates after two sevens we tried all 50 continuations. Every one had a composite.</p>
+</details>
+</div>
+</section>
+
 <section id="order" class="twocol">
 <div class="copy">
 <div class="kicker"><i></i>The order matters</div>
 <h2>One way to switch.</h2>
-<p>Seven followed by five can work. Once you use five, every later seven puts a multiple of 25 at each end of its six new dots. Both must be composite.</p>
+<p>Seven followed by five can work. When you keep the middle pair, every seven after a five puts a multiple of 25 at each end of its six new dots. Both must be composite.</p>
 <p>Try the “Switch” example. Undo the last step and try seven again. Then try five followed by seven on the first pair.</p>
 </div>
 <div class="explain">
@@ -65,9 +111,9 @@
 </section>
 <section id="search" class="twocol">
 <div class="copy">
-<div class="kicker"><i></i>Sevenfold stretches only</div>
+<div class="kicker"><i></i>Centered sevenfold stretches</div>
 <h2>How far apart?</h2>
-<p>Three sevenfold rounds would require 20 primes. The starting gap must be a multiple of 78. Even with that condition, <strong>no pair worked</strong> with a smaller starting prime at or below 2.5 quadrillion in this model.</p>
+<p>Three centered sevenfold rounds would require 20 primes. The starting gap must be a multiple of 78. Even with that condition, <strong>no pair worked</strong> with a smaller starting prime at or below 2.5 quadrillion in this model.</p>
 <p>We screened the grid using small divisors, then checked all 20 numbers for each of the 176,091 surviving candidates. Larger starting pairs remain an open question.</p>
 <p class="note">These examples concern grid neighbors. Other ordinary primes can lie between their values. We have no general recipe for predicting the next prime.</p>
 </div>
@@ -82,7 +128,7 @@
 </section>
 <details class="math">
 <summary>What exactly does a stretch calculate?</summary>
-<p>On this grid a point (a, b) has value a² + 3b². We pick neighbors with squared step length 12 and values p and q, where both exceed 7 and q − p is at least 18. Multiplying coordinates by m scales the endpoint values to m²p and m²q. We skip those composite endpoints.</p>
+<p>On this grid a point (a, b) has value a² + 3b². We pick neighbors with squared step length 12 and distinct prime values p and q above 7. The center-only gap chart uses q − p of at least 18. The search for the smallest three-round start also covers gaps 6 and 12. Multiplying coordinates by m scales the endpoint values to m²p and m²q. We skip those composite endpoints.</p>
 <p>For each position i from 1 through m − 1, the browser checks the integer m²p + mi(q − p − 12) + 12i². Only 5 and 7 can make the whole interior prime. Rows show the positions in order, with spacing adjusted to fit. The browser checks each value with exact integer arithmetic.</p>
 <p><a href="expansion.html">Start with a single stretch</a> · <a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/center">See the data, certificates and proofs ↗</a></p>
 </details>

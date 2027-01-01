@@ -28,7 +28,7 @@ $$
 
 At the start take $M=1$ and $k=\pm1$. At each round the middle values at $k=\pm1$ are $6Md$ apart. Equivalently, given the current parents $p,q$, the next interior numbers are $m^2p+mi(q-p-12)+12i^2$ for $1\le i<m$.
 
-If any previous step used 5, then $5\mid M$. A 7 now includes both $k=\pm5$, so both squares in each numerator are multiples of 25. The denominator is coprime to 25. Those two numbers are composite. **Every successful path consists of some sevens followed by some fives**, allowing either count to be zero. This deduction requires keeping the middle edge.
+If any previous step used 5, then $5\mid M$. A 7 now includes both $k=\pm5$, so both squares in each numerator are multiples of 25. The denominator is coprime to 25. Those two numbers are composite. **Every successful path consists of some sevens followed by some fives**, allowing either count to be zero. This argument uses the middle edge. The [later proof](../branches/README.md) covers any choice of adjacent interior dots, including the case with only one forced multiple of 25.
 
 **A single starting pair cannot continue forever.** Any infinite permitted path would eventually repeat one scale $m$. Let $p_*$ be the left prime when this constant tail starts. By Fermat's little theorem, $m^{p_*-1}\equiv1\pmod{p_*}$. The left middle value that many rounds later is a multiple of $p_*$ and strictly larger. So the path must end by then.
 

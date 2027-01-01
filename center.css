@@ -59,3 +59,27 @@ details{border:none;border-radius:0;padding:16px 0;border-top:1px solid var(--ru
 @media(max-width:800px){.twocol{grid-template-columns:1fr;gap:24px;padding:42px 0}#lab{padding-top:27px}h1 br{display:block}h1{font-size:clamp(3.3rem,10vw,5rem)}.copy p{font-size:1rem}#tip{min-height:0}.ribbon{gap:9px}.tray{border-radius:20px}.label{font-size:.72rem}.explain{padding:0}.presets{margin-top:17px}#trail{min-height:210px}.copy p.note{font-size:.87rem}.tray button:not(.dot){font-size:.88rem}}
 @media(max-width:490px){.tray{padding:16px 12px}.layer{padding-right:0}.layer>span{width:38px;font-size:.75rem}.label{letter-spacing:.06em}.legend{font-size:.77rem;gap:12px}.tray .actions{grid-template-columns:1fr 1fr}.tray .actions button{min-height:41px}.marks{margin-left:0}.ribbon b{width:41px;height:38px;font-size:1rem}.presets{gap:5px}.presets button{padding:8px 10px;font-size:.82rem}#reading{font-size:.75rem}.measure strong{font-size:1.6rem}.dot[aria-pressed=true]:after{width:31px;height:31px}.dot.keep span{outline-offset:5px}.dot span{width:13px;height:13px}}
 @media(prefers-reduced-motion:no-preference){.layer:last-child{animation:land .28s ease-out}@keyframes land{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}}
+.branch .presets{margin:16px 0 10px}
+.branch .presets button{flex:1}
+#parents,#reason{font-size:.9rem;min-height:3.25em;line-height:1.55}
+#firstCount,.recordNum,.recordRow span:last-child,.pairLabel span,.outcome{font-family:var(--mono);color:var(--teal)}
+.picker{display:flex;gap:9px;justify-content:center;align-items:center;margin:24px 0 16px;position:relative}
+.picker:before{content:'';height:1px;background:linear-gradient(90deg,transparent,#99b6e8,transparent);position:absolute;width:100%}
+.tray .picker button{position:relative;flex:1;max-width:49px;background:#142138;aspect-ratio:1;color:#c7d7e9;font-family:var(--mono);padding:0}
+.tray .picker button[aria-pressed=true]{background:var(--teal);color:#0c2034;border-color:var(--teal);box-shadow:0 0 14px #62efda50}
+.picker button[aria-pressed=true]+button[aria-pressed=true]:before{content:'';position:absolute;right:100%;height:5px;width:12px;background:var(--teal)}
+.tray .pairLabel button{font-size:1.1rem;padding:4px 18px;min-height:40px}
+.pairLabel span{color:var(--lilac);font-size:.91rem}
+.pairResults{border-top:1px solid var(--rule);margin-top:18px;padding-top:12px}
+.outcome{display:grid;grid-template-columns:38px 1fr 72px;align-items:center;padding:9px 0}
+.outcome b{color:var(--lilac)}
+.outcome>span:last-child{text-align:right;color:var(--mute);font-size:.88rem}
+.outcome>span.perfect{color:var(--teal)}
+.stripe{display:flex;justify-content:center;gap:min(2vw,21px)}
+.stripe i{font-size:1.2rem;font-style:normal;line-height:1}
+.stripe i.cross{color:var(--gold);font-size:1.45rem}
+#reason{margin-top:12px;color:#c9d3e8}
+.recordNum{font-size:clamp(1.5rem,3.5vw,2.7rem);margin:14px 0 22px;letter-spacing:-.03em}
+.recordRow{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding:10px 0;color:var(--mute)}
+.recordRow.stop span:last-child{color:var(--gold)}
+@media(max-width:490px){.tray .picker button{padding:0;min-width:0}.tray .pairLabel button{padding:6px 13px}.outcome{grid-template-columns:27px 1fr 58px}.pairLabel span{font-size:.8rem}.outcome>span:last-child{font-size:.79rem}.branch .presets button{font-size:.79rem}.stripe{gap:7px}.picker{gap:6px}.picker button[aria-pressed=true]+button[aria-pressed=true]:before{width:8px}.recordNum{font-size:clamp(1.25rem,7vw,2.1rem)}}

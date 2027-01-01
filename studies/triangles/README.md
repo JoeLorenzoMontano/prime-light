@@ -6,6 +6,12 @@
 
 This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
 
+## January 1, 2027 · All neighboring pairs
+
+[Choose a pair](../../center.html#choice) · [Minimum search](branches/README.md) · [Isolated primes](branches/SCATTERED.md)
+
+The 14-prime three-five example has the smallest starting prime for three complete rounds even allowing any adjacent pair. Only a seven followed by another seven can succeed away from the center.
+
 ## January 1, 2027 · Follow the middle pair
 
 [Interactive paths](../../center.html) · [One-way switch and local tests](center/README.md) · [Bounded search](center/HUNT.md)

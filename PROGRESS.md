@@ -6,6 +6,14 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · The smallest three-round starting pair
+
+[Try all edges](center.html#choice) · [Reproduction and proof](studies/triangles/branches/README.md) · [Formal checks](studies/triangles/lean/README.md)
+
+Allowing every adjacent pair, 78,066,127,929,919 and 78,066,144,330,121 give the smallest lesser prime for three complete rounds on the shortest-step grid with distinct starting primes above 7. The minimum comes from a bounded exhaustive computation and a 14-prime certificate. A continuation by five always needs the middle pair. A continuation by seven after five always fails. Two sevens can succeed with a side pair. We verified one such example.
+
+No four successive fives occurred through a smaller starting prime of 2.5 quadrillion. That larger bound only concerns four fives. A [separate argument](studies/triangles/branches/SCATTERED.md) uses a number-field theorem stated in a preprint to explain how many isolated prime dots can coexist with no full rows, when we allow composite starts and continue evaluating the formulas.
+
 ## Update · The middle pair can switch in one direction
 
 [Try the three paths](center.html) · [Proofs and certificates](studies/triangles/center/README.md) · [Search details](studies/triangles/center/HUNT.md)

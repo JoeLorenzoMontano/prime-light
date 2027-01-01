@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[Which neighboring pair works?](center.html#choice)** · Try an off-center win, then explore the smallest starting pair for any three rounds. [Proof and search](studies/triangles/branches/README.md) · [Four-five exclusion](studies/triangles/branches/four/HUNT.md) · [Isolated primes](studies/triangles/branches/SCATTERED.md).
+
 **[Follow the middle pair](center.html)** · Three fivefold stretches give 14 primes. A seven followed by a five works, and the opposite order always fails. [Examples, proof and open questions](studies/triangles/center/README.md) · [Three-seven search](studies/triangles/center/HUNT.md) · [Lean checks](studies/triangles/lean/Center.lean).
 
 **[One step, twelve primes](expansion.html)** · Stretch two grid neighbors by five and seven. See all twelve primes, try a second pair that expands twice, and test the third round where every position fails. [Forward scan of 16,754,176 pairs](studies/triangles/expansion/README.md) · [Proofs and limits](studies/triangles/expansion/GEOMETRY.md) · [Fourteen-prime certificate](studies/triangles/expansion/verify_central.py).
