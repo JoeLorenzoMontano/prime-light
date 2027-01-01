@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e19">
+<title>Prime Light · Twelve primes, one step</title>
+<meta name="description" content="Stretch a triangular grid by five and seven. Check a twelve-prime configuration and explore a forecast on millions of prime pairs.">
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="expansion.css">
+</head>
+<body>
+<header class="bar wrap">
+<a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
+<nav><a href="#pair">The twelve</a><a href="#limits">Other scales</a><a href="#forecast">Forecast</a></nav>
+<a class="outline" href="index.html#labs">All labs ↗</a>
+</header>
+<main class="wrap">
+<noscript>This experiment needs JavaScript and a browser with BigInt support.</noscript>
+<section id="pair" class="split">
+<div>
+<div class="kicker"><i></i>Prime geometry · 03</div>
+<h1>One step.<br><em>Twelve primes.</em></h1>
+<p>Start with two neighboring points on a triangular grid. Each point’s squared distance from the origin is a prime.</p>
+<p>Multiply both coordinates by five. The four points between the new endpoints all give primes. Start over and multiply by seven. All six points inside give primes too.</p>
+<p class="note">We searched for a pair that does both. The twelve primes occupy three different number ranges. Other primes lie between them.</p>
+<div class="row verify"><button class="primary" id="verify">Check all 12 primes</button><span id="status" aria-live="polite"></span></div>
+</div>
+<div class="box scene">
+<div class="row"><span class="eyebrow">Grid positions</span><span class="legend">● Prime &nbsp; ◇ Scaled endpoint</span></div>
+<div id="diagram" aria-label="Three centered segments, with one, five and seven steps"></div>
+<div class="row"><button id="prev" aria-label="Previous prime">←</button><span id="where"></span><button id="next" aria-label="Next prime">→</button></div>
+<output id="number" aria-live="polite"></output>
+<div class="row fine"><span>Coordinates <b id="xy"></b></span><span>Mod 42 <b id="rem"></b></span></div>
+<div id="reading"><span class="eyebrow">Signed wave count</span><strong id="wave"></strong></div>
+</div>
+</section>
+<details><summary>How can one grid step generate so many primes?</summary>
+<p>We label a point (a, b) by a² + 3b². The actual vertical distance is b√3. The first point is (1,369,762, 3,697,935). Each grid step adds (3, 1). At scale m, position i is (ma + 3i, mb + i). The diagram centers the three segments to let you compare them. Their true locations are far apart.</p>
+<p>Scaling a point by m multiplies its number by m², so those enlarged endpoints are composite. We only count the two original primes and the interior positions. A <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/expansion/verify_joint.py">standalone check</a> verifies all twelve by trial division. The button uses exact integers and a <a href="https://arxiv.org/pdf/1509.00864#page=2">bounded primality test</a>.</p>
+</details>
+<section id="balance">
+<div class="kicker"><i></i>01 · Mirrored readings</div>
+<h2>Two changes, <span>one sum</span></h2>
+<div class="split">
+<div>
+<p>Choose any of the four aligned pairs. The signed wave count goes down by six in one row and up by six in the other. Their sum always equals the two original readings added together.</p>
+<p class="note">This follows from how we assign signs to the grid coordinates. It holds algebraically, so it cannot tell us whether a number is prime.</p>
+</div>
+<div class="box">
+<div class="row" id="matches" aria-label="Choose aligned positions"></div>
+<div class="equation"><span>5× reading <b id="left"></b></span><span>7× reading <b id="right"></b></span></div>
+<div class="sum" id="sum"></div>
+<div class="caption">Original readings &nbsp; 2,739,524 + 2,739,530</div>
+</div></div>
+<details><summary>Where do the signs come from?</summary>
+<p>The <a href="residues.html">four-wave model</a> assigns a prime in this family the signed reading 2A. We choose the horizontal coordinate’s sign so that A leaves remainder 1 after division by 3. At 5× we reverse that sign, and at 7× we keep it. Select position i at 5× and i + 1 at 7×. The terms that depend on i cancel.</p>
+<p>These readings come from the exact arithmetic identity. The experiment uses no measured light or Riemann zero frequencies.</p></details>
+</section>
+<section id="limits">
+<div class="kicker"><i></i>02 · An exact limit</div>
+<h2>Why only <span>5 and 7?</span></h2>
+<p>Try another whole-number scale. Each dot is an interior position. For every scale except five and seven, at least one number must be divisible by 2, 3 or 7. This rules out a complete row of primes above 7.</p>
+<div class="box">
+<div class="row"><label for="factor">Enlargement <strong id="scaleLabel"></strong></label><div class="buttons"><button data-factor="5">5×</button><button data-factor="7">7×</button><button data-factor="8">8×</button></div></div>
+<input id="factor" type="range" min="2" max="24" value="8">
+<div id="dots" aria-label="Select an interior number"></div>
+<div class="row" id="testValue"></div><p id="why"></p>
+</div>
+<details><summary>See the argument for all integer scales</summary>
+<p>At 2×, 3×, 4× and 6× the first interior number has the same remainder as 12 on division by the scale. At 8× and beyond there are at least seven interior points. The expression x² + 3y² has the same remainder as (x − 2y)(x + 2y) on division by 7. Each factor visits all seven remainders over seven shortest steps, so a multiple of 7 is unavoidable.</p>
+<p>This bound is specific to repeating a shortest triangular-grid step and requiring every interior number to be prime above 7. The two permitted scales can still fail on other starting pairs. <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/lean/ScaleLimit.lean">Lean proof ↗</a></p>
+</details>
+</section>
+<section id="chain">
+<div class="kicker"><i></i>03 · A second example</div>
+<h2>Can it <span>repeat?</span></h2>
+<p>Yes, at least twice. Start with a different pair. Stretch by seven to get six primes. Take just the middle two, highlighted in green, and stretch that small segment by seven again. The next six numbers at the grid points are prime too. On the third try, all six fail.</p>
+<div class="box">
+<div class="buttons"><button data-depth="0">Original pair</button><button data-depth="1">First stretch</button><button data-depth="2">Second stretch</button><button data-depth="3">Third stretch</button></div>
+<p id="chainText" aria-live="polite"></p><div class="chain" id="chainList"></div>
+<div class="row verify"><button id="chainVerify">Check all 14 primes</button><span id="chainStatus" aria-live="polite"></span></div>
+</div>
+<p class="note">Only a short middle segment is stretched the second time. We do not require every point on a 49-step line to be prime. This targeted search proves that two rounds are possible. Every fixed starting pair eventually fails if we keep choosing the middle two. Whether different pairs can reach arbitrarily many rounds remains open. <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/expansion/verify_central.py">Check the certificate ↗</a></p>
+<details><summary>Why must a fixed pair eventually stop?</summary>
+<p>Each time we keep the middle two points, their midpoint moves seven times farther from the origin. The gap between their grid positions stays one step. If we track remainders after division by the first prime, those midpoint coordinates eventually repeat. The left point then gives a larger multiple of the original prime. The argument gives a limit, which can be far beyond the first actual failure.</p></details>
+</section>
+<section id="forecast">
+<div class="kicker"><i></i>04 · A separate forward test</div>
+<h2>How often does it <span>work?</span></h2>
+<p>We recorded a <a href="https://github.com/JoeLorenzoMontano/prime-light/commit/118d1fe94ef7c7ecfedee204404c273417e7aa49">forecast before counting</a>. Then we expanded every eligible prime pair in a fresh sample above 100 trillion. The gap was at most 600. The twelve-prime example above came from a different, targeted search.</p>
+<div class="box">
+<div class="row"><span class="eyebrow">Choose a scale</span><div class="buttons"><button data-m="5">Fivefold</button><button data-m="7">Sevenfold</button></div></div>
+<div class="metrics"><span>Forecast<b id="expected"></b></span><span>Observed<b id="observed"></b></span><span>Starting pairs<b id="pairs"></b></span></div>
+<p id="success"></p>
+<table><thead><tr><th>Prime interiors from left</th><th>Forecast</th><th>Observed</th></tr></thead><tbody id="prefix"></tbody></table>
+<div class="row choose"><label for="sample">Complete example <strong id="sampleId"></strong></label><button id="audit">Check this example</button></div>
+<input id="sample" type="range" min="1" value="1" max="1">
+<div id="examples"></div><p id="sampleCheck" aria-live="polite"></p>
+</div>
+<p>The first test found 125 complete fivefold rows against about 101 predicted. Would the extra successes persist? In a <a href="https://github.com/JoeLorenzoMontano/prime-light/commit/0c26acdf5426214bdd437769649aaf1343708027">fresh fivefold test</a> the model forecast 583 and we counted 557. The excess disappeared.</p>
+<h3>What do small divisors explain?</h3>
+<p id="intro"></p>
+<div class="box">
+<label for="cut">Check divisors through <strong id="cutLabel"></strong></label>
+<input type="range" min="0" max="5" id="cut" value="3">
+<div class="row"><span>Prime pairs remaining</span><b id="remaining"></b></div>
+<div class="row"><span>Complete expansions</span><b id="complete"></b></div>
+<div class="row"><span>Comparison estimate</span><b id="reference"></b></div>
+<p id="controlText" class="note"></p>
+</div>
+<details><summary>What was compared?</summary>
+<p>The forecast uses a conjectural formula for how often a collection of polynomial values are all prime. It allowed other primes to fall between the chosen positions. The extra comparison starts with grid steps where one or both original numbers are composite. At each cutoff both groups must pass the same checks on all original and interior numbers.</p>
+<p>For each starting gap, we multiply the success fraction in that comparison group by the number of surviving prime pairs. The sum estimates how many successes we'd see if passing the checks and having the same gap explained all of the difference. This is a descriptive comparison. The small number of complete rows limits what we can infer.</p>
+</details>
+</section>
+</main>
+<footer class="wrap"><a href="occupancy.html">← Six in a line</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/expansion">Research &amp; data ↗</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/lean">Lean proofs ↗</a></footer>
+<script src="occupancy.js"></script>
+<script src="expansion-data.js"></script>
+<script src="expansion.js"></script>
+</body>
+</html>

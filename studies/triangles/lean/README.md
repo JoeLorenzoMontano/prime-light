@@ -59,3 +59,13 @@ lean -DwarningAsError=true Scale.lean
 * [Scale.lean](Scale.lean) checks coordinate contraction from the two projections and the eight-position residue table modulo 13.
 
 These files cover the stated integer arithmetic. The [Lucas certificate](../occupancy/verify_six.py) independently proves primality and excludes all other primes in the 421-integer interval. [witness.py](../occupancy/witness.py) checks the finite case for turns. [scale.py](../occupancy/scale.py) checks the two-scale example. The [mathematical note](../occupancy/MATH.md) distinguishes these results from conjectural counts.
+
+## Forward expansion
+
+Use Lean 4.19.0 with Std. Run each file independently with the warnings-as-errors option as in the [study commands](../expansion/README.md).
+
+* [ScaleLimit.lean](ScaleLimit.lean) checks the divisor obstruction at every integer scale above one except 5 and 7. The proof uses the first interior position at small scales and seven successive positions at larger scales.
+* [Expansion.lean](Expansion.lean) verifies the sevenfold formula, reversal, the exact endpoint criterion modulo 13 and the counting distinction between endpoint and parameter residues.
+* [Joint.lean](Joint.lean) verifies the common signed sum, the joint tests at 7, 13 and 19 and the twelve example numerators.
+
+The [twelve-prime trial division](../expansion/verify_joint.py) and [fourteen-prime certificate](../expansion/verify_central.py) are standard Python checks. The [central stopping argument and finite branching analysis](../expansion/GEOMETRY.md) are separate from the formalizations.

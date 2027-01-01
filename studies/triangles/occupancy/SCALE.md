@@ -63,4 +63,4 @@ Of the 74 scanned six-point lines, 60 contracted to two composite norms, eight t
 
 [scale.py](scale.py) checks all eight by trial division. The smaller primes are consecutive in the sequence 1 modulo 6. The six larger values have intervening primes even in that sequence. The denominator of 74 was selected for six prime interior values. One match among these lines gives no estimate of how often a random smaller prime pair succeeds.
 
-A clean next experiment would start from new smaller pairs sorted by $d\bmod13$ and predict the count of six prime interiors **before** expanding them. It should include the four forbidden classes as checks and compare ordinary divisibility screens on the same candidates.
+The [forward test](../expansion/README.md) now starts from new smaller pairs and compares the predictions with complete rows, including the four forbidden classes and matched divisibility screens.

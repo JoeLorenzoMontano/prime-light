@@ -46,7 +46,7 @@ function segment([d,t],scale){
   });
 }
 if(typeof module!=='undefined')module.exports={checkRun,gridPrime,residues,segment};
-if(typeof document!=='undefined'){
+if(typeof document!=='undefined'&&typeof gridStudy!=='undefined'){
   const $=id=>document.getElementById(id),put=(id,value)=>{$(id).textContent=value;};
   const fmt=n=>n.toLocaleString('en-US'),percent=(x,y)=>(100*x/y).toFixed(2)+'%';
   const {examples,stages}=gridStudy;

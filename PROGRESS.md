@@ -6,6 +6,14 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · Which enlargements work?
+
+[Explore two prime pairs](expansion.html) · [Study and replication](studies/triangles/expansion/README.md) · [Mathematical argument](studies/triangles/expansion/GEOMETRY.md) · [Lean scope](studies/triangles/lean/README.md)
+
+Five and seven are the only integer enlargement factors above one that can give primes above 7 at every interior position of a shortest edge. We verified one starting pair attaining both scales. A second pair gives two complete sevenfold expansions along the center, followed by six composites. A fixed starting pair must eventually fail along this path. The possible depth across different starting pairs remains open.
+
+In a separate test of 16,754,176 prime pairs with initial gaps of at most 600, 125 expanded completely at 5× and 16 at 7×. The model forecast 100.97 and 16.79. In a fresh fivefold replication we found 557 against a forecast of 583.24. The initial excess did not repeat. Most of the observed difference between prime starters and the comparison group disappeared after checking small divisors.
+
 ## Update · Six consecutive primes with the same wave reading
 
 [Try both examples](occupancy.html) · [Counts, scope and reproduction](studies/triangles/occupancy/README.md) · [Verify all 421 integers](studies/triangles/occupancy/verify_six.py) · [Geometry](studies/triangles/occupancy/MATH.md) · [Lean](studies/triangles/lean/README.md)
@@ -14,7 +22,7 @@ A targeted search found six consecutive ordinary primes of the form $10355915694
 
 In a separate scan with starting prime between 1 and 100 trillion and first gap up to 600, a forecast recorded before counting predicted 416,993 three-prime starts. We counted 416,201. Intervening eligible primes reduce that number to 15,848 consecutive triples. Screening divisors through 31 removed 99.84% of the average log score gain over a linear comparison. We have no general next-prime rule.
 
-[Two-scale follow-up](studies/triangles/occupancy/SCALE.md) · Across all three ranges, one of 74 six-point lines shrank to a pair of prime grid neighbors. The next question is how often that construction works when starting with fresh smaller pairs.
+[Two-scale follow-up](studies/triangles/occupancy/SCALE.md) · Across all three ranges, one of 74 six-point lines shrank to a pair of prime grid neighbors. The forward test above now addresses how often fresh smaller pairs expand successfully.
 
 ## Update · Can we predict the next angle?
 

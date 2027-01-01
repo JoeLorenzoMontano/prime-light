@@ -6,6 +6,12 @@
 
 This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
 
+## January 1, 2027 · Growing a prime pair
+
+[Two examples](../../expansion.html) · [The forward test](expansion/README.md) · [Bounds and the central chain](expansion/GEOMETRY.md)
+
+We found a pair of grid neighbors that gives four primes at 5× and six at 7×, and a second pair where the central step expands twice. The forward test and fivefold replication separate these selected examples from the frequencies of complete runs.
+
 ## January 1, 2027 · Six in a line
 
 [Interactive examples](../../occupancy.html) · [Main results](occupancy/README.md) · [Remainder proofs](occupancy/MATH.md) · [Two scales](occupancy/SCALE.md)

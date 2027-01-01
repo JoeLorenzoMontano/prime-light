@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[One step, twelve primes](expansion.html)** · Stretch two grid neighbors by five and seven. See all twelve primes, try a second pair that expands twice, and test the third round where every position fails. [Forward scan of 16,754,176 pairs](studies/triangles/expansion/README.md) · [Proofs and limits](studies/triangles/expansion/GEOMETRY.md) · [Fourteen-prime certificate](studies/triangles/expansion/verify_central.py).
+
 **[Six in a line](occupancy.html)** · Six consecutive ordinary primes share a signed four-wave count. They reach the longest straight run and shortest six-point span for the shortest triangular-grid step. Explore a separate test through 100 trillion and see what happens when the grid shrinks by a factor of seven. [Research](studies/triangles/occupancy/README.md) · [Primality certificate](studies/triangles/occupancy/verify_six.py) · [Two scales](studies/triangles/occupancy/SCALE.md) · [Lean checks](studies/triangles/lean/README.md).
 
 **[The +24 rule](angles.html)** · Follow prime points on a triangular grid. Test the next gap, explore 1,533 real attempts and compare shuffled angles with composite controls. [Held-out results](studies/triangles/angles/README.md) · [Geometry and limits](studies/triangles/angles/GEOMETRY.md) · [Lean verification](studies/triangles/lean/LatticeShells.lean).
