@@ -6,6 +6,18 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · Six equally spaced primes, and what a counter can forget
+
+[Play the experiment](index.html) · [Inspect the formal checks](studies/groups/lean/README.md) · [See the scan](studies/sixes/README.md) · [Test the noisy fit](studies/reach/README.md)
+
+For these two filters, one measurement short of the worst-case guarantee, we can now describe exactly when the prime pattern is ambiguous. The [period argument](studies/groups/PERIODS.md) reduces it to finding a column filled by six equally spaced primes and another column containing only composites. A full sieve through starting positions of one billion found 5,020 runs in the two families. Of these, 3,262 admitted multiple labels. An independent binary decoder resolved all of them with one more measurement. This scan used arithmetic labels, independently of the wave simulation.
+
+The [counter study](studies/groups/COUNTERS.md) shows that for 13 weights the smallest universal rollover is 17. A counter that rolls over at 18 loses information at start 13,489. For seven weights the minimum is seven. These results use exhaustive integer checks, including real prime witnesses for every smaller modulus. Three Lean 4 files cover the concrete 24,007 example and the finite difference conditions for sufficient moduli 128 and 32. The prime-to-difference argument is written out separately.
+
+On the fresh interval from 60,001 through 78,000 the 13-weight direct fit missed two primes. The 15-weight direct fit recovered all 4,800 eligible labels despite 450 incorrectly rounded totals. The first tie is possible with a change of 0.09261777 to one stored reading. This is a measured-data guarantee in a numerical simulation.
+
+A remaining research question concerns how often the exceptional patterns occur. The [counting study](studies/sixes/README.md) separates proven upper bounds from predictions conditional on the Hardy–Littlewood prime tuples conjecture. The frequency data already encode arithmetic information. The studies do not give a new rule for predicting where primes will occur independently of those inputs.
+
 ## Update · How 23 readings pin down 35 answers
 
 [An exact result for two filters](studies/groups/UNIQUE.md) grew out of the simulation. For a progression in steps of 60 starting above 7, 23 overlapping totals with our 13 weights always identify the 35 prime indicators uniquely among all binary assignments. The example starting at 24,007 proves that 22 totals can be insufficient. The proof uses an exhaustive integer recurrence and a forced composite every seventh position. [Try the last reading](groups.html#limit).

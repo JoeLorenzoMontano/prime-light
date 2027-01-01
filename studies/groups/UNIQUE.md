@@ -1,5 +1,7 @@
 # How many exact totals force a unique prime pattern?
 
+[Proof by periodicity](PERIODS.md) · [Lean verification and scope](lean/README.md) · [Smallest sufficient counters](COUNTERS.md) · [All six-prime runs through one billion](../sixes/README.md)
+
 **A sharp result for two specific sets of weights.** Write down 35 numbers in steps of 60 starting anywhere above 7. Encode a prime as 1 and anything else as 0. Slide the following 13 weights across this row, moving by one slot each time.
 
 $$

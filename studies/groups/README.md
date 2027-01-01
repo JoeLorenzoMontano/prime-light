@@ -2,6 +2,8 @@
 
 [Interactive experiment](../../groups.html) · [Sharp uniqueness proof](UNIQUE.md) · [Internal test plan](plan.md) · [Results](archive/scores.csv) · [Asymptotic argument](ONESIDED.md)
 
+**Further work.** [Explore the updated lab](../../index.html), [read the periodic proof](PERIODS.md), [check the smallest sufficient counters](COUNTERS.md) and [verify the Lean files](lean/README.md). The [six-prime scan](../sixes/README.md) and [15-weight follow-up](../reach/README.md) test the next questions.
+
 A wave can give a poor answer about one number and a precise answer about several numbers together. Take **40,529**, a prime. The single-number score was 0.353, below our threshold of 0.5. The score for its group was 74.09061. Rounding to 74, then using overlapping groups, put the prime back in the right place.
 
 Two questions have different answers.

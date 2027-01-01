@@ -115,6 +115,11 @@ def main():
     print(run('studies/echo', 'verify.py').strip())
     print(run('studies/echo/blind', 'verify.py').strip())
     print(run('studies/groups', 'verify.py').strip())
+    print(run('studies/groups', 'periods.py').strip())
+    print(run('studies/groups', 'counters.py').strip())
+    print(run('studies/reach', 'robustness.py').strip())
+    print(run('studies/reach', 'view.py', '--check').strip())
+    print(run('studies/sixes', 'verify.py', '--quick').strip())
     print('All checks passed')
 
 

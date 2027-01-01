@@ -4,6 +4,12 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[The last reading](index.html)** · The new homepage lets you play through the 24,007 example, browse 5,020 runs of six evenly spaced primes, compare two counters and push a simulated reading to its first tie. The original [wave mixer](mixer.html) and earlier experiments remain available.
+
+**[What makes two patterns indistinguishable?](studies/groups/PERIODS.md)** · An argument using periodic sequences classifies every ambiguity at the lengths of interest. For the 13 weights and 35 slots, keeping the remainder of each total on division by 17 suffices. Division by 18 can fail. [Sharp counter limits](studies/groups/COUNTERS.md) · [Lean 4 checks and scope](studies/groups/lean/README.md) · [Billion-start scan](studies/sixes/README.md).
+
+**[What happens past 60,000?](studies/reach/README.md)** · A best fit using 15 weights recovered all 1,605 primes among 4,800 eligible numbers through 78,000 on two grids of the same simulation. The fit tolerated changes strictly below 0.09261777 to each archived total. This is a result about decoding an arithmetic spectrum. Priority for the new formulations remains unverified.
+
 **[How many readings force a prime pattern?](studies/groups/UNIQUE.md)** · For our 13 weights, 23 exact overlapping totals always determine 35 prime indicators in steps of 60 above 7. With 22 totals a real example has two answers. In a separate simulation, grouping recovered all 2,812 primes from 30,001 to 60,000. [Try the example](groups.html#limit) · [Read the study](studies/groups/README.md) · [Review the asymptotic argument](studies/groups/ONESIDED.md).
 
 **[Can two readings be wrong?](studies/echo/blind/README.md)** · A blind search found 6,147 reference zeros. Revised time settings increased the minimum distance between the filters’ own zeros by more than 66 times through height 6,500. In noisy tests, a simple check on the original settings could work as well with one mix as with two. [Explore the tradeoff](blind.html) · [Inspect the bound](studies/echo/blind/SEPARATION.md).
@@ -30,17 +36,18 @@ For the experiment in this chart, we set wave speed proportional to height. The 
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Visit [the local lab](http://127.0.0.1:8000/). Start with [the hidden radius](http://127.0.0.1:8000/shape.html). Choose **Fit the curve**, then **Reveal check**. Three tones determine the fit. The next three test it. The interface uses plain JavaScript, Canvas and precomputed data. It needs no build, account or external API.
+Visit [the local lab](http://127.0.0.1:8000/). Try **Take reading 23** to resolve the opening example. For the original geometry study, open [the hidden radius](http://127.0.0.1:8000/shape.html). Choose **Fit the curve**, then **Reveal check**. Three tones determine the fit. The next three test it. The interface uses plain JavaScript, Canvas and precomputed data. It needs no build, account or external API.
 
 | Experiment | What to try |
 | --- | --- |
+| [The last reading](index.html) | Compare periodic swaps, explore six-prime runs, change the rollover setting and test the measurement margin. |
 | [Prime groups](groups.html) | Change one prime label, solve overlapping totals and see why the 23rd reading matters. |
 | [Blind test](blind.html) | Change the agreement tolerance, noise model and sensor positions. |
 | [Single sensor](echo.html) | Change sensor position, compare three and five time scales and test the size of a simulated ring. |
 | [Ring lab](ring.html) | Compare two probe arrangements, explore a collision forecast and test noise controls. |
 | [Prime patterns](lattice.html) | Inspect how the eight signs separate 419 and 421, why 4,153 is missed and how the comparison changes with frequency range. |
 | [Reflection lab](nulls.html) | Browse 1,000 dips, hide the reference markers and change loss or the wall shape in a separate circuit model. |
-| [Wave mixer](index.html) | Combine zero heights on a logarithmic axis, inspect prime powers and compare paths through a light-based model. |
+| [Wave mixer](mixer.html) | Combine zero heights on a logarithmic axis, inspect prime powers and compare paths through a light-based model. |
 | [Optical shell](shell.html) | Compare field cancellation under different conditions at the outer boundary. |
 | [Ringdown](ringdown.html) | Change the arc radius and inspect how the selected damped resonances move. |
 | [Inverse geometry](shape.html) | Recover a hidden curve, then fit the first four zero heights and check the next two. |
@@ -74,6 +81,20 @@ python verify.py
 ```
 
 In Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`. The checks use stored simulation traces and do not need a SPICE installation. The root command checks the links and downloads, compares both new interactive datasets with their source records, verifies archived results and runs 38 unit tests plus analytic checks. It does not repeat the optimization searches. Each study includes separate instructions for that.
+
+For the new experiments, run the following additional checks from the repository root. The full scan recomputes the entire prime progression search. The Node.js check exercises the same solver that powers the interactive page. See [Lean setup and trust assumptions](studies/groups/lean/README.md) to verify the formal statements independently.
+
+```sh
+python -B studies/sixes/verify.py --full
+python -B studies/groups/verify.py --full
+node studies/reach/check_site.js
+```
+
+| Study | Supporting material |
+| --- | --- |
+| Periodic ambiguity | [Proof and count](studies/groups/PERIODS.md) · [Counter limits](studies/groups/COUNTERS.md) · [Lean](studies/groups/lean/README.md) |
+| Six-prime runs | [Criterion and conditional predictions](studies/sixes/README.md) · [All examples](studies/sixes/runs.csv) |
+| Wave fit to 78,000 | [Simulation and exact stability audit](studies/reach/README.md) · [Results](studies/reach/results.csv) |
 
 | Study | Reproduction guide | Selected records |
 | --- | --- | --- |

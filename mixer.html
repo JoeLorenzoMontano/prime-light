@@ -1,0 +1,128 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Prime Light · A Riemann zero explorer</title>
+<style>
+*{box-sizing:border-box}body{background:#07090f;color:#f4f5ff;margin:0;font:16px/1.55 system-ui,sans-serif}main,header{width:min(1140px,92%);margin:auto}header,.row,nav,.controls,label,.tags{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:76px;border-bottom:1px solid #242733}b{font-size:20px;letter-spacing:-.6px}svg{vertical-align:middle;margin-right:10px}button,input{cursor:pointer;font:inherit;color:inherit}button{border:1px solid #323746;background:#141722;border-radius:24px;padding:9px 17px;font-size:14px;font-weight:550}button:hover,button.on{background:#252b41;color:white;border-color:#818eb7}header button{background:none;border:none;color:#bfc6db}h1{font-size:clamp(38px,5.7vw,72px);letter-spacing:-.06em;line-height:1.1;margin:42px 0 12px;font-weight:550}em{font-style:normal;background:linear-gradient(110deg,#78ecff,#ab9aff,#ff98ca);background-clip:text;color:transparent}p{color:#adb5cb;margin:8px 0 18px}nav{justify-content:flex-start;gap:6px;margin:28px 0 15px}nav button{background:transparent;color:#abb2c9;border-color:transparent}nav button.on,#play{background:#ebeaff;color:#121326;border-color:transparent}section,dialog{background:#10131d;border:1px solid #2c3041;border-radius:21px;overflow:hidden;color:inherit}.stage{background:radial-gradient(ellipse at center,#101733,#060810 75%)}.row,.controls{padding:19px 25px}.tags{justify-content:flex-start;flex-wrap:wrap;color:#bbc3da;font-size:13px}.tags span:before{content:'';display:inline-block;background:var(--c);width:8px;height:8px;border-radius:50%;margin-right:7px;box-shadow:0 0 11px var(--c)}small,output{font:13px ui-monospace,monospace;letter-spacing:.03em;color:#9ee6f7}small{letter-spacing:.13em;font-size:11px;text-transform:uppercase}canvas{display:block;width:100%;height:clamp(260px,33vh,390px);touch-action:pan-y;cursor:crosshair}#read{padding:0 25px 18px;font:13px/1.6 monospace;color:#c9cee2}.controls{border-top:1px solid #292d3c;gap:40px}.control{flex:1;min-width:0}label{font-size:14px;margin-bottom:8px}input{width:100%;accent-color:#afa4ff;margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:30px 0 55px}h2{letter-spacing:-.04em;font-size:25px;margin:5px 0}a{color:#9de3ff}dialog{max-width:min(600px,95%);max-height:85vh;overflow:auto;padding:26px}dialog::backdrop{background:#03050bc9}#close{float:right}#formula{font:16px/1.6 monospace;color:#c6bbff}#presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}#presets button{padding:6px 14px}footer{border-top:1px solid #262b39;padding:20px 0 40px;font-size:13px;color:#949db4}#reset{font-size:20px;padding:5px 10px}
+@media(max-width:650px){.controls,.grid{display:grid;grid-template-columns:1fr;gap:14px}.controls,.row{padding:15px}.tags{gap:9px;font-size:11px}nav{gap:0;justify-content:space-between}button{font-size:13px;padding:9px 11px}header{height:60px}h1{margin-top:27px}#read{padding:0 15px 14px}#play{white-space:nowrap}#presets button{font-size:12px}p{font-size:15px}}
+.arm{display:flex;align-items:center;gap:8px;font:13px monospace;margin:12px 0;white-space:nowrap}.arm span{width:18px}.arm i{height:4px;background:linear-gradient(90deg,#67eddd,#bf99ff);box-shadow:0 0 10px #87b4ff77;border-radius:4px}.arm i:after{content:"";float:right;width:3px;height:14px;margin-top:-5px;background:white}summary{cursor:pointer;color:#beafff}#gain{text-align:right}#models button.on{background:#beafff;color:#111428}#models button{font-size:13px}input:disabled{opacity:.35} @media(max-width:590px){nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}#models{gap:5px}.arm i{flex-shrink:1}}
+main>nav{flex-wrap:wrap}.shell{text-decoration:none;color:#81ebdc;border:1px solid #30615d;border-radius:22px;padding:8px 12px;font-size:14px;background:#12302e66;font-weight:600;margin-left:8px}@media(max-width:1110px){nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}.shell{grid-column:span 1;margin:4px 0 0;text-align:center}}
+</style>
+<header><b><svg width="34" height="34" viewBox="0 0 34 34"><g stroke-width="3" stroke-linecap="round"><path stroke="#63edff" d="M2 15v5M7 10v14"/><path stroke="#8aa3ff" d="M12 4v24M17 10v14"/><path stroke="#cb9fff" d="M22 6v22M27 12v10"/><path stroke="#ffa1bf" d="M32 15v4"/></g></svg>Prime Light</b><div><button id="reset" title="Reset all" aria-label="Reset all">↺</button><button onclick="guide.showModal()">Field notes ↗</button></div></header>
+<main><h1>The shape of <em>primes</em></h1><p id="intro"></p>
+<nav><a class="shell" href="index.html">Prime Light home</a><button>Wave mixer</button><button>Prime signal</button><button>Light lab</button><button>Path test</button><a class="shell" href="shell.html">Shell lab ↗</a><a class="shell" href="ringdown.html">Ringdown ↗</a><a class="shell" href="shape.html">Shape lab ↗</a><a class="shell" href="search.html">Shape search</a><a class="shell" href="laws.html">Speed lab</a><a class="shell" href="nulls.html">Reflection lab</a><a class="shell" href="lattice.html">Prime patterns</a><a class="shell" href="ring.html">Ring lab</a><a class="shell" href="echo.html">Single sensor</a><a class="shell" href="blind.html">Blind test</a><a class="shell" href="groups.html">Prime groups</a></nav><div id="research" hidden>
+<section>
+<div class="row"><div class="tags"><span style="--c:#5ce9da">Actual gap</span><span style="--c:#c09aff">Model</span></div><small>Zeros 201–400</small></div>
+<svg id="plot" style="background:#080b16;display:block;width:100%;height:265px;fill:#a8afc7;font:11px monospace" role="img" aria-label="Actual and predicted gaps versus starting zero number"></svg>
+<div class="row"><div><small>Mean absolute gap error</small><h2 id="metric"></h2></div><output id="gain"></output></div>
+<div class="controls"><div class="control"><label for="pan">Starting zeros <output id="window"></output></label><input id="pan" type="range" min="0" max="158" value="0"></div><div class="control"><label for="offset">Path stretch <output id="err"></output></label><input id="offset" type="range" min="-1" max="1" step="0.01" value="0"></div></div>
+</section>
+<div id="models" class="tags" style="margin-top:16px"></div>
+<p id="desc"></p>
+<p><a href="shell.html">Next experiment · Can a shell generate the delays on its own? →</a></p><div class="grid"><article><small>Physical analogy</small><h2>Five delays, one scale</h2><div id="arm"></div>
+<p>Set height 600 to a vacuum wavelength of 1,550 nm. Each extra path length is 600 × 1.55 μm × ln p / (2π). At height t, that gives phase t ln p. A uniform stretch changes every phase even when the length ratios stay fixed.</p>
+<button id="detune">Stretch 0.1%</button> <button id="tune">Restore paths</button>
+<p>These are optical path differences in a hypothetical interferometer. Reading a signed sine requires a phase reference. A real device would also need a frequency sweep, weighting, dispersion control and a way to compute the smooth trend.</p></article>
+<article><small>Held-out comparison</small><h2>How much is predictable?</h2><p>We explored zeros 1–200, then fixed five prime paths before testing the next 200. The chart shows 41 gaps at a time. The error uses all 199 gaps between zeros 201 and 400. Lower is better.</p>
+<p>With no stretch the error fell from 0.4303 to 0.2104. All four blocks of 50 zeros improved. A 1% stretch pushed error to 0.6381. In 2,000 simulations with independent random starting phases, the best error was 0.2355.</p>
+<p>This model uses arithmetic from the start. Its success shows that prime phases carry information about the gaps. It leaves open whether a physical system could generate those phases on its own.</p>
+<details><summary>Equations and reproducibility</summary><p>For the nth zero, solve y(ln y − 1) + 7/8 = n − 1/2 with y = t/(2π) above 1. This is the smooth Riemann–von Mangoldt count at the midpoint of a step.</p>
+<p>Our heuristic estimate is t + 2 Σ sin(t ln p) / (√p ln y). It uses the first harmonic of each prime in a linearized counting correction. It omits repeated harmonics and higher-order terms. This finite approximation has no exactness guarantee.</p>
+<p>Subtract consecutive estimates, then average the absolute differences from the measured gaps in zero-height units. For the phase control add one fixed random angle per path across all t, uniform on [0, 2π), NumPy default_rng(867), shape (2000, 1, 5). Heights come from mpmath.zetazero at 15 decimal digits.</p>
+<a href="https://mathworld.wolfram.com/Riemann-vonMangoldtFormula.html">Zero counting</a> · <a href="https://www.rp-photonics.com/free_spectral_range.html">Cavity modes</a> · <a href="gaps.csv" download>Download test data</a></details>
+</article></div></div>
+<div id="classic">
+<section><div class="stage"><div class="row"><div class="tags" id="legend"></div><button id="play"></button></div><canvas aria-label="Interactive wave plot"></canvas><div id="read"></div></div><div class="controls" id="controls"></div></section><div id="presets"></div>
+<div class="grid"><article><small id="type"></small><h2 id="title1"></h2><p id="explain"></p><div id="formula"></div></article><article><small>Try it yourself</small><h2 id="title2"></h2><p id="tryit"></p><button id="next"></button></article></div>
+</div><footer>400 positive zero heights calculated with mpmath · <a href="https://mathworld.wolfram.com/LandausFormula.html">Landau’s formula</a> · <a href="https://math.mit.edu/~drew/grh/">Lean verification</a> · <a href="https://physics.nist.gov/cuu/Constants/Value/c.html">NIST light constant</a></footer></main>
+<dialog id="guide"><button id="close" onclick="guide.close()">Close</button><h2>Reading the waves</h2>
+<p>A zero is an input where the zeta function returns zero. Think of the input as a point with two coordinates. The first positive nontrivial zero sits at (½, 14.134725…). Its height γ gives a wave with about 2.25 cycles per unit of ln x. The ½ controls growth in the explicit formula. It is never a distance from a prime.</p>
+<h2>What the critical line means</h2><p>The Riemann hypothesis says that every nontrivial zero has horizontal coordinate ½. The heights in this experiment were computed numerically. Finite simulations cannot establish a statement about every zero. The <a href="https://math.mit.edu/~drew/grh/">Lean verification notes</a> describe the separate formal work.</p>
+<h2>Why powers appear</h2><p>For a fixed integer x above 1, Landau’s formula gives the leading term of our average as T Λ(x) / (2π N √x), where T is the last height. Λ is ln p for x = p, p², p³, … and zero otherwise. Finite sums add ripples. A high score alone cannot certify a prime.</p>
+<h2>Could there be a resonator?</h2><p>The Hilbert–Pólya idea asks whether a mathematical operator could have these heights as its natural spectrum. An ideal one-dimensional vacuum cavity has evenly spaced modes fₘ = mc/(2L). Changing its length rescales every gap together. The zeta gaps vary. A deeper model would need to predict those gaps without loading them first.</p>
+<p>In the light lab, each mode gets a vacuum wavelength. The curves represent electric fields with chosen starting phases. A slow camera averages away the fast beats between distinct optical frequencies. The signed cosine score would require phase-sensitive measurement. Screen colors are illustrative.</p></dialog>
+<script src="zeros.js"></script><script>
+const $=id=>document.getElementById(id),cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),tabs=[...document.querySelectorAll('nav button')],tau=2*Math.PI,cos=Math.cos;
+let m=0,N=5,X=13,j=1,L=620,t=0,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,W,H,cache=[],last=0;
+function signal(x){let s=0;for(let k=0;k<N;k++)s-=cos(G[k]*Math.log(x));return s/N}
+function kind(x){for(let d=2;d*d<=x;d++)if(x%d===0){let a=x;while(a%d===0)a/=d;return a===1?1:2}return 0}
+let names=['Prime','Prime power','Other composite'],colors=['#68efdf','#ffa962','#626d93'];
+function control(l,id,v,max,min=1){return '<div class="control"><label for="'+id+'">'+l+'<output id="'+id+'v"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+v+'"></div>'}
+function set(a){
+m=a;tabs.forEach((b,i)=>{b.classList.toggle('on',i===a);b.setAttribute('aria-pressed',i===a)})
+$('classic').hidden=m===3;$('research').hidden=m!==3
+if(m===3){$('intro').textContent='Can five light paths predict the gaps between zeros? Compare models and stretch the paths.';lab();return}
+$('intro').textContent=['Mix waves from Riemann zeros and watch how they line up at prime numbers.','Each bar measures how strongly the waves agree at one integer. Tap a bar to inspect it.','Give the first zero a wavelength. See where the others land on the light spectrum.'][m]
+$('legend').innerHTML=[['Individual waves','Average'],names,['First zero','Selected zero','Combined field']][m].map((v,i)=>'<span style="--c:'+(m===1?colors[i]:['#82deff',m?'#ff91c8':'white','white'][i])+'">'+v+'</span>').join('')
+$('controls').innerHTML=m===2?control('First wavelength','l',L,760,380)+control('Compare zero','j',Math.max(2,j),20,2):control('Waves mixed','n',N,200)+control('Inspect integer','x',X,100,2)
+$('controls').querySelectorAll('input').forEach(el=>el.oninput=update)
+$('presets').innerHTML='';for(let [label,v] of (m===2?[['Red · 700 nm',700],['Green · 530 nm',530],['Blue · 460 nm',460]]:[['Solo',1],['5 waves',5],['10 waves',10],['100 waves',100],['200 waves',200]])){let b=document.createElement('button');b.textContent=label;b.onclick=()=>{$(m===2?'l':'n').value=v;update()};$('presets').append(b)}
+$('type').textContent=['01 / Zeta zeros','02 / Landau’s formula','03 / Optical analogy'][m]
+$('title1').textContent=['A height becomes a frequency','Why nine lights up','What does c actually set?'][m]
+$('explain').textContent=['The first zero is ½ + 14.134725…i. Its height sets the speed of a cosine wave on a logarithmic axis. The white trace averages the first N inverted cosines. The moving dot scans the curve. Each ribbon surrounds one wave, with up to 12 shown.','9 is 3². A prime and its powers can both produce positive peaks. Compare 9 with 10, which has two different prime factors. Colors come from ordinary factorization, independently of the bar heights.','In vacuum, light travels at 299,792,458 m/s. Choose one wavelength to give our dimensionless frequencies physical units. We preserve their ratios, so higher zeros get shorter wavelengths. The animated waves span 2.2 first-mode wavelengths and run in slow motion. White shows their mean field. The screen uses false colors outside visible light.'][m]
+$('formula').textContent=['S(x) = −Σ cos(γₖ ln x) / N','x = pᵏ  →  Λ(x) = ln p','λₖ = λ₁ γ₁ / γₖ     ·     f = c / λ'][m]
+$('title2').textContent=['Start with a single wave','Repeat the 100-wave test','Does a simple cavity fit?'][m]
+$('tryit').textContent=['Choose Solo and compare 18 with 13. Then mix 100 waves. Watch the sign change at 13 and the strong response at 18 fade. The next view shows all 99 integers together.','Choose 100 waves. The top 25 include 24 primes and 9, missing 83. We used the known count of primes to pick 25. This is a ranking experiment, not a primality test.','Compare the first gaps, 6.8873 and 3.9888. A simple one-dimensional cavity has equally spaced consecutive modes. Moving the wavelength slider rescales the gaps but preserves their ratio. A physical explanation would have to predict that uneven spacing.'][m]
+$('next').textContent=['See the prime signal →','Explore light →','Test five paths →'][m]
+$('play').hidden=m===1;update();resize()
+}
+function update(){
+if(m===2){L=+$('l').value;j=+$('j').value;$('lv').textContent=L+' nm';$('jv').textContent='#'+j+' · '+G[j-1].toFixed(4)}
+else{N=+$('n').value;X=+$('x').value;$('nv').textContent=N;$('xv').textContent=X+' · '+names[kind(X)]}
+cache=Array.from({length:99},(_,i)=>signal(i+2))
+let hits=cache.map((s,i)=>[s,i+2]).sort((a,b)=>b[0]-a[0]).slice(0,25).filter(r=>!kind(r[1])).length
+let lam=L*G[0]/G[j-1]
+if(m===2){
+let marks=$('legend').children
+;[L,lam].forEach((l,i)=>marks[i].style.setProperty('--c','hsl('+Math.max(0,Math.min(280,(700-l)*.91))+',95%,67%)'))
+let scale=299792.458/L/G[0]
+$('formula').innerHTML='λₖ = λ₁ γ₁ / γₖ · f = c / λ<br><br>First two frequency gaps'+[1,2].map(i=>{let gap=G[i]-G[i-1];return '<div style="height:6px;margin:12px 0 4px;background:linear-gradient(90deg,#76edff,#cf92ff);width:'+gap*13+'%"></div>#'+i+' → #'+(i+1)+' · '+(gap*scale).toFixed(2)+' THz'}).join('')
+}
+$('read').textContent=m===2?'#1   '+(299792.458/L).toFixed(1)+' THz   ·   #'+j+'   '+lam.toFixed(1)+' nm / '+(299792.458/lam).toFixed(1)+' THz   ·   '+(lam<380?'Ultraviolet':'Visible')+'   ·   ratio '+(L/lam).toFixed(3)+'×':'x = '+X+'   ·   S(x) = '+signal(X).toFixed(4)+'   ·   '+(m?hits+'/25 primes in top 25':'γ'+(N===1?'':' max')+' = '+G[N-1].toFixed(6))
+$('play').textContent=run?'Ⅱ  Pause':'▶  Play';draw()
+}
+const line=(x,y,a,b,col)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=col;ctx.stroke()}
+function dot(x,y,c,r=4){ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill();ctx.shadowBlur=0}
+function label(v,x,y,col='#9da7c5'){ctx.fillStyle=col;ctx.fillText(v,x,y)}
+function draw(){
+if(!W||m===3)return
+let c=ctx,B=H*.46,A=H*.31,w=W-44;c.clearRect(0,0,W,H);c.font='11px monospace';c.textAlign='center';c.lineWidth=1
+for(let r=-2;r<=2;r++)line(0,B+r*A/2,W,B+r*A/2,r?'#1b2134':'#333950')
+if(m===1){
+let scale=A/Math.max(...cache.map(Math.abs)),dx=w/99
+cache.forEach((v,i)=>{let x=22+(i+.5)*dx,h=v*scale,col=colors[kind(i+2)]
+if(i+2===X){c.fillStyle='#ffffff22';c.fillRect(x-dx/2-2,5,dx+4,H-36);dot(x,B-h,'white',3)}
+c.fillStyle=col;c.fillRect(x-dx*.36,B,dx*.72,-h)
+if((i+2)%10===0||!i)label(i+2,x,H-14)})
+label('+',11,B-A);label('−',11,B+A);return}
+let light=m===2,ratio=G[j-1]/G[0],lam=L/ratio,end=Math.log(100),start=Math.log(2),count=light?2:Math.min(N,12)
+let pick=u=>Math.exp(start+u*(end-start))
+let col=l=>'hsl('+Math.max(0,Math.min(280,(700-l)*.91))+',95%,67%)'
+let fn=(i,u)=>light?cos(tau*(i?ratio:1)*(u*2.2-t*.12)):-cos(G[i]*(start+u*(end-start)))
+if(light){
+let g=c.createLinearGradient(22,0,W-22,0);for(let i=0;i<=32;i++)g.addColorStop(i/32,col(380+380*i/32));c.fillStyle=g;c.fillRect(22,H-39,w,7)
+for(let l of [380,500,620,760])label(l+' nm',24+w*(l-380)/380,H-10)
+for(let l of [L,lam]){let x=22+w*Math.max(0,l-380)/380;line(x,H-48,x,H-27,'white');dot(x,H-36,'white',3)}
+if(lam<380)label('← UV',39,H-53)
+}else for(let q of [2,3,5,10,20,50,100]){let x=22+w*(Math.log(q)-start)/(end-start);line(x,5,x,H-36,'#242a3e');label(q,x,H-14)}
+c.save();c.globalCompositeOperation='lighter'
+for(let i=0;i<count;i++){
+let color=light?col(i?lam:L):'hsl('+(180+155*i/Math.max(1,count-1))+',98%,65%)'
+let path=new Path2D()
+for(let x=0;x<=W;x+=1.5){let u=(x-22)/w;path.lineTo(x,B-A*fn(i,u))}
+c.strokeStyle=color;c.globalAlpha=.09;c.lineWidth=8;c.shadowBlur=12;c.shadowColor=color;c.stroke(path);c.shadowBlur=0;c.globalAlpha=.82;c.lineWidth=1.4;c.stroke(path)
+c.lineWidth=.65;c.globalAlpha=.16
+for(let a=1;a<=9;a++){c.beginPath();for(let x=0;x<=W;x+=3){let u=(x-22)/w;c.lineTo(x,B-A*fn(i,u+a*.0018)*(1-a*.024))}c.stroke()}
+}
+c.restore()
+let avg=u=>light?(fn(0,u)+fn(1,u))/2:signal(pick(u))
+let path=new Path2D()
+for(let x=0;x<=W;x+=N>20&&!light?.45:1)path.lineTo(x,B-A*avg((x-22)/w))
+c.lineWidth=2;c.strokeStyle='#ffffffde';c.shadowColor='#9eeaff';c.shadowBlur=7;c.stroke(path);c.shadowBlur=0;c.lineWidth=1
+if(!light){let u=(Math.log(X)-start)/(end-start),x=22+w*u;line(x,6,x,H-35,'#ffffff99');dot(x,B-A*avg(u),'white',5);label('x='+X,x,14,'white');u=t*.085%1;dot(22+w*u,B-A*avg(u),'#74f5ff',4)}
+}
+function resize(){let d=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.scale(d,d);draw()}
+function frame(ms){if(ms-last>40){if(run&&m!==3&&m!==1&&!document.hidden){t+=Math.min(.1,(ms-last)/1000);draw()}last=ms}requestAnimationFrame(frame)}
+tabs.forEach((b,i)=>b.onclick=()=>set(i));$('next').onclick=()=>{set((m+1)%4);document.querySelector('nav').scrollIntoView({block:'start'})}
+$('play').onclick=()=>{run=!run;update()};$('reset').onclick=()=>{N=5;X=13;j=2;L=620;t=0;err=segment=0;pickModel=2;$('pan').value=$('offset').value=0;set(m)}
+function inspect(e){let u=Math.max(0,Math.min(1,(e.clientX-cv.getBoundingClientRect().left-22)/(W-44)));if(m===2)$('l').value=Math.round(380+380*u);else $('x').value=m?Math.min(100,2+Math.floor(u*99)):Math.round(2*50**u);update()}
+cv.onpointerdown=inspect;cv.onpointermove=e=>{if(e.buttons)inspect(e)}
+window.onresize=resize;set(0);resize();frame(0)
+</script><script src="check.js"></script><script src="paths.js"></script></html>
