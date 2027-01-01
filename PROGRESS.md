@@ -6,6 +6,16 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · When both readings agree on a mistake
+
+A two-dimensional scan found 6,147 reference zeros through height 6,500 in each clean run. The independent reference entered only at scoring. With 0.01% gain errors the original two-weight rule accepted 25 extra edge readings in eight trials. Changing the log spacing and weight contrast removed all 25 at the original tolerance and retained every reference match. Stronger independent noise reversed the advantage on missed references.
+
+The [separation argument](studies/echo/blind/SEPARATION.md) bounds the closest ideal filter pair in the band. The improvement exceeds 66 times. The first height at which a pair can fall within 0.001 is bracketed between 14,476.35788 and 14,476.35791 for the revised settings. A narrow scan confirmed this prediction. This limit applies to the filters, independent of the zeta zeros.
+
+On eight new noisy trials a local check for possible filter zeros cleared all edge entries with one mix or two. Both retained 48,942 of 49,176 reference checks. A mode error shared before mixing defeated agreement. Placing three sensors around a circle canceled the leading effect of a shared angle offset on the two side sensors. Opposing offsets erased the benefit.
+
+[Try the controls](blind.html) · [Methods and limits](studies/echo/blind/README.md) · [Geometry](studies/echo/blind/FOLDED.md)
+
 ## Update · Which zeros come from the detector?
 
 We measured a simulated ring at one position and searched in two dimensions. A detector opposite the pulse produced 1,000 reference matches plus 310 crossings at the edges of the strip. A detector one third of the way around produced the same 1,000 matches plus 494 edge crossings. Changing the observation setting moved the extra crossings in a predictable way.

@@ -1,5 +1,7 @@
 # One pulse, five time scales
 
+**Follow-up** · [Blind tests through height 6,500](blind/README.md) · [Interactive comparison](../../blind.html)
+
 [Open the viewer](../../echo.html) · [Read the mathematical argument](PROOF.md) · [Compare the earlier ring](../ring/README.md)
 
 **Can a sensor add a zero that looks like part of the signal?** Yes. In this simulation, changing the detector position changed a repeating pattern along both edges of the critical strip. The first 1,000 interior zeros stayed in place. With a sensor at the pulse source, we can clear the edges by combining five time scales from a single recording. We can also change the weights and check which crossings stay put.

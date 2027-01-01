@@ -1,0 +1,7 @@
+# Follow-up on four new gain and noise draws
+
+We chose this rule after seeing the comparisons on seeds 9100–9107 and 10400–10403. The original design had fewer displaced positions under independent noise than the golden design, but it sometimes paired two edge artifacts. To test whether the original design can do both jobs, we will keep it and flag locations too close to a possible filter zero. This stage is separate from the original plan.
+
+For k = 2, b = 3 and j = 1 or 2 let M_j = F_2 + j F_b and L_j = 3 log(2) 2^d + j(1+b) log(b) b^d with d = 0.001. Require the usual agreement test and |M_j(z_j)| > d L_j for both candidates. This condition implies that a disk of radius d around each estimate contains no zero of its own ideal multiplier. It uses only the complex estimate and known filter, never the reference line or ordinates. Also report single-channel rejection with this condition applied only to j = 1.
+
+Use fresh seeds 11700–11703 at 0.0001 fractional gain RMS and 0.0001 additive field scale, separately for shared-record and independent tap perturbations, on grid A. Compare original agreement alone, guarded agreement, and the first output alone with and without the guard. Count missed reference positions, unmatched near-edge detections and other unmatched detections separately. Also include an explicit test of failure on synthetic interior coordinates close to an ideal exterior filter zero. A guarded procedure can reject real signals if they are close to that boundary. This is a diagnostic for this simulated device.

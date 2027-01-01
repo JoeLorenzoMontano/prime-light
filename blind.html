@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime Light · Can two readings be wrong?</title>
+<style>
+:root{color-scheme:dark;--ink:#f0f6fa;--dim:#adbed3;--line:#27384f;--cyan:#78f1d4;--iris:#b8a6ff;--gold:#ffbd74;--panel:#0e1b2d;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#172d45,transparent 58%) top/100% 750px no-repeat,#08101e;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}main,nav,footer{width:min(1060px,91%);margin:auto}nav,footer,.flex,.tabs{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}nav,footer{font-size:14px;padding:22px 0;border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);border-bottom:none;margin-top:45px;color:var(--dim)}nav a{font-weight:700;color:var(--ink);text-decoration:none}nav a:last-child, a{color:var(--cyan)}a{text-underline-offset:4px}nav svg{vertical-align:middle;margin-right:9px}header{padding:44px 0 30px}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.08}h1{font-size:clamp(38px,5.9vw,68px);margin:13px 0 17px}h2{font-size:clamp(28px,4vw,44px);margin:10px 0 16px}h3{font-size:22px}p{max-width:800px;color:var(--dim);margin:9px 0}header p{font-size:clamp(17px,2vw,20px)}.kicker,.tiny{font:650 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--cyan)}.tiny{color:var(--dim);letter-spacing:.065em}.surface,.pane{border-radius:20px;border:1px solid var(--line);background:linear-gradient(120deg,#132439,var(--panel));padding:clamp(15px,2.6vw,29px)}.pane{border-radius:15px;background:#091626;padding:19px}.group{margin:58px 0}.two,.duo{display:grid;grid-template-columns:1fr 1fr;gap:17px}.duo{grid-template-columns:.9fr 1.1fr;align-items:center}.note,.small{font-size:14px;color:var(--dim)}.note{margin:19px 0 0;border-radius:12px;padding:16px;background:#142b40;color:#d2e5f2;max-width:none}.tabs{justify-content:flex-start;gap:7px;margin:11px 0 21px}button,select,input{font:inherit;accent-color:var(--cyan)}button,select{border:1px solid #38516d;border-radius:11px;background:#182b42;color:var(--ink);font-size:14px;padding:10px 14px;cursor:pointer;font-weight:650}button[aria-pressed=true]{color:#082521;background:var(--cyan);border-color:var(--cyan)}button:hover,select:hover{border-color:var(--cyan)}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}input[type=range]{width:100%;margin:9px 0}.mono,output,.big{font-family:var(--mono);font-variant-numeric:tabular-nums}.big{font-weight:650;font-size:clamp(24px,3.8vw,42px);letter-spacing:-.045em;line-height:1.24;margin-top:8px}.mint{color:var(--cyan)}.iris{color:var(--iris)}.gold{color:var(--gold)}.level{background:#22354c;height:10px;border-radius:10px;overflow:hidden;margin:9px 0 16px}.level i{display:block;height:100%;background:var(--cyan);transition:width .2s}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metrics span{display:block;font-size:13px;color:var(--dim)}.metrics b{font:650 19px var(--mono)}.gridtop{margin-top:19px}.pane .small{font-size:13px}.rule{border-top:1px solid var(--line);padding-top:19px;margin-top:22px}.plot{width:100%;height:auto;display:block;max-width:520px;margin:auto}.ticks{margin:0 0 15px;color:var(--dim);font:12px var(--mono)}.track{height:7px;background:#243c52;border-radius:12px;margin:14px 0 21px;position:relative}.track:before{content:'';height:18px;width:2px;background:#fff;position:absolute;left:75%;top:-6px}.track i{width:13px;height:13px;border-radius:50%;position:absolute;top:-3px;background:var(--gold);transform:translateX(-50%)}.track .pass{background:var(--cyan)}details{padding:14px 0;border-top:1px solid var(--line);margin-top:18px}summary{color:var(--cyan);cursor:pointer;font-weight:600}.plot text{font-family:var(--mono)}strong{color:var(--ink)}table{border-collapse:collapse;width:100%;font:15px var(--mono);text-align:right}td,th{padding:11px 3px;border-bottom:1px solid var(--line)}th{color:var(--dim);font:600 13px system-ui,Arial,sans-serif}td:first-child,th:first-child{text-align:left}td:first-child{font:600 15px system-ui,Arial,sans-serif}
+@media(max-width:760px){.two,.duo{grid-template-columns:1fr;gap:12px}.duo{gap:16px}header{padding:26px 0 16px}.group{margin:38px 0}.surface{padding:15px;border-radius:16px}.pane{padding:13px}.tabs{gap:6px}button,select{font-size:13px;padding:9px 10px}.metrics span{font-size:12px}.small{font-size:13px}.note{padding:13px}.plot{max-width:310px}.tiny{font-size:11px}td,th{font-size:12px}td:first-child{font-size:13px}.metrics b{font-size:18px}.big{font-size:30px}nav{padding:17px 0}footer{margin-top:24px}}
+@supports not (aspect-ratio:1 / 1){.tabs button{margin:3px 5px 3px 0}}
+</style></head>
+<body>
+<nav><a href="index.html"><svg width="32" height="20" viewBox="0 0 32 20" aria-hidden="true"><path d="M0 10H6L10 2L16 18L22 2L26 10H32" stroke="#78f1d4" stroke-width="2" fill="none"/></svg>Prime Light</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/echo/blind">Data &amp; proof</a></nav>
+<main>
+<header><div class="kicker">Ring experiment &nbsp; / &nbsp; Blind search &nbsp; / &nbsp; Simulation</div>
+<h1>Can two readings be wrong?</h1>
+<p>We searched a simulated wave for zeros without telling the solver where to look. It found all 6,147 reference positions in a clean signal. Add noise and the two readings can agree on the wrong answer.</p></header>
+<section class="surface">
+<div class="kicker">01 &nbsp; / &nbsp; Change the experiment</div>
+<div class="tabs" id="noise"><button data-mode="gain" aria-pressed="true">Calibration only</button><button data-mode="highshared" aria-pressed="false">Shared noise</button><button data-mode="hightaps" aria-pressed="false">Separate noise</button></div>
+<div class="flex"><label for="cut">How close must two zeros be?</label><output id="limit" class="mint"></output></div>
+<input id="cut" type="range" min="0" max="21" value="15" step="1">
+<div class="flex ticks"><span>Stricter</span><button id="reset">Reset to 0.001</button><span>Looser</span></div>
+<div class="two" aria-live="polite"><div id="old" class="pane"></div><div id="gold" class="pane"></div></div>
+<p id="explain" class="note"></p>
+<details><summary>What do these counts mean?</summary>
+<p>Each trial contains the same 6,147 reference positions. We test two ways to mix one recording, keeping a pair only when each point is the other’s nearest neighbor in the strip and they pass your distance limit. Each kept first reading still has to land within 0.001 of a reference to count as a match.</p>
+<p>Missed means no accepted point matched that reference. Edge extras are unmatched readings within 0.1 of either vertical edge. Other unmatched readings may simply be displaced zeros. One displaced point can account for both a missed reference and an unmatched reading.</p>
+<p>All trials have 0.01% RMS gain errors on the five readings. Shared noise shifts one noisy waveform to every time scale. Separate noise uses independent draws on the five readings. Both noise tests use an additive scale of 0.0001 field units.</p></details></section>
+<section class="group"><div class="kicker">02 &nbsp; / &nbsp; A mathematical limit</div><h2>Moving false zeros apart</h2>
+<p>The filter compares five time scales. Its own zeros can sit just outside the strip. Two nearby filter zeros could both slip inside after a small calibration error. We changed the spacing of those readings and how much each one counts.</p>
+<div class="surface gridtop"><div class="two"><div>
+<h3>Near coincidences</h3><p class="small">Example pair distances through height 6,500 on a logarithmic scale. The white mark is the original 0.001 cutoff.</p>
+<div id="tracks"></div><div class="flex ticks"><span>0.000001</span><span>0.01</span></div>
+</div><div class="pane"><div class="tiny">Proven separation improvement</div>
+<div class="big mint">Over 66×</div><p>For the ideal filters, the closest pair was less than 0.00003739 apart with the original settings. The new minimum exceeds 0.00250. This compares distances between filter zeros, with no claim about overall accuracy.</p>
+<p class="small">We changed the second scale parameter from 3 to 2 raised to the golden ratio, about 3.06956. The weights changed from 1 and 2 to 0.1 and 2.</p></div></div>
+<p class="note">The guarantee has a limit. Around height <strong>14,476.358</strong>, a pair of filter zeros comes within 0.001 again. A targeted scan confirmed the predicted gap of 0.00097146. The full search stopped at 6,500.</p></div></section>
+<section class="group"><div class="kicker">03 &nbsp; / &nbsp; Move the sensors</div><h2>What if the wave itself is wrong?</h2>
+<p>Two mixes of the same recording share its flaws. We made the first two vibration modes 1% too strong and tested another idea. Sample different places on the ring so those modes cancel.</p>
+<div class="surface gridtop"><div class="duo">
+<svg id="ring" class="plot" role="img" aria-label="Sensor positions around a circular ring with magnified angle offsets" viewBox="0 0 320 278"></svg>
+<div><label class="tiny" for="geometry">Sensor placement</label>
+<select id="geometry" style="display:block;width:100%;margin:8px 0 20px"><option value="fold5">Two sensors · one shifted</option><option value="tri5" selected>Three · side sensors shift together</option><option value="split5">Three · side sensors shift apart</option><option value="skew5">Three · shifts differ by 10%</option></select>
+<div class="tiny">Reference positions matched</div><div class="big mint" id="matched"></div><div class="level"><i id="found"></i></div><p class="small" id="why"></p></div></div>
+<p class="note">The main shift is 0.00001 radians. The arrows exaggerate it to make the direction visible. A shared offset cancels to first order because the side sensors sample mirror images. This advantage depends on the error pattern.</p>
+<details><summary>See the position sensitivity</summary><table><thead><tr><th>Angle error</th><th>Two sensors</th><th>Three, together</th></tr></thead><tbody id="angular"></tbody></table>
+<p>In this simulation the two sensors at 0° and 120° have weights ⅓ and ⅔. The three sensors at 0°, 120° and 240° have equal weight. We rescale the observation time to compensate for keeping only modes divisible by three. A mode 3 fault survives this calculation.</p></details></div></section>
+<section class="group"><div class="kicker">04 &nbsp; / &nbsp; Fresh test</div><h2>A simpler check for a noisy sensor</h2>
+<p>We returned to the original settings. For each candidate we asked whether a small disk around it could contain an ideal filter zero. If the math couldn’t rule one out, we set that reading aside.</p>
+<div class="surface gridtop">
+<table><thead><tr><th>Rule</th><th>Matches</th><th>Edge extras</th><th>Missed</th></tr></thead><tbody id="checks"></tbody></table>
+<p class="small">Eight new trials with both kinds of noise, giving 49,176 reference checks. The safeguard worked equally well with one or two mixes here. It could discard a genuine signal close to a filter zero.</p>
+</div></section>
+<h3>What this teaches us</h3><p>The wave on a ring has a known mathematical connection to the Riemann zeta function. We can separate several errors introduced by measuring that wave. Even perfect agreement between two filters cannot tell us whether the original wave was correct. These simulations establish neither a physical origin of primes nor a proof of the Riemann hypothesis.</p>
+</main>
+<footer><span>Prime Light &nbsp; / &nbsp; 113 simulated configurations</span><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/echo/blind">Reproduce the experiment</a></footer>
+<script src="studies/echo/blind/viewer.js"></script>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+const [oldPanel,goldPanel]=[$('old'),$('gold')];
+let mode='gain';
+function compare(){
+ const i=+$('cut').value, k=experiment.steps[i], runs=mode==='gain'?8:4, total=6147*runs;
+ $('limit').textContent=(k/1e6).toString();
+ for(const [panel,caption,key] of [[oldPanel,'Original','original'],[goldPanel,'Revised','golden']]){
+  const [found,edge,other]=experiment.tests[mode][key][i];
+  panel.innerHTML='<div class="tiny">'+caption+' settings · matches</div><div class="big">'+fmt(found)+' <span style="font-size:15px;color:#a9b9d0">/ '+fmt(total)+'</span></div><div class="level"><i style="width:'+100*found/total+'%"></i></div><div class="metrics"><div><span>Missed</span><b>'+fmt(total-found)+'</b></div><div><span>Edge extras</span><b class="'+(edge?'gold':'mint')+'">'+fmt(edge)+'</b></div><div><span>Other extras</span><b>'+fmt(other)+'</b></div></div>'
+ }
+ $('explain').textContent=runs+' trials, each testing 6,147 positions. '+(mode==='gain'?'At 0.001 the revised settings remove all edge extras. Try 0.00003 and see what the tighter cutoff costs.':mode==='highshared'?'The two mixes share a noisy recording. They can agree even when both estimates have drifted away from the reference.':'Independent noise at the five time scales changes which settings work best. A tighter cutoff can discard valid matches.');
+ for(const b of $('noise').children)b.setAttribute('aria-pressed',b.dataset.mode===mode)
+}
+for(const b of $('noise').children)b.onclick=()=>{mode=b.dataset.mode;compare()};
+$('cut').oninput=compare;$('reset').onclick=()=>{$('cut').value=15;compare()};
+const distances=[['Original',.00003730514],['Weights only',.00022442292],['Spacing only',.00041089664],['Both changes',.00254331705]];
+$('tracks').innerHTML=distances.map(([n,d])=>'<div class="flex small"><span>'+n+'</span><span class="mono">'+d.toFixed(7)+'</span></div><div class="track"><i class="'+(d>.001?'pass':'')+'" style="left:'+25*(Math.log10(d)+6)+'%"></i></div>').join('');
+const points=experiment.positions;
+function draw(){
+ const k=$('geometry').value,n=points[k],dual=k==='fold5';
+ const shifts=dual?[0,1]:[0,1,k==='tri5'?1:k==='split5'?-1:.9];
+ let art='<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path fill="#ffbd74" d="M0 0L5 2.5L0 5Z"/></marker></defs>';
+ for(let r of [45,65,85,105])art+='<circle cx="160" cy="139" r="'+r+'" fill="none" stroke="'+(r===105?'#7396b9':'#233d59')+'" stroke-width="'+(r===105?'3':'1')+'"/>';
+ for(let i=0;i<72;i++){
+  const a=i*Math.PI/36;
+  art+='<path stroke="#4a6580" d="M'+(160+95*Math.sin(a))+' '+(139-95*Math.cos(a))+'l'+4*Math.sin(a)+' '+(-4*Math.cos(a))+'"/>'
+ }
+ art+='<text text-anchor="middle" x="160" y="15" fill="#78f1d4" font-size="12">SOURCE</text><text text-anchor="middle" x="160" y="134" fill="#fff" font-size="27">'+(dual?'2':'3')+'</text><text text-anchor="middle" x="160" y="153" fill="#adc5db" font-size="11">SENSORS</text>';
+ shifts.forEach((d,j)=>{
+  const a=j*2*Math.PI/3,x=160+105*Math.sin(a),y=139-105*Math.cos(a),b=a+.38*d;
+  art+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#78f1d4" stroke="#08101e" stroke-width="2"/>';
+  if(j)art+='<path d="M'+x+' '+y+' A105 105 0 0 '+(d>0?1:0)+' '+(160+105*Math.sin(b))+' '+(139-105*Math.cos(b))+'" fill="none" stroke="#ffbd74" stroke-width="3" marker-end="url(#arrow)"/><text x="'+(j===1?280:5)+'" y="194" fill="#c6d7eb" font-size="12">'+(j===1?'120°':'240°')+'</text>'
+ });
+ $('ring').innerHTML=art;$('matched').textContent=fmt(n)+' / 6,147';$('found').style.width=n/6147*100+'%';
+ $('why').textContent={fold5:'A single misplaced side sensor changes both readings in the same way.',tri5:'The two side sensors shift in the same direction. Their leading errors cancel.',split5:'The side sensors move in opposite directions. Their leading errors reinforce each other.',skew5:'One side sensor moves only 90% as far. Some of the leading error returns.'}[k];
+}
+$('geometry').onchange=draw;
+$('angular').innerHTML=[6,5,4].map(n=>'<tr><td>'+Math.pow(10,-n).toFixed(n)+' rad</td><td>'+fmt(points['fold'+n])+'</td><td>'+fmt(points['tri'+n])+'</td></tr>').join('');
+$('checks').innerHTML=['single','paired','guarded_single','guarded_pair'].map((k,i)=>{const [m,e,f]=experiment.check[k];return '<tr><td>'+['One mix','Agreement','One + safeguard','Both + safeguard'][i]+'</td><td>'+fmt(m)+'</td><td class="'+(f?'gold':'mint')+'">'+fmt(f)+'</td><td>'+fmt(e)+'</td></tr>'}).join('');
+draw();compare()
+</script></body></html>

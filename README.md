@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[Can two readings be wrong?](studies/echo/blind/README.md)** · A blind search found 6,147 reference zeros. Revised time settings increased the minimum distance between the filters’ own zeros by more than 66 times through height 6,500. In noisy tests, a simple check on the original settings could work as well with one mix as with two. [Explore the tradeoff](blind.html) · [Inspect the bound](studies/echo/blind/SEPARATION.md).
+
 **[One pulse, five time scales](studies/echo/README.md)** · The way we combine readings can add zeros. For a symmetric source filter that cancels two background terms and adds no zeros anywhere on the closed strip, we derived a minimum of five time scales. Switching from three to five removed 310 edge crossings and kept 1,000 reference matches in simulation. [Try the single sensor](echo.html) · [Check the proof](studies/echo/PROOF.md).
 
 **[One ring, many frequencies](studies/ring/README.md)** · A simulated continuous ring reproduced 11,476 crossings from eight families. A 60-position extension predicted where interference would hide a prime. In 12 fresh noisy simulations, tapering late samples reduced total classification errors through 10,000 from 137 to two. [Explore the ring](ring.html).
@@ -30,6 +32,7 @@ Visit [the local lab](http://127.0.0.1:8000/). Start with [the hidden radius](ht
 
 | Experiment | What to try |
 | --- | --- |
+| [Blind test](blind.html) | Change the agreement tolerance, noise model and sensor positions. |
 | [Single sensor](echo.html) | Change sensor position, compare three and five time scales and test the size of a simulated ring. |
 | [Ring lab](ring.html) | Compare two probe arrangements, explore a collision forecast and test noise controls. |
 | [Prime patterns](lattice.html) | Inspect how the eight signs separate 419 and 421, why 4,153 is missed and how the comparison changes with frequency range. |
