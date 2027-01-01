@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime Light · When the echo disappears</title>
+<style>
+:root{color-scheme:dark;--fg:#f4f4ee;--sub:#b4c2cd;--teal:#69f4d4;--gold:#ffc580;--purple:#bcb3ff;--line:#2b4059;--mono:ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% 0,#143348,transparent),#081322;color:var(--fg);font:16px/1.58 system-ui,sans-serif}
+main{max-width:1000px;width:92vw;margin:auto;padding:20px 0 60px}header,.row,.key,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;font-size:14px}.tag,header b{font:12px/1.5 var(--mono);letter-spacing:1.6px;text-transform:uppercase;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}h1,h2{font:400 clamp(37px,6vw,72px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:12px 0 20px}
+h2{font-size:clamp(30px,4.7vw,47px)}section{padding:32px 0;border-bottom:1px solid var(--line)}p{max-width:78ch;margin:12px 0;color:var(--sub)}
+strong{color:var(--fg)}.panel{background:linear-gradient(145deg,#12283b,#0c192b);padding:clamp(14px,2.6vw,28px);border-radius:18px;border:1px solid var(--line);margin:22px 0 16px}
+button,input,select{font:inherit;color:var(--fg);border:1px solid #385570;border-radius:9px;padding:8px 12px;min-height:42px;background:#09192a;max-width:100%}
+button,select,input[type=range],summary{cursor:pointer}button:hover,button:focus-visible,select:focus-visible,input:focus-visible{border-color:var(--teal);outline-color:var(--teal)}
+input[type=number]{width:94px;font-family:var(--mono)}input[type=range]{accent-color:var(--teal);padding:0;width:100%;display:block}
+.key,.controls{justify-content:flex-start;gap:10px;font-size:14px}.key,small,.note{color:var(--sub);font-size:14px}.key{gap:16px}
+strong.teal,.teal{color:var(--teal)}.gold{color:var(--gold)}.purple{color:var(--purple)}
+canvas{width:100%;height:238px;display:block}#plane{height:146px}
+.metrics{margin:20px 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.metrics div{border-left:2px solid #385570;padding-left:12px}output{font:clamp(17px,2.6vw,26px) var(--mono);letter-spacing:-.03em;display:block;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}label{font-size:14px;color:var(--sub)}summary{color:var(--teal)}
+@media(max-width:650px){.grid,.metrics{grid-template-columns:1fr;gap:10px}.metrics div{display:flex;justify-content:space-between;align-items:center}section{padding:24px 0}canvas{height:212px}#plane{height:150px}button{padding:7px 10px}.controls{gap:6px}.key{gap:9px;font-size:13px}p{font-size:15px}select{font-size:15px}}
+</style></head><body><main>
+<header><b>◌ &nbsp; <a href="index.html">Prime Light</a> &nbsp; / &nbsp; Reflection</b><a href="studies/nulls/README.md">Study and code ↗</a></header>
+<section><div class="tag">01 &nbsp; / &nbsp; The chamber</div><h1>When the echo disappears</h1>
+<p>At certain frequencies the wave coming back from a curved chamber becomes almost silent. With one special setting, the <strong>first 1,000 Riemann zero heights</strong> line up with deep dips in the simulated reflection.</p>
+<p>The experiment uses a known geometry and a shift into complex frequency. The reference zeros enter after we find the dips. Switch the reference markers off to see the wave on its own.</p>
+<div class="panel"><div class="row"><div class="controls"><label for="n">Zero number</label><button id="back" aria-label="Previous zero">−</button><input id="n" type="number" value="1" min="1" max="1000"><button id="next" aria-label="Next zero">+</button></div>
+<button id="markers" aria-pressed="true">Hide reference</button></div>
+<div class="metrics"><div><small>Measured dip</small><output id="observed" class="teal"></output></div><div><small>Reference height</small><output id="ref" class="gold"></output></div><div><small>Absolute error</small><output id="err"></output></div></div>
+<canvas id="chamber" role="img" aria-label="Reflected amplitude against dimensionless frequency, with overlaid reference heights"></canvas>
+<div class="key"><span class="teal">━ Amplitude</span><span id="rk" class="gold">◆ Reference</span><span>Horizontal axis · height t</span></div>
+<label>Browse the 1,000 detected dips<input id="rank" type="range" min="1" max="1000" value="1"></label>
+<div class="controls"><button id="close">Closest pair</button><button id="worst">Largest error</button><button id="last">Last dip</button><button id="export">Save table ↓</button></div></div>
+<p class="note">The plot interpolates the complex signal from the longer sweep at step 0.125. The table gives the fitted locations using 28 neighboring samples. The reference markers are independent of the plotted curve.</p>
+</section>
+<section><div class="tag">02 &nbsp; / &nbsp; The setting</div><h2>Did we put the ½ in?</h2>
+<p>The original lossless chamber reflects everything. Its <strong>phase</strong> still changes. We used that phase to estimate where reflection would vanish if the frequency could move off the real axis. We let each position and depth vary.</p>
+<div class="panel">
+<div class="row"><b>Estimated depth</b><button id="all" aria-pressed="false">Show rejected points</button></div>
+<canvas id="plane" role="img" aria-label="Estimated depths of complex zeros, clustered near 0.5 across 640 accepted points"></canvas>
+<div class="key"><span class="teal">● 640 agreed</span><span class="gold">× 6 rejected</span><span>Horizontal axis · height t</span></div></div>
+<p>The first 29 agreed estimates below height 100 gave a mean depth near 0.5. Our wave equation uses half that depth, so the setting was <strong id="shift"></strong>. We held it fixed for the entire long sweep. The known connection motivated the search region and the numerical method. We had studied these heights before.</p>
+<details><summary>How we tested the 0.5 result</summary><p>A first fit found 646 candidates and a second fit helped reject six that were unstable. We added 16 artificial signals with depths from 0.21 to 0.81. The same method recovered those different depths alongside the original 640. The agreement filter was developed while exploring the data.</p></details>
+</section>
+<section><div class="tag">03 &nbsp; / &nbsp; Circuit experiment</div><h2>Try changing the loss</h2>
+<p>This simulation turns the finite chamber into a network of ideal resistors, capacitors and inductors. Tune a common loss parameter and see how much of the incoming wave comes back. Try a slight change in the wall shape, then return to the circular arc.</p>
+<div class="panel">
+<div class="row"><label>Wall &nbsp;<select id="shape"><option value="base">Circular arc</option><option value="up">Raised by 0.0001</option><option value="down">Lowered by 0.0001</option></select></label><label>Dip &nbsp;<select id="which"></select></label></div>
+<div class="metrics"><div><small>Loss setting</small><output id="aval" class="teal"></output></div><div><small>Dip position</small><output id="pos"></output></div><div><small>Return at dip</small><output id="amp" class="purple"></output></div></div>
+<canvas id="circuit" role="img" aria-label="Ideal circuit reflection with a tunable loss and selectable wall"></canvas>
+<div class="key"><span class="purple">━ Circuit return</span><span class="gold">◆ Reference</span><span>Horizontal axis · height t</span></div>
+<label>Loss setting from 0 to 0.45<input type="range" min="0" max="450" value="250" id="loss"></label>
+<div class="controls"><button id="none">Lossless</button><button id="low">0.24</button><button id="match">0.25</button><button id="high">0.26</button></div>
+<p id="circuitNote" class="note"></p></div>
+<div class="grid"><div><strong>Where this worked</strong><p>The circular model gave 30 deep minima. Two circuit solvers agreed. With a slightly bent wall the same parameter could no longer silence all those echoes.</p></div><div><strong>Where this could fail</strong><p>Independent ±0.1% component variations kept only 606 of 3,000 tracked minima within 0.01 of their nominal positions. The tests used ideal components and no physical prototype.</p></div></div>
+</section>
+<section><h2>What this tells us</h2><p>The geometry can give a wave response whose zeros encode the target heights. The mathematical relation was known. This experiment compares ways to observe it and shows how sensitive the result is to geometry, sampling and loss. It cannot establish the Riemann hypothesis or identify a unique shape in nature.</p>
+<p class="note">Read <a href="https://eprints.whiterose.ac.uk/id/eprint/147183/1/LS-journal-v2.pdf">Levitin and Strohmaier, equation 12</a> and <a href="https://sites.math.rutgers.edu/~chanillo/te.pdf">Cakoni and Chanillo, section 3.2</a>.</p></section>
+</main>
+<script src="studies/nulls/signals.js"></script>
+<script>
+const D=labData,$=id=>document.getElementById(id),sea='#69f4d4',gold='#ffc580',lilac='#bcb3ff',ink='#bbcad8';
+let refs=true,rejected=false;
+function sheet(id){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight,r=Math.min(window.devicePixelRatio||1,2);
+ c.width=w*r;c.height=h*r;const g=c.getContext('2d');g.scale(r,r);g.font='12px monospace';g.fillStyle=ink;
+ return {w,h,g}
+}
+function line(g,x1,y1,x2,y2,color='#31465c'){
+ g.strokeStyle=color;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()
+}
+function plot(id,l,r,fn,dots,color){
+ const {w,h,g}=sheet(id),x=t=>34+(w-48)*(t-l)/(r-l),y=z=>h-33-(h-50)*z;
+ g.textAlign='right';
+ for(const a of [0,.5,1]){g.fillText(a.toFixed(1),28,y(a)+4);line(g,34,y(a),w-14,y(a))}
+ for(let j=0;j<=4;j++){if(w<500&&j%2)continue;let t=l+j*(r-l)/4;
+ g.textAlign=j===0?'left':j===4?'right':'center';g.fillText(t.toFixed(2),x(t),h-7)}
+ g.strokeStyle=color;g.lineWidth=2;g.beginPath();
+ const N=Math.max(700,Math.round(w));
+ for(let j=0;j<=N;j++){let t=l+j*(r-l)/N,v=fn(t);if(j)g.lineTo(x(t),y(v));else g.moveTo(x(t),y(v))}
+ g.stroke();g.lineWidth=1;
+ for(const a of dots){if(a<l||a>r)continue;line(g,x(a),y(1),x(a),y(0),'#ffc58055');
+ g.save();g.translate(x(a),y(0));g.rotate(Math.PI/4);g.fillStyle=gold;g.fillRect(-3.5,-3.5,7,7);g.restore()}
+}
+const weights=[1];for(let i=1;i<28;i++)weights.push(-weights[i-1]*(28-i)/i);
+function signal(t){
+ const p=t*8,j=Math.max(0,Math.min(Math.floor(p+0.0625)-13,D.signal.length-28));
+ let re=0,im=0,s=0;
+ for(let n=0;n<28;n++){const d=p-j-n,z=D.signal[j+n];if(Math.abs(d)<1e-10)return Math.hypot(...z);
+ let k=weights[n]/d;re+=z[0]*k;im+=z[1]*k;s+=k}
+ return Math.hypot(re/s,im/s)
+}
+function go(v){
+ const i=Math.max(1,Math.min(1000,Math.round(+v)||1));$('n').value=i;$('rank').value=i;
+ const [h,t,a]=D.height[i-1],l=Math.min(1415.4,Math.max(10,t-2.3));
+ $('observed').textContent=t.toFixed(9);$('ref').textContent=refs?h.toFixed(9):'Hidden';
+ $('err').textContent=refs?Math.abs(a).toExponential(3):'Hidden';
+ $('markers').textContent=refs?'Hide reference':'Show reference';$('markers').setAttribute('aria-pressed',refs);
+ $('rk').hidden=!refs;plot('chamber',l,l+4.6,signal,refs?D.height.map(x=>x[0]):[],sea)
+}
+function plane(){
+ const {w,h,g}=sheet('plane'),x=t=>34+(w-53)*t/1000,y=z=>8+z*(h-37);
+ g.textAlign='right';for(let a of [.2,.5,.8]){g.fillText(a.toFixed(1),28,y(a)+4);line(g,34,y(a),w-19,y(a))}
+ g.textAlign='center';for(let i=0;i<=1000;i+=250)g.fillText(i,x(i),h-7);
+ for(let [t,d,keep] of D.phases){let a=x(t),b=y(-d);if(keep){g.fillStyle=sea;g.fillRect(a-1,b-1,2,3)}
+ else if(rejected){line(g,a-4,b-4,a+4,b+4,gold);line(g,a-4,b+4,a+4,b-4,gold)}}
+ $('all').textContent=rejected?'Hide rejected points':'Show rejected points';$('all').setAttribute('aria-pressed',rejected)
+}
+function reflect(t,a,m){
+ if(a===0)return 1;
+ const y=t/2;let re=0,im=0;
+ for(const [b,d] of m){
+  const u=a*a-y*y+d,v=2*a*y,h=b/(u*u+v*v);
+  re+=h*(a*u+y*v);im+=h*(y*u-a*v)
+ }
+ return Math.hypot(1-re,im)/Math.hypot(1+re,im)
+}
+function device(){
+ const i=+$('which').value,a=+$('loss').value/1000,m=D.branches[$('shape').value];
+ const t=D.height[i][0],f=x=>reflect(x,a,m);
+ let l=t-.35,r=t+.35;
+ for(let j=0;j<70;j++){
+  const b=(2*l+r)/3,c=(l+2*r)/3;if(f(b)<f(c))r=c;else l=b
+ }
+ const u=(l+r)/2;
+ $('aval').textContent=a.toFixed(3);$('pos').textContent=a?u.toFixed(8):'No dip';$('amp').textContent=a?f(u).toExponential(3):'1.000';
+ plot('circuit',t-1,t+1,f,[t],lilac);
+ $('circuitNote').textContent=a?'The local search looks within ±0.35 of the reference marker. On the illustrative circuit clock this dip is at '+(500*u).toFixed(4)+' Hz. The research sweep found the minima before opening the reference table.':'Without loss this ideal circuit reflects the full incoming amplitude.'
+}
+$('rank').oninput=e=>go(e.target.value);$('n').onchange=e=>go(e.target.value);
+$('next').onclick=()=>go(+$('n').value+1);$('back').onclick=()=>go(+$('n').value-1);
+$('markers').onclick=()=>{refs=!refs;go($('n').value)};
+$('last').onclick=()=>go(1000);$('close').onclick=()=>{let i=1;for(let j=2;j<1000;j++)if(D.height[j][1]-D.height[j-1][1]<D.height[i][1]-D.height[i-1][1])i=j;go(i)};
+$('worst').onclick=()=>go(1+D.height.reduce((i,r,j)=>Math.abs(D.height[i][2])<Math.abs(r[2])?j:i,0));
+$('export').onclick=()=>{let a=document.createElement('a');a.download='PrimeLight-heights.csv';a.href=URL.createObjectURL(new Blob(['rank,reference,estimate,error,amplitude\n'+D.height.map((row,i)=>[i+1,...row].join(',')).join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+$('shift').textContent=D.cal.toFixed(12);$('all').onclick=()=>{rejected=!rejected;plane()};
+for(let i=0;i<30;i++){let opt=document.createElement('option');opt.value=i;opt.textContent=String(i+1);$('which').appendChild(opt)}
+$('which').value=0;$('shape').onchange=device;$('which').onchange=device;$('loss').oninput=device;
+for(const [id,v] of Object.entries({none:0,low:240,match:250,high:260}))$(id).onclick=()=>{$('loss').value=v;device()};
+window.addEventListener('resize',()=>{go($('rank').value);plane();device()});go(1);plane();device();
+</script></body></html>

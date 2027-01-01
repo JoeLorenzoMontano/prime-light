@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[New reflection study](studies/nulls/README.md)** · A low-band phase estimate set one parameter for a curved wave simulation. Its first 1,000 deep reflection minima matched the first 1,000 reference heights. [Try the loss control](nulls.html) or inspect the [passive circuit](studies/nulls/gradient/README.md). These are simulations of a known scattering relationship. The unmodified lossless chamber reflects the entire wave.
+
 **Eleven of twelve searches recovered a near-circular arc from eight tones** when we supplied the wave law and chose a family of resonances. Letting the wave speed vary revealed the main limitation. Seventeen different combinations of wall and speed fit those eight tones closely, then disagreed about the next six. All results are simulations.
 
 ![Eleven searches approach the same circular arc. The best fit is checked on 22 additional tones in a taller guide.](studies/shape-search/arc.png)
@@ -22,6 +24,7 @@ Visit [the local lab](http://127.0.0.1:8000/). Start with [the hidden radius](ht
 
 | Experiment | What to try |
 | --- | --- |
+| [Reflection lab](nulls.html) | Browse 1,000 dips, hide the reference markers and change loss or the wall shape in a separate circuit model. |
 | [Wave mixer](index.html) | Combine zero heights on a logarithmic axis, inspect prime powers and compare paths through a light-based model. |
 | [Optical shell](shell.html) | Compare field cancellation under different conditions at the outer boundary. |
 | [Ringdown](ringdown.html) | Change the arc radius and inspect how the selected damped resonances move. |

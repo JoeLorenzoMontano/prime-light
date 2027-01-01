@@ -109,6 +109,7 @@ def main():
             raise ValueError(f'Unexpected median for {sigma} Hz noise')
         print(f'Noise {sigma} Hz, median worst held-out error {stat:.2f} Hz')
     check_studies()
+    print(run('studies/nulls', 'verify.py').strip())
     print('All checks passed')
 
 

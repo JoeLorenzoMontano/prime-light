@@ -6,6 +6,16 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · Can the chamber produce a zero directly?
+
+The [Horizon experiment](studies/horizon/README.md) used a mathematical formula to turn peaks into estimated zero heights. In the [reflection study](studies/nulls/README.md) the quantity we search is the wave that the chamber sends back.
+
+A phase calculation below height 106 suggested a common shift very close to 0.25. Applying that shift in a complex-frequency simulation gave 1,000 deep minima without using any prime list, target heights or Riemann–Siegel reconstruction in the solver. A denser repeat matched the reference heights with maximum error below 4 × 10⁻¹¹. This uses the known arithmetic modular geometry. The lossless real-frequency chamber had no magnitude zeros.
+
+A second model converted closed-chamber modes into a passive 84-branch network. Eight of the 22 low-band complex zeros suggested nearly the same loss setting, which then gave 22 deep higher dips. Small changes in the curved wall spoiled this agreement. At ±0.1% variation in component values, 606 of 3,000 local dip estimates stayed within 0.01 of their nominal positions. No physical device has been measured.
+
+[Interactive view](nulls.html) · [All chamber checks](studies/nulls/direct/scores.csv) · [Phase fit](studies/nulls/offaxis/README.md) · [Circuit and ngspice](studies/nulls/gradient/README.md)
+
 ## What a device could teach us
 
 Imagine tapping a bell and recording the sound after the tap. Each tone has a pitch, a strength and a time it takes to fade. Our proposed electrical version uses a voltage pulse and a recording of the voltage as it dies away. The component values encode a mathematical shape. Moving the parts into a curved outline on a board would accomplish nothing on its own.
