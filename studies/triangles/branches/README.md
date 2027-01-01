@@ -76,6 +76,8 @@ The [C++ search](paths.cpp) carries each position as $(M,k)$ with $4N=(Mt)^2+3(M
 
 ## How hard is a fourth five?
 
+[The later extension](four/extension/README.md) reaches 22.5 quadrillion and includes another certified three-five example. [A separate study](../paths/README.md) proves restrictions on long paths and gives examples with a longer step.
+
 The first fourth-round value of the record pair is 30,494,584,410,412,701,277, divisible by 19. Indeed $d+5t\equiv16\bmod19$ forces that factor. All four new values are composite.
 
 Across the [much larger search](four/HUNT.md) with $d,t\le10^8$, **no four-five run occurred**. This excludes every start with smaller prime at most 2,500,000,000,000,000 for four successive fives. Rule 1 handles gaps 6 and 12 and makes this exclusion independent of the chosen edges. The larger search is specific to four fives. Mixed sequences at that bound were not covered.

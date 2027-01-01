@@ -1,5 +1,7 @@
 # Can the middle pair survive four fivefold stretches?
 
+[The later extension](extension/README.md) uses this square as its starting point and raises the guaranteed smaller-parent cutoff to 22.5 quadrillion.
+
 Take integer parameters $3\le d\le10^8$ and $1\le t\le10^8$. Keep combinations where the first value $p=(t^2+3(d-2)^2)/4$ is integral and 1 modulo 6. The other parent is $q=p+6d$. At each round stretch by five, require four prime values and keep the middle two for the next round. In round $r$ the values at offsets $k=-3,-1,1,3$ are
 
 $$

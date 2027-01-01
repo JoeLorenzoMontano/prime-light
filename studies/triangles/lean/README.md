@@ -91,3 +91,7 @@ Both files compile independently with Lean 4.19 and Std. Run `lean -DwarningAsEr
 ## Which stretch can contain a given dot?
 
 [Channel.lean](Channel.lean) checks both directions of the 5 and 7 eligibility rules and uniqueness in the three chosen directions, interior residues, the screens at the opposite scale and the forced divisibility after a five. The CRT step checks the four residues modulo 210 under the stated local hypotheses. Run `lean -DwarningAsError=true Channel.lean` with Lean 4.19.0. The [spectral identities](../frequencies/PROOF.md), [density proof](../frequencies/RAYS.md) and [upper bound](../frequencies/BOUND.md) are ordinary mathematical arguments outside the scope of this Lean file.
+
+## Two 18-prime examples with longer steps
+
+[Eighteen.lean](Eighteen.lean) uses the ordinary definition of primality by divisors and proves that the bounded trial-division check suffices. It verifies 18 distinct prime values for each of two examples and one prime ratio of squared lengths. The finite checks use Lean's trusted native evaluator. The mathematical deductions in the [study](../paths/README.md) and shortest-edge search are outside its scope. Run `lean -DwarningAsError=true Eighteen.lean` with Lean 4.19.0.

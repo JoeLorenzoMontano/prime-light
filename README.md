@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[Eighteen primes on a longer edge](primepaths.html)** · Three verified examples survive four fivefold stretches. The shortest-edge search now excludes smaller parents through 22.5 quadrillion. [Results and proofs](studies/triangles/paths/README.md) · [Exact route counts](studies/triangles/paths/TOTAL.md) · [Lean verification](studies/triangles/lean/Eighteen.lean).
+
 **[Trace one prime back to its row](frequencies.html#row)** · We checked 25,422,712 grid primes through one billion. Two independent scans found 57 complete 5× rows. [Position test](studies/triangles/frequencies/RAYS.md) · [Upper bound for simultaneous primes](studies/triangles/frequencies/BOUND.md) · [Frequency comparison](studies/triangles/frequencies/README.md).
 
 **[Which neighboring pair works?](center.html#choice)** · Try an off-center win, then explore the smallest starting pair for any three rounds. [Proof and search](studies/triangles/branches/README.md) · [Four-five exclusion](studies/triangles/branches/four/HUNT.md) · [Isolated primes](studies/triangles/branches/SCATTERED.md).

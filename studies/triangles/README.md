@@ -6,6 +6,12 @@
 
 This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
 
+## January 1, 2027 · Eighteen primes
+
+[Interactive examples](../../primepaths.html) · [Proofs and scope](paths/README.md) · [Shortest-step search](branches/four/extension/README.md) · [Longer-step examples in Lean](lean/Eighteen.lean)
+
+Three examples achieve four fives with a longer primitive step. Long routes have an exact local count and a unique maximal centered family. The shortest-step 18-prime target remains open.
+
 ## January 1, 2027 · From one prime to a full row
 
 [Try the inverse test](../../frequencies.html#row) · [Count candidates](frequencies/RAYS.md) · [Bound simultaneous prime hits](frequencies/BOUND.md) · [Compare spectra](frequencies/README.md)

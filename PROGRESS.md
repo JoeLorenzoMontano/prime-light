@@ -6,6 +6,14 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · Eighteen primes and the number of possible routes
+
+[Try the comparison](primepaths.html) · [Study](studies/triangles/paths/README.md) · [Search extension](studies/triangles/branches/four/extension/README.md)
+
+Changing the step length and direction while keeping the same step throughout the run gives three explicit 18-prime examples. A separate computation excludes this pattern on the shortest grid through a smaller starting prime of 22.5 quadrillion. We found another 14-prime shortest-edge example. All four of its next values are composite.
+
+At 1,000 rounds, 5,021 routes can avoid every fixed prime divisor individually. At most 1,001 pass simultaneously on a common edge, achieved locally only by always keeping the middle pair. The longer-edge existence argument uses Kai's theorem in a preprint. It allows the step to change between experiments. On the original shortest grid the sieve result guarantees a prime paired with a value having at most three prime factors infinitely often. Simultaneous primality at two prescribed positions infinitely often remains open here.
+
 ## Update · Which primes belong to a complete row?
 
 [Interactive comparison](frequencies.html#row) · [Findings, tests and scope](studies/triangles/frequencies/README.md) · [Sieve argument](studies/triangles/frequencies/BOUND.md)

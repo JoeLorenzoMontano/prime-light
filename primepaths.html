@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e19">
+<meta name="description" content="Inspect eighteen verified primes, compare a shorter edge, and follow the arithmetic that rules out most routes on the grid.">
+<title>Prime Light · Eighteen primes</title>
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="primepaths.css">
+<script src="path-data.js" defer></script>
+<script src="primepaths.js" defer></script>
+</head>
+<body>
+<header class="bar wrap">
+<a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
+<nav><a href="#example">The primes</a><a href="#routes">Count routes</a><a href="#proof">The argument</a></nav>
+<a href="index.html#labs" class="outline">All labs</a>
+</header>
+<main class="wrap">
+<noscript>Turn on JavaScript to inspect the numbers and change the route depth.</noscript>
+<section class="opening split" id="example">
+<div>
+<div class="kicker"><i></i> A longer edge</div>
+<h1>Eighteen <em>primes.</em></h1>
+<p class="big">Start with two dots. Stretch their positions outward by five. Read the four dots in between. Keep the middle two and repeat.</p>
+<p>We found three ways to make it through four rounds by allowing a longer, rotated step. Each step still goes straight to the next eligible dot along its line.</p>
+<p>On the <strong>shortest edge</strong>, the same four rounds remain out of reach. Try the short example to see exactly where it breaks.</p>
+<div id="edges" class="options" aria-label="Compare examples">
+<button data-edge="0">Long A</button><button data-edge="1">Long B</button><button data-edge="2">Long C</button><button data-edge="3">Shortest</button>
+</div>
+<p id="scaleInfo" class="dim"></p>
+</div>
+<div class="panel">
+<div class="line"><span class="cap" id="selectedTitle"></span><strong id="primeCount"></strong></div>
+<div id="tree" aria-label="Select one of the 18 numbers"></div>
+<div id="dotResult" role="status"></div>
+<div class="options controls"><button id="prev">Previous dot</button><button id="next">Next dot</button><button id="verify">Check primes</button></div>
+<p class="dim" id="checkResult" role="status">Each line shows positions in row order. Their spacing is schematic.</p>
+</div>
+</section>
+<section class="band">
+<h2>One rule changed.</h2>
+<div class="cols">
+<div><h3>Shortest step</h3><p>The original rule always uses the minimum distance anywhere on the grid. A search covering smaller starting primes through <strong>22.5 quadrillion</strong> found no four-round run of fives. This example reaches 14 primes.</p></div>
+<div><h3>Longer step</h3><p>Choose a different direction and length once. Keep them fixed for all four stretches. We require the line to skip no eligible grid dots. Long A also has a prime squared length ratio of <strong>145,995,121</strong> relative to the shortest step.</p></div>
+</div>
+</section>
+<section id="routes" class="band split">
+<div><div class="kicker"><i></i> Counting routes</div>
+<h2>How many paths survive?</h2>
+<p>A fivefold stretch gives three neighboring pairs to choose from. A sevenfold stretch gives five. Most sequences force at least one value to be divisible by a small prime.</p>
+<p>For each prime divisor, we ask if <em>some</em> starting pair can avoid it everywhere. The pair can change from one divisor to the next. This is a necessary test for very large prime rows.</p>
+<p class="dim">We count a route and its mirror separately when their choices differ. The last stretch needs no new pair.</p>
+</div>
+<div class="panel">
+<div class="line"><label for="depth" class="cap">Rounds</label><output for="depth" id="depthLabel"></output></div>
+<input type="range" min="1" max="1000" value="13" id="depth">
+<div class="options" id="depths"><button>4</button><button>13</button><button>41</button><button>119</button><button>302</button><button>1,000</button></div>
+<div id="numbers" role="status"></div>
+<div id="chart"></div>
+<p class="dim">The chart shows the number passing at each of the first 60 depths. Tap a bar to jump.</p>
+<p id="why"></p>
+</div>
+</section>
+<section class="band" id="proof">
+<h2>What can we prove?</h2>
+<div class="cols">
+<div><h3>Keeping the shortest step</h3><p>We can choose two positions in a centered row and guarantee infinitely many starts where one value is prime and the other has at most three prime factors. Whether both are prime infinitely often remains open here.</p></div>
+<div><h3>Letting the step turn and grow</h3><p>Applying Wataru Kai’s theorem on prime patterns, the divisibility test becomes sufficient for any fixed finite route. The starting pair and the step can change as the route grows. This argument relies on a research preprint.</p></div>
+</div>
+<p>No single starting pair can keep producing complete prime rows forever under the original rules, even if we choose a different neighboring pair each time.</p>
+<p><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/paths">Read the proofs, verification code and limitations</a></p>
+</section>
+</main>
+<footer class="wrap"><a href="center.html#choice">Explore the middle pair</a><a href="frequencies.html">Back to the frequencies</a></footer>
+</body></html>

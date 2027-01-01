@@ -1,0 +1,50 @@
+.opening,.band{padding:clamp(40px,6vw,80px) 0}
+.band{border-top:1px solid var(--rule)}
+.split,.cols{display:grid;grid-template-columns:40fr 60fr;align-items:center;gap:6%}
+.cols{grid-template-columns:1fr 1fr;align-items:start}
+.split>div,.panel{min-width:0}
+.opening h1{font-size:clamp(4.5rem,7.4vw,7rem);line-height:.97}
+.opening em{display:block;margin:0}
+p{margin:16px 0 0}
+.big{font-size:1.16rem;color:#e6edf9}
+.dim{font-size:.92rem;color:#adc0dc}
+strong,.band h3{color:var(--teal)}
+.line,.options{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.line{justify-content:space-between}
+.options{margin-top:24px}
+.options button{padding:10px 14px;font-size:.91rem}
+.options button[aria-pressed=true],#verify{color:#001f23;background:var(--teal);border-color:var(--teal)}
+.panel{border-radius:25px;border:1px solid #344668;background:radial-gradient(ellipse at 56% 32%,#142b46 0,transparent 60%),linear-gradient(145deg,#121e34,#0e1527);box-shadow:0 18px 60px #0003;padding:clamp(18px,2.8vw,32px)}
+.cap,.line strong,output,#dotResult span,.axis,#numbers div{font:500 .91rem/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.cap{color:#c3d4ef;letter-spacing:.06em;text-transform:uppercase}
+#tree{position:relative;margin:20px 0}
+.rung{display:grid;grid-template-columns:19% 1fr;align-items:center;height:68px;border-top:1px solid #ffffff0d}
+.rung .axis{color:#acbddc}
+.rail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);place-items:center}
+.rail::before{content:'';position:absolute;height:1px;width:75%;background:linear-gradient(90deg,#7be7e162,#77dece,#7be7e162)}
+.rung:first-child .rail::before{width:25%}
+.rung:first-child button:first-child{grid-column:2}
+.rung:not(:last-child) .rail::after{content:'';position:absolute;height:68px;width:25%;top:50%;border-left:1px dashed #65dfd465;border-right:1px dashed #65dfd465;pointer-events:none}
+.rail button{padding:0;width:41px;height:41px;z-index:2;border:1px solid transparent;position:relative;background:none}
+.rail button::after{content:'';width:18px;height:18px;border-radius:100%;background:#7af5db;box-shadow:0 0 15px #4bf5cb80,0 0 36px #4bf5cb45}
+.rail button.failed::after{background:#ff958a;box-shadow:0 0 18px #ff716567}
+.rail button[aria-pressed=true]{border-color:var(--lilac);background:#b8a4ff24}
+.rail button[aria-pressed=true]::after{background:white;box-shadow:0 0 19px var(--lilac)}
+#dotResult{padding:16px 18px;background:#071323a1;border-radius:16px}
+#dotResult span{color:var(--lilac)}
+#dotResult b{display:block;margin-top:7px;font:500 clamp(1.1rem,2.1vw,1.7rem)/1.2 var(--mono);overflow-wrap:anywhere}
+#dotResult p{margin-top:6px;font-size:.95rem}
+.controls{margin-top:16px}
+#depthLabel{font-size:1.65rem;color:var(--teal)}
+#routes input{margin:15px 0 0}
+#depths{margin:10px 0 22px}
+#depths button{min-width:48px}
+#numbers div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #ffffff17}
+#numbers b{font-size:1.22rem;color:var(--teal);text-align:right}
+#numbers small{font-size:1rem;color:var(--mute)}
+#chart{display:flex;align-items:end;height:127px;gap:2px;margin-top:24px;border-bottom:1px solid var(--rule)}
+#chart button{border-radius:4px 4px 0 0;padding:0;flex:1;border:0;min-width:1px;height:max(4px,var(--h));background:var(--lilac);opacity:.68}
+#chart button[aria-pressed=true],#chart button:hover{background:var(--teal);opacity:1;box-shadow:0 0 10px #35fbea55}
+#proof>p{max-width:85ch;margin-top:24px}
+@media(max-width:900px){.split,.cols{grid-template-columns:1fr;gap:26px}.opening h1{font-size:clamp(3.2rem,11.5vw,5rem)}.opening em{display:inline}.options button{padding:10px 12px}.band h2{font-size:clamp(2.6rem,9vw,4rem);margin-bottom:20px}.split .panel{width:100%}.rung{height:58px}.rung:not(:last-child) .rail::after{height:58px}}
+@media(max-width:500px){.rung{grid-template-columns:22% 1fr}.axis,.line strong,.cap{font-size:.83rem}.controls button{flex:auto}.options{gap:6px}.options button{font-size:.87rem;padding:10px 9px}#numbers b,#numbers small{font-size:.91rem}#chart{gap:1px}#dotResult b{font-size:clamp(.92rem,4vw,1.24rem)}#dotResult{padding:14px 11px}#depths button{flex:1;min-width:34px}.opening .big{font-size:1.05rem}}

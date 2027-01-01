@@ -136,6 +136,9 @@ def main():
     for args in [('rows.py',), ('kernel.py',), ('controls.py',), ('density.py','--limit','1000000'),
                  ('precision.py',), ('analyze.py',)]:
         print(run('studies/triangles/frequencies', *args).strip().splitlines()[-1])
+    for check in ('routes.py','total.py','coexist.py','lower.py','witness.py'):
+        print(run('studies/triangles/paths',check).strip().splitlines()[-1])
+    print(run('studies/triangles/branches/four/extension','certificate.py').strip())
     print('All checks passed')
 
 
