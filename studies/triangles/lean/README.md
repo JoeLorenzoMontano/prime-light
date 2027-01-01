@@ -87,3 +87,7 @@ These proofs cover the integer identities and modular steps. The Fermat argument
 * [Choice.lean](Choice.lean) proves the parameter updates for a chosen edge. Its middle-pair test assumes the previous scale was 5 or 7, with the first restriction above when it was 5. The theorem on a following 7 proves a multiple of 25 for every choice after a 5.
 
 Both files compile independently with Lean 4.19 and Std. Run `lean -DwarningAsError=true Five.lean` and `lean -DwarningAsError=true Choice.lean` here. The [minimum computation and prime certificates](../branches/README.md) are separate.
+
+## Which stretch can contain a given dot?
+
+[Channel.lean](Channel.lean) checks both directions of the 5 and 7 eligibility rules and uniqueness in the three chosen directions, interior residues, the screens at the opposite scale and the forced divisibility after a five. The CRT step checks the four residues modulo 210 under the stated local hypotheses. Run `lean -DwarningAsError=true Channel.lean` with Lean 4.19.0. The [spectral identities](../frequencies/PROOF.md), [density proof](../frequencies/RAYS.md) and [upper bound](../frequencies/BOUND.md) are ordinary mathematical arguments outside the scope of this Lean file.

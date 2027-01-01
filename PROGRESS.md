@@ -6,6 +6,14 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · Which primes belong to a complete row?
+
+[Interactive comparison](frequencies.html#row) · [Findings, tests and scope](studies/triangles/frequencies/README.md) · [Sieve argument](studies/triangles/frequencies/BOUND.md)
+
+A single prime can reveal its candidate parent pair. At fivefold depth r, among primes congruent to 1 modulo 6, the limiting fraction that fit the position and pass the test at 7 is 1 divided by 72 × 25^(r−1). This allows composite neighbors. At depth one we found 353,429 such primes above 7 through one billion. Only 228 belonged to complete rows. An independent forward enumeration confirmed the counts. For any fixed 5× or 7× path, an upper-bound sieve gives one power of log x in the denominator for every required prime position. The missing result is a lower bound.
+
+The unsigned grid recovered all 1,000 reference Riemann heights. Signed grids recovered the individual eligibility rule that generated them, with errors further out. Probing the total stretch with the original zeros revealed the expected prime powers and a misleading peak from eight neighboring primes. We found no additional signal for the order of the stretches in that measurement.
+
 ## Update · The smallest three-round starting pair
 
 [Try all edges](center.html#choice) · [Reproduction and proof](studies/triangles/branches/README.md) · [Formal checks](studies/triangles/lean/README.md)

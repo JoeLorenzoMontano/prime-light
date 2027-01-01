@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e19">
+<title>Prime Light · Where did the tones go?</title>
+<meta name="description" content="Trace 1,000 Riemann zeros through a grid, try a wave-based classification, and see why three primes with the same remainder lead to different rows.">
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="frequencies.css">
+<script defer src="frequency-data.js"></script>
+<script defer src="frequencies.js"></script>
+</head>
+<body>
+<header class="bar wrap">
+<a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
+<nav><a href="#tones">Tones</a><a href="#read">Read a prime</a><a href="#row">Find its row</a><a href="#peak">False peak</a></nav>
+<a class="outline" href="index.html#labs">All labs ↗</a>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript for the controls. The findings and proof are linked below.</noscript>
+<section id="tones" class="opening">
+<div>
+<div class="kicker"><i></i> The frequency experiment</div>
+<h1>Where did the <em>tones</em> go?</h1>
+<p>We started with 1,000 Riemann zeros. All 1,000 showed up when we counted the whole grid. What happens when we give some dots a minus sign?</p>
+<p class="aside">Each line marks a zero. Its position tells you how fast a wave oscillates as you move along a logarithmic number line. These are mathematical frequencies, measured here by zero height γ.</p>
+</div>
+<div class="glass scope">
+<div class="topline"><span class="mono">Zero height γ</span><output id="height" for="tone"></output></div>
+<div id="spectra" aria-hidden="true"></div>
+<div class="scale" aria-hidden="true"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span></div>
+<input id="tone" type="range" min="0" value="0" aria-label="Step through the observed heights">
+<div class="choices" id="tune"><button data-at="0">First zeta zero</button><button data-at="1">Shared stripe</button><button data-at="2">5× only</button><button data-at="3">7× only</button></div>
+<p id="meaning" role="status"></p>
+</div>
+</section>
+<div class="definition">
+<p><b>The whole grid</b> gives every dot a vote, using its squared distance A² + 3B². Its wave formula contains the Riemann zeta function as a factor. That explains the matches.</p>
+<p><b>The signed grids</b> subtract dots that can sit inside a stretched edge and omit squared distances divisible by the stretch factor. Different functions enter the formula. Neither signed grid matched any of the 1,000 reference heights within 0.00001.</p>
+</div>
+<section class="stage" id="read">
+<div>
+<div class="kicker"><i></i> 01 / Read a prime</div>
+<h2>Can a wave pick the right dots?</h2>
+<p>Choose a known prime that fits the grid. Combine the tones from each signed grid. A <b>negative score</b> says the dot could lie between two stretched endpoints. The exact answer comes from its remainder.</p>
+<p class="aside">We put the geometric rule into the signs before calculating the tones. Recovering it tests what survived. The Riemann tones alone gave roughly half right with this same sign test.</p>
+</div>
+<div class="glass">
+<div class="topline"><label for="prime" class="mono">Grid prime</label><output id="primeValue" for="prime"></output></div>
+<input id="prime" type="range" min="0" value="0" aria-label="Grid prime">
+<div id="pick" class="choices"><button data-p="97">97</button><button data-p="937">937</button><button data-p="3301">First 7× miss</button><button data-p="3511">First 5× miss</button></div>
+<div id="signals" role="status"></div>
+<p class="fine" id="hits"></p>
+</div>
+</section>
+<section id="row" class="stage">
+<div>
+<div class="kicker"><i></i> 02 / The missing information</div>
+<h2>Same remainder. Three stories.</h2>
+<p>Each of these primes leaves <b>27 when divided by 35</b>. To find a complete 5× row we also need its grid position, two prime parents and three other prime dots.</p>
+<p class="aside">The position test runs a stretch backwards and checks whether the entire row can avoid multiples of 7. This is stricter than fitting a single stretch.</p>
+</div>
+<div class="glass">
+<div class="choices" id="stories"><button data-n="97">97</button><button data-n="937">937</button><button data-n="218287">218,287</button></div>
+<div id="story" role="status"></div>
+<a class="outline" href="center.html#choice">Continue from a pair ↗</a>
+</div>
+</section>
+<div class="glass counts">
+<div class="topline"><h3>How much does position narrow the search?</h3><div class="choices" id="rounds"><button data-depth="1">5×</button><button data-depth="2">5× twice</button><button data-depth="3">5× thrice</button></div></div>
+<p>We checked all 25,422,712 primes above 7 through one billion that leave 1 when divided by 6. Each count refers to individual primes in the last row.</p>
+<div id="counts" role="status"></div>
+<p id="law"></p>
+<p id="upper" aria-live="polite"></p>
+<p class="aside">Here x is the cutoff for the final prime. A bound gives a ceiling up to an unspecified constant for large x. The position fraction has a separate proof at each fixed depth. The share belonging to fully prime rows tends to zero. That still allows infinitely many successes. A zero in this finite search only covers the selected range.</p>
+</div>
+<section class="stage" id="peak">
+<div>
+<div class="kicker"><i></i> 03 / A misleading peak</div>
+<h2>What’s ringing at 1,225?</h2>
+<p>5² × 7² is an appealing place to look for a hidden signature. A separate filter using 1,000 Riemann zeros gave a large score. Zoom in on its ingredients.</p>
+<p class="aside">Switching the order gives the same product. A measurement that only sees the product loses the order of the two stretches.</p>
+</div>
+<div class="glass">
+<div class="topline"><span class="mono">Peak explained</span><output id="total"></output></div>
+<div id="barsNear"></div>
+<div id="peakView" class="choices"><button data-view="all">Include neighbors</button><button data-view="center">1,225 alone</button></div>
+<p id="peakText" role="status"></p>
+</div>
+</section>
+<section class="notes">
+<h3>How to read this experiment</h3>
+<p>Both numerical sweeps used heights between 10 and 1,420. The display shows the first slice. The regular stripes belong to the rectangular grid. We removed those before reading the signed tones. The 5× and 7× tests used 2,968 and 3,120 heights respectively. For each, using only its first 1,000 still got all 79 cases through 1,000 right.</p>
+<p>Colors identify the calculations. There is no measured light spectrum here. We used known primes throughout the slider test, so its results say nothing about identifying the next prime.</p>
+<p><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/frequencies">Open the predictions, data and proofs ↗</a></p>
+</section>
+</main>
+<footer class="wrap"><a href="lattice.html">← The earlier grid spectra</a><a href="#tones">Back to the tones ↑</a></footer>
+</body>
+</html>

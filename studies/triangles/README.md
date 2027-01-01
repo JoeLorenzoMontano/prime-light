@@ -6,6 +6,12 @@
 
 This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
 
+## January 1, 2027 · From one prime to a full row
+
+[Try the inverse test](../../frequencies.html#row) · [Count candidates](frequencies/RAYS.md) · [Bound simultaneous prime hits](frequencies/BOUND.md) · [Compare spectra](frequencies/README.md)
+
+Two scans agreed on 57 complete 5× rows with an interior prime at most a billion. A single prime reveals a candidate row via its grid coordinates. Its eligibility can be transmitted through signed grid spectra. Primality of the other dots is a separate condition.
+
 ## January 1, 2027 · All neighboring pairs
 
 [Choose a pair](../../center.html#choice) · [Minimum search](branches/README.md) · [Isolated primes](branches/SCATTERED.md)

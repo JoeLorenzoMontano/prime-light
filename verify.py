@@ -133,6 +133,9 @@ def main():
         print(run('studies/triangles/center', check).strip().splitlines()[-1])
     for check in ('minimum.py', 'verify_edge.py'):
         print(run('studies/triangles/branches', check).strip().splitlines()[-1])
+    for args in [('rows.py',), ('kernel.py',), ('controls.py',), ('density.py','--limit','1000000'),
+                 ('precision.py',), ('analyze.py',)]:
+        print(run('studies/triangles/frequencies', *args).strip().splitlines()[-1])
     print('All checks passed')
 
 
