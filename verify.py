@@ -8,8 +8,22 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-os.environ['OPENBLAS_NUM_THREADS'] = '1'
+for thread_var in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS'):
+    os.environ[thread_var] = '1'
+os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+os.environ['PYTHONUTF8'] = '1'
 import numpy as np
+
+STUDIES = {
+    'search/PrimeLight-ShapeSearch.zip': 'studies/shape-search',
+    'laws/PrimeLight-WaveSpeed.zip': 'studies/wave-speed',
+}
+DOWNLOADS = {
+    'search/extension.csv': 'studies/shape-search/open_search/results/extension.csv',
+    'search/microphone.csv': 'studies/shape-search/open_search/results/microphone.csv',
+    'laws/features.csv': 'studies/wave-speed/laws/features.csv',
+    'laws/sweep.csv': 'studies/wave-speed/laws/sweep.csv',
+}
 
 
 class Links(HTMLParser):
@@ -27,19 +41,60 @@ class Links(HTMLParser):
 
 def run(folder, *args):
     return subprocess.run([sys.executable, '-B', *args], cwd=ROOT / folder,
-                          check=True, text=True, capture_output=True).stdout
+                          check=True, encoding='utf-8', capture_output=True).stdout
+
+
+def compare_text(data, path):
+    # A checkout may use different line endings than the frozen download.
+    if data.replace(b'\r\n', b'\n') != path.read_bytes().replace(b'\r\n', b'\n'):
+        raise ValueError(f'Download disagrees with {path.relative_to(ROOT)}')
+
+
+def check_downloads():
+    for kit in ROOT.glob('*/*.zip'):
+        with zipfile.ZipFile(kit) as archive:
+            if archive.testzip() is not None:
+                raise ValueError(f'Bad ZIP member in {kit}')
+    for filename, folder in STUDIES.items():
+        with zipfile.ZipFile(ROOT / filename) as archive:
+            members = {i.filename for i in archive.infolist() if not i.is_dir()}
+            prefix = Path(filename).stem + '/'
+            if not {prefix + f for f in ('README.md', 'verify.py', 'requirements.txt')} <= members:
+                raise ValueError(f'Incomplete download {filename}')
+            for name in sorted(members):
+                if not name.startswith(prefix) or '..' in Path(name).parts:
+                    raise ValueError(f'Unexpected archive path {name}')
+                compare_text(archive.read(name), ROOT / folder / name[len(prefix):])
+            print(f'Checked {len(members)} files in {filename}')
+    for download, source in DOWNLOADS.items():
+        compare_text((ROOT / download).read_bytes(), ROOT / source)
+
+
+def check_studies():
+    for folder, args in [
+        ('.', ['check_site_data.py']),
+        ('bench', ['-m', 'unittest', '-v', 'test_controls']),
+        ('studies/three-walls', ['-m', 'unittest', '-v', 'test_three_walls']),
+        ('studies/shape-search', ['verify.py']),
+        ('studies/wave-speed', ['verify.py']),
+    ]:
+        print(f'Checking {folder}', flush=True)
+        subprocess.run([sys.executable, '-B', *args], cwd=ROOT / folder, check=True)
 
 
 def main():
     for page in ROOT.glob('*.html'):
         Links().feed(page.read_text(encoding='utf8'))
-    for kit in ROOT.glob('*/*.zip'):
-        with zipfile.ZipFile(kit) as archive:
-            if archive.testzip() is not None:
-                raise ValueError(f'Bad ZIP member in {kit}')
+    check_downloads()
     print('Web files and downloads OK')
     print(run('cusp', 'run_lab.py').strip())
-    print(run('bench', 'bench.py', 'pilot', 'pilot.csv').strip())
+    for trace, expected in [('pilot.csv', 15.836), ('double.csv', 11.141)]:
+        pilot = run('bench', 'bench.py', 'pilot', trace)
+        value = next(float(line.split()[1]) for line in pilot.splitlines()
+                     if line.startswith('Frequency '))
+        if 'Unreliable fit' in pilot or not np.isclose(value, expected, atol=.001, rtol=0):
+            raise ValueError(pilot)
+        print(pilot.strip())
     nominal = run('bench', 'bench.py', 'full', 'full.csv')
     if 'Within 25 Hz for all four' not in nominal:
         raise ValueError(nominal)
@@ -53,6 +108,7 @@ def main():
         if len(group) != 100 or abs(stat - target) > .005:
             raise ValueError(f'Unexpected median for {sigma} Hz noise')
         print(f'Noise {sigma} Hz, median worst held-out error {stat:.2f} Hz')
+    check_studies()
     print('All checks passed')
 
 

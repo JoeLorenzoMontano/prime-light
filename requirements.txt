@@ -1,0 +1,2 @@
+# Reference environment for the combined verification suite (Python 3.12).
+-r studies/wave-speed/requirements.txt

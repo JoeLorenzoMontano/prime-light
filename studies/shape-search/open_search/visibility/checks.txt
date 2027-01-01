@@ -1,0 +1,22 @@
+Frozen winner 1032 {'stage': 'fine', 'heights': [1.0000036156445262, 1.0000300614969462, 0.987500332735182, 0.9624487518984114, 0.9236637127232227, 0.8660487093393466], 'train_rmse': 0.0033029354981777164, 'scale': 999.9974756635423}
+high (9.0, 18, 68, 43, 10) state dimension 194
+Residue vs derivative max abs discrepancy 1.2935289575954394e-12 impulse reconstruction abs errors (0,10,10.125,10.5) [np.float64(263891354.62416297), np.float64(8.751679936302992e-16), np.float64(1.9949319973733282e-17), np.float64(5.067019114099004e-16)]
+('high', 31.0, 0, 47, np.int64(14), np.int64(21), np.int64(21), np.int64(0), np.int64(21), np.int64(0), np.float64(1.0522379039186194e-13), np.float64(1.0))
+('high', 31.0, 10, 47, np.int64(14), np.int64(21), np.int64(14), np.int64(14), np.int64(0), np.int64(0), np.float64(0.7499984506286214), np.float64(2.967875794827541e-07))
+slow only raw range weak max / strong min 2.4369645330724082e-08 0.7507225379147675
+wide (12.0, 23, 100, 66, 14) state dimension 424
+Residue vs derivative max abs discrepancy 2.883580509302116e-12 impulse reconstruction abs errors (0,10,10.125,10.5) [np.float64(2434397205.140733), np.float64(5.0556348047036585e-15), np.float64(3.2768926461201886e-15), np.float64(5.857727513558613e-15)]
+('wide', 31.0, 0, 47, np.int64(14), np.int64(21), np.int64(21), np.int64(0), np.int64(21), np.int64(0), np.float64(2.7776909297047993e-13), np.float64(1.0))
+('wide', 31.0, 10, 47, np.int64(14), np.int64(21), np.int64(14), np.int64(14), np.int64(0), np.int64(0), np.float64(0.750040093589647), np.float64(2.570303673342682e-07))
+slow only raw range weak max / strong min 2.1105124760958848e-08 0.7507642212490372
+('wide', 51.0, 0, 120, np.int64(30), np.int64(38), np.int64(38), np.int64(0), np.int64(38), np.int64(0), np.float64(2.7776909297047993e-13), np.float64(1.0))
+('wide', 51.0, 10, 120, np.int64(30), np.int64(38), np.int64(30), np.int64(30), np.int64(0), np.int64(0), np.float64(0.6461892946498228), np.float64(9.210097288108695e-07))
+slow only raw range weak max / strong min 7.53630002243976e-08 0.6445683492898816
+wider (13.0, 28, 118, 75, 16) state dimension 536
+Residue vs derivative max abs discrepancy 4.504277876843076e-12 impulse reconstruction abs errors (0,10,10.125,10.5) [np.float64(2631611610.7263465), np.float64(9.040945086323642e-15), np.float64(4.2977779587568097e-16), np.float64(9.645062770181534e-16)]
+('wider', 31.0, 0, 48, np.int64(14), np.int64(22), np.int64(22), np.int64(0), np.int64(22), np.int64(0), np.float64(5.814855961860193e-13), np.float64(1.0))
+('wider', 31.0, 10, 48, np.int64(14), np.int64(22), np.int64(14), np.int64(14), np.int64(0), np.int64(0), np.float64(0.7500516758035237), np.float64(2.469481439710008e-07))
+slow only raw range weak max / strong min 2.0277259160565508e-08 0.7507758016353292
+('wider', 51.0, 0, 119, np.int64(30), np.int64(37), np.int64(37), np.int64(0), np.int64(37), np.int64(0), np.float64(5.814855961860193e-13), np.float64(1.0))
+('wider', 51.0, 10, 119, np.int64(30), np.int64(37), np.int64(30), np.int64(30), np.int64(0), np.int64(0), np.float64(0.646163310905624), np.float64(8.848341551850982e-07))
+slow only raw range weak max / strong min 7.240287972682662e-08 0.6445424215798818

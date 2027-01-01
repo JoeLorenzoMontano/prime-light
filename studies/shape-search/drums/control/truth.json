@@ -1,0 +1,16 @@
+{
+  "a": [
+    0.18,
+    0.06,
+    0.05,
+    0.04,
+    0.018,
+    0.022,
+    -0.05
+  ],
+  "scale": 2950,
+  "rms_relative_radius": 2.1142296306081334e-07,
+  "max_relative_radius": 3.712929765629551e-07,
+  "aligned_rotation": 90.0,
+  "reflected": 1
+}

@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The shape search · Prime Light</title><link rel="stylesheet" href="shell.css">
+<style>
+[hidden]{display:none!important}
+:root{--match:#6ef4d7;--alt:#c4adff;--warn:#ffb273}
+body{padding-bottom:40px}.headline small,.eyebrow{font:13px ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--match)}
+.lead{max-width:80ch}nav{flex-wrap:wrap}p{max-width:80ch;color:#b4bfd6}h2{font-size:clamp(27px,3.5vw,40px)}h3{font-size:24px}
+.switches,.spread,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.switches{margin:22px 0 15px}button[aria-pressed=true],#play{color:#081421;border-color:transparent;background:var(--match)}.spread{justify-content:space-between;gap:15px}
+.exhibit{display:grid;grid-template-columns:1.27fr 1fr}.chamber{background:radial-gradient(ellipse at 54% 48%,#172341,#0a1122 65%,#080b14);min-width:0;display:flex;flex-direction:column;justify-content:center}
+.box{padding:24px 28px;border-left:1px solid var(--b);background:#121827}
+.info{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#bbc9df;font-size:14px}
+.muted,.tick{font-size:14px;color:#a6b6d0}.tick{font-family:ui-monospace,monospace}
+#geo{height:267px}#profile{height:193px}.num{font-size:clamp(37px,4.7vw,62px);letter-spacing:-.065em;line-height:1.3;font-variant-numeric:tabular-nums;color:var(--match)}.num span{font-size:22px;letter-spacing:-.03em}
+#summary{margin:7px 0 20px}#fit{border-top:1px solid #313a50;padding-top:16px;line-height:1.7}
+.controls{display:flex;gap:13px;padding:13px 22px;align-items:center;border-top:1px solid var(--b)}.controls button{min-width:96px}.controls input{min-width:60px;flex:1}.controls label{font-size:14px;color:white;min-width:105px;text-align:right}
+.band{margin:42px 0 16px}.pad{padding:20px 24px}.key2{display:flex;align-items:center;gap:18px;font-size:14px;color:#c0c9da;flex-wrap:wrap}.key2 span:before{content:"";display:inline-block;background:var(--k);width:9px;height:9px;border-radius:9px;margin-right:7px}
+#landing{font-size:16px;color:#dde7ff;line-height:1.55;margin:0 0 10px}
+#step{padding-top:14px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font:14px/1.6 ui-monospace,monospace;font-variant-numeric:tabular-nums}td,th{padding:7px 8px;border-bottom:1px solid var(--b)}th{font:14px system-ui;color:var(--muted)}td:first-child,th:first-child{text-align:left}td:last-child{color:var(--match)}
+details{margin:14px 0 0;border-top:1px solid var(--b);padding-top:12px}summary{cursor:pointer;color:#a9e5ff;font-size:15px}
+#sensor{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}#pickup{height:245px}.result{font-size:36px;color:var(--alt);letter-spacing:-.04em}.trait{background:#121827;padding:24px;min-height:100%}#snr{font-size:17px;color:var(--alt)}
+.testinfo{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin:42px 0 20px}.testinfo p{margin-bottom:12px}.testinfo b{color:#f0f3ff}.badge2{font-size:14px;color:var(--alt)}
+footer{gap:12px;flex-wrap:wrap;margin-top:30px;border-top:1px solid var(--b);padding-top:22px}
+@media(max-width:810px){.exhibit,#sensor,.testinfo{grid-template-columns:1fr}.testinfo{gap:12px}.box,.trait{border-left:0;border-top:1px solid var(--b);padding:20px}.info{padding:13px 16px;flex-wrap:wrap}.pad{padding:16px}.controls{padding:12px;gap:10px}.controls button{padding:8px 12px;min-width:76px}.controls label{min-width:74px}#geo{height:217px}.lead{font-size:16px}#fit{padding-top:8px}#summary{margin-bottom:10px}.num{font-size:42px}.switches{display:grid;grid-template-columns:1fr 1fr}.switches button{padding:9px 4px}#profile{height:210px}.key2{gap:12px}nav{gap:12px}h1{font-size:clamp(35px,8vw,50px)}#pickup{height:208px}}
+@media(max-width:590px){header nav a:nth-child(-n+2){display:none}header nav a:first-child{display:none}header nav a:last-child{display:block}header a{font-size:14px}.logo{font-size:16px}.info{font-size:13px}.info .tick{font-size:13px}.controls{gap:6px}td,th{padding:6px 3px;font-size:12px}}
+</style></head><body>
+<header><a href="./" class="logo"><svg width="32" height="32" viewBox="0 0 34 34"><g stroke-width="3" stroke-linecap="round"><path stroke="#63edff" d="M2 15v5M7 10v14"/><path stroke="#8aa3ff" d="M12 4v24M17 10v14"/><path stroke="#cb9fff" d="M22 6v22M27 12v10"/><path stroke="#ffa1bf" d="M32 15v4"/></g></svg>Prime Light</a><nav><a href="shape.html">Shape lab</a><a href="#tones">Tones</a><a href="#signal">Sensor test</a><a href="laws.html">Speed lab</a></nav></header>
+<main>
+<div class="headline"><div><small>Inverse geometry &nbsp; / &nbsp; Simulation</small><h1>Eight tones, <em>one arc.</em></h1></div></div>
+<p class="lead">We gave three kinds of resonator the first eight Riemann zero heights. Only the open guide predicted the next six closely. Watch twelve searches reshape its lower wall, then try counting the quieter vibrations too.</p>
+<div class="switches" role="group" aria-label="Choose a model"><button aria-pressed="true">Open guide</button><button aria-pressed="false">3D cavity</button><button aria-pressed="false">Drum</button><button aria-pressed="false">Include weak modes</button></div>
+<section class="instrument" aria-label="Shape explorer">
+<div class="exhibit"><div class="chamber"><div class="info"><span id="modelname"></span><span class="tick" id="total"></span></div>
+<canvas id="geo" role="img" aria-label="Simulated resonator geometry"></canvas>
+<div class="info" id="keygeo"></div>
+<div class="controls" id="timeline"><button id="play">Replay</button><input id="scrub" type="range" min="0" max="20" value="20" aria-label="Search stage"><label for="scrub" id="phase"></label></div>
+</div><div class="box" aria-live="polite">
+<div class="eyebrow">Error on tones 9–14</div>
+<div id="score" class="num"></div><h3 id="headline"></h3>
+<p id="summary"></p><div id="fit" class="muted"></div>
+</div></div></section>
+<div class="spread band" id="tones"><h2>How close was each tone?</h2><button id="more" aria-pressed="false">Extend to 30 tones</button></div>
+<section class="instrument pad"><div class="spread"><div class="key2"><span style="--k:var(--alt)">Used to fit</span><span style="--k:var(--match)">Held out</span></div><div class="tick" id="units"></div></div>
+<canvas id="profile" aria-label="Signed error by frequency index. Higher bars are higher pitches than the target." role="img"></canvas>
+<div class="spread" id="step"><label for="which" id="picked"></label><span class="tick" id="delta"></span></div>
+<input id="which" type="range" min="1" max="14" value="9" aria-label="Inspect tone number">
+<p id="landing"></p>
+<details><summary>Inspect every prediction</summary><div class="scroll"><table><thead><tr><th>Tone</th><th>Target Hz</th><th>Model Hz</th><th>Error Hz</th></tr></thead><tbody id="rows"></tbody></table></div></details></section>
+<p class="muted">Each height γ becomes 500 × γ Hz for comparison. This scale is arbitrary. The error shown above is the root mean square (RMS), which gives larger misses more weight. Each chart rescales vertically.</p>
+<div class="band" id="signal"><h2>Could a sensor hear the pattern?</h2>
+<p>We struck the winning open guide in simulation and let the initial burst fade. A frequency estimator received just 720 velocity samples from the outlet, with no target list or expected count. Change the noise level to see when it loses tones.</p></div>
+<section class="instrument" id="sensor">
+<div><div class="info"><span>Simulated outlet velocity</span><span class="tick">First 180 samples</span></div><canvas id="pickup" role="img" aria-label="Simulated ringdown and recovered tones for one noise trial"></canvas>
+<div class="info"><div class="key2"><span style="--k:var(--match)">Target</span><span style="--k:var(--alt)">Recovered · trial 1</span></div></div></div>
+<div class="trait"><div class="spread"><label for="noise">Added noise</label><output id="snr"></output></div>
+<input type="range" min="0" max="5" value="3" id="noise" aria-label="Noise level">
+<div class="result" id="found"></div><b>trials returned 30 tones</b><p id="detail"></p><div class="muted">Noise is measured relative to the standard deviation of the delayed signal. Each level uses the same set of simulated noise patterns.</div></div></section>
+<details><summary>Why does the noiseless recording find too many tones?</summary><p>The estimator keeps signal components above an estimated noise floor. With almost no noise it can also keep tiny components. The two wide simulations returned 35 and 43 tones. In a follow-up we raised the minimum threshold from 10⁻¹⁰ to 10⁻⁶ of the strongest singular value. Both returned 30. The display uses the original settings so you can see the failure.</p></details>
+<div class="testinfo"><article><h3>What survived the checks?</h3>
+<p><b>Another solver agreed.</b> A separate finite-element simulation verified the first 14 selected tones to within 0.000029 Hz of the main high-resolution solver.</p>
+<p><b>Scrambling broke the fit.</b> We shuffled the seven gaps between the training tones in 12 different ways. None of those searches came close to the arc. These trials give a comparison, with too few permutations for a strong statistical claim.</p>
+<p><b>Small wall errors mattered.</b> Push the wall by up to 0.1% of the radius in 32 smooth, random ways. The median error on the next six rises to 9.53 Hz with the clock unchanged.</p></article>
+<article><h3>What did we put in?</h3>
+<p>The open guide already had reflective sides, an outlet and a wave speed proportional to height. The optimizer could move six control points and set one frequency scale. It never received a circle as a template.</p>
+<p>The predicted family was selected by how quickly the vibrations die away. A <a href="https://eprints.whiterose.ac.uk/id/eprint/147183/1/LS-journal-v2.pdf">known scattering formula in §7.4</a> connects this geometry to zeta zeros. Other shapes can share that family. The result shows recovery inside a chosen model. It leaves the uniqueness of the geometry and any link to real light open.</p></article></div>
+<details><summary>Search rules, controls and limitations</summary>
+<p>We simulated scalar waves. The closed 3D cavity has reflecting walls and a variable ceiling. The drum has a fixed rim and seven adjustable Fourier coefficients. Both use all positive modes in order. The open geometry has a damping term and an outlet. It keeps modes above 5 in dimensionless angular frequency with decay between 0.6 and 1.5. Including weak modes lowers that minimum to zero. The wave laws and mode rules differ, so the comparison cannot isolate shape alone.</p>
+<p>The optimizer only used tones 1–8. The lab had seen higher targets before choosing this model. We locked each winning shape and its clock before scoring tones 9–14, then extended the open guide to 30. The pulse analysis was exploratory. Error bars from measurements are unavailable. This simulation does not establish the Riemann hypothesis.</p>
+<p>The replay aligns the final walls by reflection. It shows initial draws, running champions of the first population and 16 generations, then three refinement stages. The scores always refer to the final shape. The colored mesh illustrates geometry. The outlet waveform comes from direct time evolution.</p></details>
+<footer><a href="search/extension.csv" download>30 predictions · CSV</a><a href="search/microphone.csv" download>Sensor trials · CSV</a><a href="search/PrimeLight-ShapeSearch.zip" download>Code, tests and data · ZIP</a></footer>
+</main><script src="search-data.js"></script><script src="search.js"></script></body></html>

@@ -1,0 +1,112 @@
+# What can a ringing wave tell us about its container?
+
+**Research update · December 31, 2026** · [Run the lab](README.md#explore-in-a-browser) · [Repeat the checks](README.md#reproduce-the-experiments)
+
+Eight frequencies led us back to a nearly circular wall and a wave speed almost proportional to height. Those assumptions gave good predictions for more tones. **The same eight numbers also fit other walls and speeds.** The next question is which extra measurements would let us tell them apart.
+
+Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
+
+## What a device could teach us
+
+Imagine tapping a bell and recording the sound after the tap. Each tone has a pitch, a strength and a time it takes to fade. Our proposed electrical version uses a voltage pulse and a recording of the voltage as it dies away. The component values encode a mathematical shape. Moving the parts into a curved outline on a board would accomplish nothing on its own.
+
+| Question | Measurement that could answer it | Why it matters |
+| --- | --- | --- |
+| Can we trust the recording? | Measure a single coil's pitch and decay, double the capacitor and repeat. The ideal predictions are 15.836 and 11.141 kHz. | Finds losses, timing errors and false peaks before any comparison with zeta zeros. The pilot has no zeta target. |
+| Does the model predict what a real circuit does? | Measure the components, predict the ringing before the pulse, then compare the recording with that prediction. Deliberately change one capacitor and repeat. | Separates a design error from a sensor or analysis error. A successful test must track the changed circuit too. |
+| Could we detect a small defect or infer a hidden shape? | Compare pitch alone with decay, a swept reflection measurement and a second pickup. Test unseen changes in shape and loss. | Shows which changes are detectable and how often two different systems look alike. This could inform resonator calibration or fault detection. |
+
+The strongest first test is the **single-coil pilot**. One branch of the planned 16-branch circuit allows only about 0.084 Ω total series resistance. Measure the losses before trying the full design. [Pilot drawing](edge/FirstPulse.pdf) · [Bench protocol and analysis](bench/README.md) · [Component model](bench/branches.csv)
+
+Even a perfect match would show that a designed device can realize a chosen mathematical model. It would leave open why that mathematics describes the zeros. It would give neither a primality test nor a proof of the Riemann hypothesis.
+
+## Reading the numbers
+
+- A zero is written β + iγ. We use the positive heights γ in order. The illustrative frequency is 500γ Hz, so the first target is about 7,067.36 Hz. The clock is adjustable. The speed of light in vacuum does not set this scale.
+- The [known scattering relation](https://eprints.whiterose.ac.uk/id/eprint/147183/1/LS-journal-v2.pdf) in §7.4 motivated the guide. In our convention a critical-line zero corresponds to a ringing term with model frequency γ/2 and decay 0.75. The horizontal coordinate ½ and the decay are different quantities.
+- The main open-guide searches keep modes with angular frequency above 5 and decay strictly between 0.6 and 1.5 in model units. They compare them in order. The wave equation, outlet and selection rule reflect prior knowledge. The measured quantity would be a voltage or field containing many contributions.
+- RMS is the square root of the average squared frequency error. Small is better. The first eight targets set the fit unless stated otherwise. Later targets were withheld from that optimizer. The research team already knew the sequence. Follow-up experiments are exploratory.
+
+## How we got here
+
+| Earlier test | What happened |
+| --- | --- |
+| [Five optical paths](gaps.csv) | Across the 199 gaps between zeros 201–400, adding five prime-dependent phases reduced mean absolute gap error from 0.4303 to 0.2104 in zero-height units. Stretching paths by 1% raised it to 0.6381. The model uses the primes as inputs. |
+| [Layered optical shell](data/summary.csv) | In the 10–100 band the 64-layer tapered receiver matched all 29 references. A [free-space exit](data/exits.csv) kept all 29 but raised mean absolute error from 0.0020 to 0.0077 in drive units. |
+| [Pulse and ringdown](cusp/README.md) | The 42-branch simulation recovered ten selected heights within 0.000182 in doubled model rate. The compact smooth-pulse design passed [231 of 300 trials](cusp/local_batch.csv) with ±0.1% component variation and white noise at 0.01% of peak. |
+| [Rectangular pulse](bench/README.md) | The nominal 16-branch trace passed its four-tone screen. With 6.8 nF added across C9, the voltage estimator returned six candidates where the component equations predicted five. A spurious peak can look convincing. |
+| [Two-parameter shape](cusp/inverse-tests.csv) | For 100 synthetic walls at each noise level, fitting four tones gave median worst errors on the next two of 0.49, 1.61, 6.79 and 19.20 Hz at 0, 1, 5 and 15 Hz of input noise, respectively. |
+
+## Why matching the tones cannot identify the wall
+
+![Three circular bases share six resonances. The two smaller radii also have distinct extra resonances.](studies/three-walls/three-walls.png)
+
+The three special radii 1, 1/√2 and 1/√3 share a zeta factor in their ideal scattering formulas. The numerical test recovered six common tones for each. Extra resonances suggested a second experiment using two driven frequencies, about 2.860 and 4.532 kHz.
+
+At ±1% component tolerance, the rule labeled **6,000 of 6,000** nominal examples correctly. It also gave the original label to **11,948 of 12,000** examples whose radius had changed by ±1%. It can recognize these broad classes while missing a small defect. At ±5% component tolerance, only 4,026 of 6,000 nominal labels were correct. Thresholds were chosen after inspecting nominal responses.
+
+[Three-wall model and code](studies/three-walls/README.md) · [Free modes](studies/three-walls/three_walls.csv) · [Probe trials](studies/three-walls/two_probes.csv)
+
+## Searching without specifying the circular wall
+
+With speed proportional to height, six adjustable control heights described the base. Across 14,456 distinct control vectors, 11 of 12 starts returned within 0.01% of a unit radius of the circular arc after allowing reflection. The winning run was seed 1032. None of 12 [shuffled-gap controls](studies/shape-search/open_search/scrambled/compare.csv) came within 5%.
+
+| Model | RMS error on tones 9–14 in scaled Hz |
+| --- | ---: |
+| Open guide, fitted base, original mode selection | 0.1411 |
+| Same guide including weak modes | 5,757.48 |
+| Straight sloped base | 773.15 |
+| Three-dimensional closed cavity, 8,192 initial roofs | 3,171.02 |
+| Fixed-edge membrane, 5,417 coefficient vectors | 3,305.11 |
+
+Changing the physical model also changes which modes are counted. The controls test specific families and search budgets. A [synthetic hidden membrane](studies/shape-search/drums/README.md) in the allowed family was recovered accurately. The [independent finite-element solver](studies/shape-search/crosscheck/README.md) agreed with the open-guide calculation within 0.000029 Hz on tones 1–14.
+
+The [extension](studies/shape-search/open_search/results/extension.csv) kept the base and clock and used a taller outlet at height 13. On tones 9–30 the error was 0.1774 Hz RMS, with a largest miss of 0.3212 Hz. In a separate [sensitivity check](studies/shape-search/open_search/results/tolerance.csv), wall perturbations reaching 0.1% of the unit radius raised the median RMS on 9–14 to 9.53 Hz.
+
+[Shape search report](studies/shape-search/README.md) · [3D cavity](studies/shape-search/volume/README.md) · [All fitted walls](studies/shape-search/open_search/results/locked.json)
+
+## What a single simulated sensor saw
+
+Selecting the strongest components immediately after the pulse failed. Waiting for fast transients to fade helped. A 720-sample delayed recording was analyzed without supplying a target count. We chose the delay after inspecting the response.
+
+- At 0.01% noise relative to the delayed signal, all 16 runs on each of two grids returned 30 tones. The grids shared the same noise draws. Median RMS errors on 9–30 were 2.23 and 1.89 Hz.
+- At 0.1% noise every run missed tones. With zero added noise the original estimator counted tiny extra contributions, returning 43 or 35 tones.
+- Changing the threshold on clean traces could restore the count while leaving errors above 80 Hz. A correct count alone is a weak test.
+
+[Signal analysis](studies/shape-search/open_search/README.md) · [Why the delay matters](studies/shape-search/open_search/visibility/README.md) · [Noise trials](search/microphone.csv) · [Threshold sweep](studies/shape-search/open_search/results/floor.csv)
+
+## Letting the speed change too
+
+Four of twelve power-law searches recovered a near-circular base and nearly linear speed. Seed 2019 gave **v(y) = y^0.999967579**. Going from height 1 to 2 took 0.693155 model time units, while going from 2 to 4 took 0.693171. The second trip is twice as far. With exactly linear speed both take ln 2. This is the connection to hyperbolic geometry.
+
+| Fit or control | Result |
+| --- | --- |
+| [Power law](studies/wave-speed/laws/power/metrics.csv), 12,846 distinct vectors | 0.0969 Hz RMS on 9–14 at outlet height 6. An [independent solver](studies/wave-speed/lawcheck/README.md) reproduced it. |
+| [Constant speed](studies/wave-speed/homogeneous/README.md), 704 profiles | The selected curved base gave 1,916.13 Hz RMS. A [spacing bound](studies/wave-speed/homogeneous/FLAT.md) applies to flat floors under these assumptions. |
+| [Flexible law](studies/wave-speed/laws/flex/metrics.csv), 13,290 distinct vectors | The direct search scored 97.89 Hz RMS. This family contains the power law, so the search missed a good region. |
+| [17 nearby fits](studies/wave-speed/laws/family/metrics.csv) | All fit eight tones within 0.005 Hz RMS, yet their next-six errors ranged from 0.0666 to 27.25 Hz RMS. |
+| [Extra training tones](studies/wave-speed/laws/more/metrics.csv) and [decay preference](studies/wave-speed/laws/damping/metrics.csv) | Training on 12 left only 13–14 for testing, with 0.208 Hz RMS. Favoring uniform decay in a separate eight-tone fit gave 0.150 Hz RMS on 9–14. No lifetimes were measured. |
+
+Six wall heights, one exponent and one clock already make eight unknowns for eight targets. Good predictions on additional tones are more informative than a tiny error on the original eight.
+
+**Outlet height matters.** Holding the wall, speed and clock fixed, the error on tones 15–30 fell from 82.66 Hz RMS at height 6 to 0.155 Hz at height 9. At height 13, the RMS error on 9–40 was 0.16769 Hz and on 31–40 alone it was 0.19659 Hz. Moving the outlet changes the apparatus. These extensions test a different guide from the one used to fit the model.
+
+The first direct calculation of the exact circle missed a numerical tolerance on tone 1. A second formulation brought the largest control error over 40 tones below 0.000000201 Hz. Both calculations are available.
+
+[Wave-speed report and precision note](studies/wave-speed/README.md) · [Outlet sweep](laws/sweep.csv) · [Direct calculation](studies/wave-speed/laws/beyond.csv) · [Reciprocal check](studies/wave-speed/laws/audit_beyond.csv)
+
+## Could light realize the same pattern?
+
+A two-dimensional electromagnetic model uses a graded dielectric, controlled conduction, ideal magnetic mirrors and a local absorbing termination. It is designed to reproduce the scalar wave equation. The new power-law wall gave 0.0759 Hz RMS on 9–14 at height 6. At height 9 it gave 0.1410 Hz RMS on 9–30 and required a nominal refractive-index ratio of about 10.39 to 1.
+
+With the earlier fitted wall, reducing the peak index from 6.928 to 6.900 raised the next-six error from 0.121 to 40.16 Hz. Refitting the clock left 8.10 Hz. With ideal electric walls, zero modes passed the original selection in the scanned band. Real material dispersion, attainable boundary conditions, stray coupling and detector range remain open engineering questions.
+
+[Optics equations and assumptions](studies/wave-speed/optics/README.md) · [Material controls](studies/wave-speed/optics/refined_metrics.csv) · [Height checks](studies/wave-speed/optics/height_check.csv)
+
+## Proposed next tests
+
+1. Keep the readout rule fixed, then simulate unseen deformations and losses with a separate solver. Compare a single recording, a frequency sweep and two pickups on identical cases. Count missed changes and false alarms.
+2. Record the pilot and its doubled-capacitance control. Use measured loss to decide whether the full network is feasible. Keep raw captures separate from these simulations.
+3. Test realistic dispersive material models and imperfect reflecting walls before choosing an optical implementation. Compare the entire measured response, including extra peaks, with the model prediction.
+
+The [root verification command](README.md#reproduce-the-experiments) checks archived runs and executes short numerical tests. Each study links to the scripts for repeating longer experiments. With Matplotlib installed, run `python figure.py` in each of `studies/three-walls` and `studies/shape-search` to redraw the figures.

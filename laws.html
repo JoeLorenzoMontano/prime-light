@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave speed · Prime Light</title><link rel="stylesheet" href="shell.css">
+<style>
+:root{--m:#67f2da;--v:#b9a2ff;--t:#b2c2da;--line:#2b364f}
+body{padding-bottom:36px}article{min-width:0}.intro{margin:36px 0 23px}
+h1{font-size:clamp(37px,5.4vw,65px)}h2{font-size:clamp(28px,3.6vw,39px)}
+h3{font-size:23px}p{max-width:79ch;color:var(--t);margin:11px 0 15px}strong{color:#eef4ff}small,.tag{font:13px ui-monospace,monospace;letter-spacing:.09em;color:var(--m);text-transform:uppercase}
+.box{border:1px solid var(--line);border-radius:20px;background:#0e1421;overflow:hidden}.split{display:grid;grid-template-columns:1.35fr 1fr}
+.picture{background:radial-gradient(ellipse at 42% 48%,#12233e,transparent 72%),#080f1d;min-width:0;position:relative}
+.side{padding:24px;background:#121a29;min-width:0;border-left:1px solid var(--line)}
+.band{margin:43px 0 16px}.row,.options{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}.options{justify-content:flex-start;gap:7px}
+.options button[aria-pressed=true],.pills button[aria-pressed=true],.bright{background:var(--m);color:#071a27;border:1px solid transparent}
+.fighead{padding:16px 20px 7px}.value{font-size:clamp(30px,3vw,39px);line-height:1.2;font-weight:520;letter-spacing:-.055em;color:var(--m)}
+#race{height:258px}.dim,.hint,summary{font-size:14px;color:var(--t)}.hint{padding:8px 20px 16px}
+.mono,output{font:14px ui-monospace,monospace;color:var(--m)}.clock{border-bottom:1px solid var(--line);padding:15px 0 13px}.clock:last-of-type{border:0}
+#explanation{margin-bottom:0}.insight{margin-top:16px}.desc{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:20px 0}
+.pad{padding:21px 24px}.liner{border-top:1px solid var(--line)}#walls{height:210px}#errors{height:185px}
+.caption{font-size:15px;color:var(--t)}.tile{background:#141b2b;border-left:1px solid var(--line)}
+input[type=range]{padding-block:13px;display:block}.pills{display:flex;gap:7px;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metrics .value{font-size:clamp(23px,2.6vw,34px);font-variant-numeric:tabular-nums}.metrics div:first-child .value{color:var(--v)}
+#score{min-height:35px}#modebar{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:5px;margin:18px 0}
+#modebar span{background:#103832;color:#8df7e7;padding:12px 0;text-align:center;border-radius:6px;font:14px ui-monospace,monospace}
+#modebar span.fail{background:#392939;color:#ffbd96}#modebar span.fitted{box-shadow:inset 0 -3px 0 var(--v)}
+#modebar span:focus{outline:2px solid white}.bigcount{font-size:40px;color:var(--m);letter-spacing:-.06em}
+#chamber{height:234px}.height{display:grid;grid-template-columns:1fr 2fr}
+.dash{margin-top:26px;padding-top:21px;border-top:1px solid var(--line)}details{padding:15px 0;border-top:1px solid var(--line)}summary{cursor:pointer;color:#a5e7ff;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:15px;text-align:right}td,th{padding:12px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}th{font-weight:500;color:var(--t)}td:last-child{color:var(--m)}
+footer{border-top:1px solid var(--line);margin-top:14px;padding:20px 0;flex-wrap:wrap}footer a{font-size:15px;color:#9fe7ff}a:hover{color:white}.table-wrap{overflow:auto}
+@media(max-width:800px){.split,.height,.desc{grid-template-columns:1fr}.desc{gap:9px}.side,.tile{border:0;border-top:1px solid var(--line)}.pad,.side{padding:18px}#race{height:224px}#chamber{height:178px}.value{font-size:28px}.metrics .value{font-size:25px}nav{gap:12px}.intro{margin-top:26px}.hint{font-size:14px}.band{margin-top:34px}.logo{font-size:17px}}
+@media(max-width:540px){nav a:first-child{display:none}nav a:last-child{display:block}nav a{font-size:14px}.tag,small{font-size:12px}#modebar{grid-template-columns:repeat(10,1fr);gap:4px}#modebar span{padding:8px 0;font-size:13px}.options button,.pills button{font-size:14px;padding:7px 11px}.pills{gap:6px}td,th{padding:8px 4px;font-size:14px}.mono{font-size:13px}#walls{height:187px}.fighead{padding-inline:15px}}
+</style></head>
+<body>
+<header><a class="logo" href="./"><svg width="32" height="32" viewBox="0 0 34 34"><g stroke-width="3" stroke-linecap="round"><path stroke="#63edff" d="M2 15v5M7 10v14"/><path stroke="#8aa3ff" d="M12 4v24M17 10v14"/><path stroke="#cb9fff" d="M22 6v22M27 12v10"/><path stroke="#ffa1bf" d="M32 15v4"/></g></svg>Prime Light</a><nav><a href="search.html">Shape search</a><a href="#fits">17 fits</a><a href="#light">Light</a></nav></header>
+<main>
+<div class="intro"><small>Wave speed &nbsp; / &nbsp; Inverse geometry</small>
+<h1>Twice as far. <em>Same time?</em></h1>
+<p>We let a computer change both the wall and the speed of a wave to match eight Riemann zero heights. The best power law gave a surprising result. A pulse traveling from height 2 to 4 takes almost exactly as long as one traveling from 1 to 2.</p></div>
+<section class="box split">
+<article class="picture"><div class="fighead row"><span class="tag">Vertical pulse travel</span><button id="animate">Pause</button></div>
+<canvas id="race" role="img" aria-label="Two pulses released together travel upward through adjacent height intervals"></canvas>
+<div class="hint">The dots trace travel time through the medium. Color indicates speed.</div></article>
+<article class="side"><div class="options" id="speeds"><button aria-pressed="true">Fitted speed</button><button aria-pressed="false">Constant</button><button aria-pressed="false">Exact linear</button></div>
+<div class="clock row"><div><div class="dim">Height 1 to 2</div><div id="one" class="value"></div></div><div><div class="dim">Height 2 to 4</div><div class="value" id="two"></div></div></div>
+<p class="dim">Dimensionless travel times</p>
+<span id="law" class="mono"></span><p id="explanation"></p></article>
+</section>
+<div class="desc"><article><h3>How the fit worked</h3><p>We tried speed laws of the form v(y) = yᵖ. Four of 12 runs recovered nearly the same wall and exponent. The winner, p = 0.999968, missed the next six frequencies by <strong>0.097 Hz RMS</strong> on our illustrative scale. A separate solver confirmed the result.</p></article>
+<article><h3>Where the logarithm comes from</h3><p>When v(y) = y, each doubling takes the same time, ln 2. The travel time from a to b is ln(b/a). This is the distance rule along vertical lines in <a href="https://warwick.ac.uk/fac/sci/maths/people/staff/caroline_series/hyperbolic_geometry_ma448_lecture_notes.pdf">hyperbolic geometry</a>. The pulse animation illustrates this rule separately from the resonance calculation.</p></article></div>
+<section id="fits">
+<div class="band"><h2>Seventeen ways to fit eight tones</h2>
+<p>We bent the speed curve and let the wall and clock adjust. Each of these 17 solutions fits the eight starting frequencies within 0.005 Hz RMS. Move the slider to see how much their predictions differ.</p></div>
+<div class="box">
+<div class="pad"><div class="row"><label for="bend">Speed curve</label><output id="current"></output></div>
+<input type="range" min="0" max="16" value="8" id="bend" step="1">
+<div class="pills"><button data-pick="0">Faster at 2</button><button data-pick="8">Near linear</button><button data-pick="16">Slower at 2</button></div></div>
+<div class="split liner">
+<article class="picture"><div class="fighead row"><span class="tag">Lower wall</span><span class="dim">Dashed line · unit arc</span></div>
+<canvas id="walls" role="img" aria-label="Selected wall compared with the reference arc and sixteen other fits"></canvas>
+<div class="hint" id="speedNote"></div></article>
+<article class="tile pad">
+<div class="metrics"><div><div class="dim">Fit · first 8</div><div class="value" id="first"></div></div><div><div class="dim">Test · next 6</div><div class="value" id="next"></div></div></div>
+<canvas id="errors" role="img" aria-label="Six signed errors for the withheld frequencies in hertz"></canvas><div class="caption" id="score"></div></article>
+</div></div>
+<p class="caption">The vertical scale of the error bars adapts to each fit. The slider shows discrete simulations. Each uses v(y) = exp(p ln y + q (ln y)²), with a fresh fit at each q. The central fit received an extra round of refinement after the original power search.</p>
+<details><summary>What helped distinguish the look-alikes?</summary>
+<p>When we used four more tones, five local searches allowing an extra cubic term all predicted a speed at height 2 between 1.9985 and 2.0001. Only tones 13–14 were then held back from the first fourteen. The best training fit missed those two by 0.208 Hz RMS.</p>
+<p>We also tried favoring similar decay rates across the first eight tones. That preference picked the near-linear curve from the 17 shown above. A separate search using that preference reached 0.150 Hz RMS on tones 9–14. We introduced this criterion after examining the earlier results. These simulations supply no independent measurements of the decay rates.</p></details>
+</section>
+<section id="height"><div class="band"><h2>How tall should the guide be?</h2><p>Move the outlet and count how many consecutive tones stay within 1 Hz of their targets. The fitted wall, speed law and clock stay fixed. The first eight tones were used for fitting at height 6.</p></div>
+<div class="box height">
+<article class="picture"><div class="fighead"><span class="tag">Outlet position</span></div>
+<canvas id="chamber" role="img" aria-label="Waveguide height and implied refractive index contrast"></canvas><div class="hint" id="ratio"></div></article>
+<article class="tile pad"><div class="row"><label for="top">Outlet height</label><output id="heightValue"></output></div>
+<input type="range" min="0" max="12" step="1" value="4" id="top">
+<div class="row"><div id="countgood" class="bigcount"></div><div class="dim">consecutive tones within 1 Hz</div></div>
+<div id="modebar" aria-label="Individual predictions and errors"></div>
+<div class="dim" id="modeinfo"></div><p class="dim">Mint tiles pass. Peach tiles miss. A violet underline marks training tones. Choose any tile for its signed error.</p>
+</article></div></section>
+<p class="caption">At height 13 we extended the same fit to 40 tones. The model missed tones 31–40 by 0.197 Hz RMS. On the full set of 32 tones withheld from this fit, the error was 0.168 Hz RMS. Moving the outlet changes the device, even when the wall and clock stay fixed.</p>
+<section id="light"><div class="band"><h2>What this means for light</h2><p>One idealized 2D Maxwell model can carry this pattern. Its electric field points out of the drawing. The material’s refractive index decreases with height, its loss varies with position and its sides and base act as ideal magnetic mirrors. Light still travels at c in vacuum.</p></div>
+<div class="table-wrap">
+<table><thead><tr><th>Electromagnetic simulation</th><th>Selected tones</th><th>Test RMS</th></tr></thead>
+<tbody>
+<tr><td>New power fit · height 6</td><td>14</td><td>0.076 Hz</td></tr>
+<tr><td>Earlier fitted arc · index up to 6.928</td><td>14</td><td>0.121 Hz</td></tr>
+<tr><td>Earlier arc · index softened to 6.900</td><td>14</td><td>40.16 Hz</td></tr>
+<tr><td>Earlier arc · perfect metal walls</td><td>0</td><td>Unavailable</td></tr>
+</tbody></table></div>
+<p class="dim">The table counts selected modes in the same scanned band. The earlier arc uses its own fixed clock. Recalibrating the softened profile on tones 1–8 reduced its test error to 8.10 Hz. This light model uses a local absorbing boundary. The height slider uses a single outlet channel.</p>
+<p>At height 9 the electromagnetic model also kept the first 30 tones within 1 Hz. Its error on 9–30 was 0.141 Hz RMS. A taller guide raises the required index contrast. Real materials can also change their behavior with wavelength. The simulations leave those engineering challenges open. No light source, physical mirror or detector was tested.</p>
+</section>
+<details><summary>Controls, scope and references</summary><p>The eight-frequency power fit adjusts six wall heights, one exponent and one frequency scale. The flexible search also adjusts two more coefficients. Its best of 12 random starts missed the test set by 97.89 Hz RMS. The power law is included in this larger family, so that error shows the optimizer can get stuck. The constant-speed control searched 704 curved floors and reached 1,916.13 Hz RMS. A flat-floor spacing bound and numerical results are in the ZIP.</p>
+<p>Here γ is the positive imaginary part of a Riemann zero, converted to 500 γ Hz for display. RMS means root mean square error. We retained modes in order with dimensionless angular frequency above 5 and decay between 0.6 and 1.5. The frequency fitting code never reads the withheld labels. Higher targets were known from earlier work. These tests cannot establish a unique wave law, a literal optical origin for primes or the Riemann hypothesis.</p>
+<p>See <a href="https://eprints.whiterose.ac.uk/id/eprint/147183/1/LS-journal-v2.pdf">Levitin and Strohmaier §7.4</a> for the known scattering relation, and the <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_radio_frequency.07.019.html">magnetic wall</a> and <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.woptics/woptics_ug_optics.6.88.html">polarization</a> references for the boundary assumptions.</p></details>
+<footer><a href="search.html">Previous shape experiment</a><a href="laws/features.csv" download>Speed fits · CSV</a><a href="laws/sweep.csv" download>Height sweep · CSV</a><a href="laws/PrimeLight-WaveSpeed.zip" download>Code and results · ZIP</a></footer>
+</main><script src="laws/observations.js"></script><script src="laws/view.js"></script></body></html>

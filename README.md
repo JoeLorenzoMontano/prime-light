@@ -2,17 +2,23 @@
 
 Can a few ringing tones tell you the shape of the wall that produced them? Prime Light is an interactive exploration of Riemann zeros, waves and inverse geometry. It includes a static web lab, Python solvers, passive electrical circuit simulations and the data behind the plots.
 
-**Start with the hidden radius.** Open [shape.html](shape.html) in a browser after downloading or cloning the repository. Choose **Fit the curve**, then **Reveal check**. Three tones determine the fit. The next three test it.
+**[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
+
+**Eleven of twelve searches recovered a near-circular arc from eight tones** when we supplied the wave law and chose a family of resonances. Letting the wave speed vary revealed the main limitation. Seventeen different combinations of wall and speed fit those eight tones closely, then disagreed about the next six. All results are simulations.
+
+![Eleven searches approach the same circular arc. The best fit is checked on 22 additional tones in a taller guide.](studies/shape-search/arc.png)
+
+For the experiment in this chart, we set wave speed proportional to height. The extension uses an outlet at height 13. [Inspect all 30 predictions](studies/shape-search/open_search/results/extension.csv).
 
 ## Explore in a browser
 
-Open `index.html` locally or serve the repository from a terminal.
+[Download the repository](https://github.com/JoeLorenzoMontano/prime-light/archive/refs/heads/main.zip) and extract it, or clone it. From the project directory, start a local server.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Visit [the local lab](http://127.0.0.1:8000/). The interface uses plain JavaScript, Canvas and precomputed data. It needs no build, account or external API.
+Visit [the local lab](http://127.0.0.1:8000/). Start with [the hidden radius](http://127.0.0.1:8000/shape.html). Choose **Fit the curve**, then **Reveal check**. Three tones determine the fit. The next three test it. The interface uses plain JavaScript, Canvas and precomputed data. It needs no build, account or external API.
 
 | Experiment | What to try |
 | --- | --- |
@@ -20,12 +26,14 @@ Visit [the local lab](http://127.0.0.1:8000/). The interface uses plain JavaScri
 | [Optical shell](shell.html) | Compare field cancellation under different conditions at the outer boundary. |
 | [Ringdown](ringdown.html) | Change the arc radius and inspect how the selected damped resonances move. |
 | [Inverse geometry](shape.html) | Recover a hidden curve, then fit the first four zero heights and check the next two. |
+| [Shape search](search.html) | Replay 12 wall searches, compare a drum and a 3D cavity, then add noise to a simulated recording. |
+| [Speed lab](laws.html) | Follow a pulse, compare 17 fits, move the outlet and explore a graded dielectric. |
 
 ## What the results mean
 
 One model uses the even part of the modular surface, also called Artin’s billiard. The ideal scattering formula relates nontrivial zeta zeros to scattering poles. We chose a damped wave equation, a finite outlet and a clock to turn that relationship into a small circuit model. For a zero with coordinates β + iγ, the corresponding oscillation has scaled rate γ/2 and decay rate 1 − β/2. Setting the clock to 1 kHz gives about 7.067 kHz for the first target. That clock is a design choice.
 
-The inverse experiment searches a limited family of lower boundaries, y = √(R² − kx²), with fixed sides and a known wave law. Its synthetic data and search use different numerical resolutions of the same model. We assume the correct resonances have been identified. Other shapes can produce the same set of frequencies.
+The original inverse experiment searches a limited family of lower boundaries, y = √(R² − kx²), with fixed sides and a known wave law. Its synthetic data and search use different numerical resolutions of the same model. We assume the correct resonances have been identified. The [later studies](PROGRESS.md) relax the shape and speed assumptions and test that identification step.
 
 | Numerical test | Result in the bundled data |
 | --- | --- |
@@ -38,16 +46,25 @@ The last result is a useful failure case. Check the component model before trust
 
 ## Reproduce the experiments
 
-Use Python 3.11 or 3.12 in a virtual environment. From the repository root, install the numerical dependencies and run the checks.
+Use Python 3.12 for the full suite. From the repository root, install the numerical dependencies and run the checks.
 
 ```sh
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r cusp/requirements.txt
+python -m pip install -r requirements.txt
 python verify.py
 ```
 
-In Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`. The checks use stored simulation traces and do not need a SPICE installation.
+In Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`. The checks use stored simulation traces and do not need a SPICE installation. The root command checks the links and downloads, compares both new interactive datasets with their source records, verifies archived results and runs 38 unit tests plus analytic checks. It does not repeat the optimization searches. Each study includes separate instructions for that.
+
+| Study | Reproduction guide | Selected records |
+| --- | --- | --- |
+| Shared resonances and driven response | [Three walls](studies/three-walls/README.md) | [Frequencies](studies/three-walls/three_walls.csv) · [Tolerance trials](studies/three-walls/two_probes.csv) |
+| Six adjustable wall heights | [Shape search](studies/shape-search/README.md) | [Locked fits](studies/shape-search/open_search/results/locked.json) · [Sensor results](search/microphone.csv) |
+| Adjustable speed and shape | [Wave speed](studies/wave-speed/README.md) | [Fits](laws/features.csv) · [Outlet sweep](laws/sweep.csv) · [40 tones](studies/wave-speed/laws/beyond.csv) |
+| Electromagnetic realization | [Optics](studies/wave-speed/optics/README.md) | [Material controls](studies/wave-speed/optics/metrics.csv) · [Power law](studies/wave-speed/optics/height_check.csv) |
+
+### Earlier experiments
 
 | Working directory | Command | Purpose |
 | --- | --- | --- |
@@ -58,7 +75,7 @@ In Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.p
 | `bench/` | `python bench.py full detuned.csv` | Run the detuned control and compare with `python poles.py branches.csv --extra-nf 6.8`. |
 | `data/` | `python shell.py` | Run the spherical optical model. |
 
-Regeneration scripts overwrite their corresponding data files. Use a working copy. The website reads snapshots, so changing a CSV alone does not refresh every plot. Keep the two downloadable kits in separate folders as they have different pulse protocols and scripts.
+Regeneration scripts can overwrite data files. Use a working copy. The website reads snapshots, so changing a CSV alone does not refresh every plot. Keep the downloadable kits in separate folders. The original circuit kits use different pulse protocols and scripts.
 
 See the [resonator methods](cusp/README.md), [bench instructions](bench/README.md), [one-coil diagram](edge/FirstPulse.pdf) and [inverse trial data](cusp/inverse-tests.csv). Check actual component losses before considering a build. The compact design gives branch 15 only about 0.084 Ω of total series resistance.
 
