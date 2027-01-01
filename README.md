@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[One ring, many frequencies](studies/ring/README.md)** · A simulated continuous ring reproduced 11,476 crossings from eight families. A 60-position extension predicted where interference would hide a prime. In 12 fresh noisy simulations, tapering late samples reduced total classification errors through 10,000 from 137 to two. [Explore the ring](ring.html).
+
 **[Shared tones and nearby primes](studies/lattice/README.md)** · Two grids shared the first 1,000 Riemann zero heights. The remaining tones exposed repeating signs. Combining eight sets of tones moved the first missed prime from 2,969 to 4,153 at equal tone count, with more errors overall through 10,000. [Explore the comparison](lattice.html).
 
 **[Reflection study](studies/nulls/README.md)** · A low-band phase estimate set one parameter for a curved wave simulation. Its first 1,000 deep reflection minima matched the first 1,000 reference heights. [Try the loss control](nulls.html) or inspect the [passive circuit](studies/nulls/gradient/README.md). These are simulations of a known scattering relationship. The unmodified lossless chamber reflects the entire wave.
@@ -26,6 +28,7 @@ Visit [the local lab](http://127.0.0.1:8000/). Start with [the hidden radius](ht
 
 | Experiment | What to try |
 | --- | --- |
+| [Ring lab](ring.html) | Compare two probe arrangements, explore a collision forecast and test noise controls. |
 | [Prime patterns](lattice.html) | Inspect how the eight signs separate 419 and 421, why 4,153 is missed and how the comparison changes with frequency range. |
 | [Reflection lab](nulls.html) | Browse 1,000 dips, hide the reference markers and change loss or the wall shape in a separate circuit model. |
 | [Wave mixer](index.html) | Combine zero heights on a logarithmic axis, inspect prime powers and compare paths through a light-based model. |

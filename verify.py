@@ -111,6 +111,7 @@ def main():
     check_studies()
     print(run('studies/nulls', 'verify.py').strip())
     print(run('studies/lattice', 'verify.py').strip())
+    print(run('studies/ring', 'verify.py').strip())
     print('All checks passed')
 
 

@@ -1,0 +1,15 @@
+kind,relative_sd,trials,all_eight,mean_valid
+shared_probe,0.0,500,500,8.0
+independent_path,0.0,500,500,8.0
+shared_probe,0.001,500,500,8.0
+independent_path,0.001,500,500,8.0
+shared_probe,0.003,500,500,8.0
+independent_path,0.003,500,500,8.0
+shared_probe,0.01,500,500,8.0
+independent_path,0.01,500,500,8.0
+shared_probe,0.03,500,500,8.0
+independent_path,0.03,500,500,8.0
+shared_probe,0.1,500,500,8.0
+independent_path,0.1,500,351,7.524
+shared_probe,0.3,500,500,8.0
+independent_path,0.3,500,22,4.716

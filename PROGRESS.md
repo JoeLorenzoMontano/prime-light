@@ -6,6 +6,16 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · Can one ring supply all eight sets of tones?
+
+[Interactive ring](ring.html) · [Methods and reproduction](studies/ring/README.md) · [Paired noise trials](studies/ring/repeat.csv)
+
+One continuous ring with a damped, rotating field and 24 angular sampling positions reproduced the previous 11,476 crossings. The physical mode rates in this model grow as squares. The Riemann and Dirichlet zero heights appear in a weighted transform of the measurements. The choice of angular weights and logarithmic time is essential.
+
+An extension to 60 positions uses four possible phases. Known prime locations gave a forecast for the first missed prime at 10,151, with a score of 0.747285. The independent ring computation gave 0.747264. With 24,793 tones each, the ordinary readout first failed at 5,639, the 24-position method at 8,093 and 60 positions at 10,151. By 30,000 the ordinary method had fewer errors. The simulations use the same eligible candidates and a cutoff of 0.75.
+
+A late fade improved the 60-position result in all 12 fresh paired recordings at 0.1% fixed noise. Two errors remained in 31,980 classifications of the same 2,665 candidates. All records are simulated. The next device question is whether a real medium can maintain the required quadratic rotation and damping with correlated timing, gain and position errors.
+
 ## Update · What the extra tones tell us about primes
 
 Counting points in square and triangular grids produced 1,000 shared transform zeros in the band from 10 to 1,420. All match the first 1,000 Riemann zero heights. The other tones carry arithmetic information too. Their signs repeat with the remainder after division by a small integer. A separate test combined measured sets of zeros and predicted all 2,606 crossings of a different signed pair of grids. This is a numerical demonstration of classical factorization. The geometry and transform were chosen using that theory.

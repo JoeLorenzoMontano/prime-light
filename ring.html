@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Light · A circle of waves</title>
+<style>
+:root{color-scheme:dark;--paper:#0a1120;--card:#101e31;--line:#283950;--fg:#f1f6fa;--sub:#b0c1d5;--mint:#75efd1;--iris:#c9acff;--amber:#ffc177;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#183046 0%,transparent 50%) no-repeat,var(--paper);background-size:100% 740px;color:var(--fg);font:16px/1.55 system-ui,Arial,"DejaVu Sans",sans-serif}
+main,nav,footer{width:min(1060px,92%);margin:auto}nav,footer,.across,.actions,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding:20px 0;font-size:14px}nav a:first-child{font-weight:750;color:white;letter-spacing:.02em}nav svg{vertical-align:middle;margin-right:9px}
+a{color:var(--mint);text-underline-offset:4px}nav a{text-decoration:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;font-weight:640;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(39px,6.5vw,76px);margin:14px 0 19px}h2{font-size:clamp(27px,4vw,44px);margin:9px 0 16px}h3{font-size:22px;margin-bottom:12px}p{max-width:75ch;color:var(--sub)}strong{color:var(--fg)}.intro{padding:48px 0 24px}.intro p{font-size:clamp(16px,1.9vw,20px);max-width:68ch}.eyebrow,.tiny{font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}.tiny{color:var(--sub);letter-spacing:.05em}
+section{margin:24px 0 64px}.surface{border-radius:20px;border:1px solid var(--line);background:linear-gradient(130deg,#112238,#0e1a2d);padding:clamp(15px,3vw,31px)}.actions,.legend{justify-content:flex-start;gap:8px}.actions{margin:18px 0}
+button,select,input{font:inherit;accent-color:var(--mint)}button,select{background:#172841;border:1px solid #3a5069;border-radius:11px;color:var(--fg);padding:10px 14px;cursor:pointer;font-weight:620;font-size:14px}
+button:hover,select:hover{border-color:var(--mint)}button[aria-pressed=true]{background:var(--mint);color:#09292a;border-color:var(--mint)}:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{opacity:.45;cursor:default}input[type="range"]{width:100%;margin:14px 0;display:block}
+.legend{font-size:13px;gap:15px;font-weight:650}.legend span:before{content:"";display:inline-block;width:15px;height:3px;background:currentColor;vertical-align:middle;margin-right:6px;border-radius:3px}.purple{color:var(--iris)}.mint{color:var(--mint)}.gold{color:var(--amber)}.plot{width:100%;height:270px;display:block;margin-top:10px}.small,small{color:var(--sub);font-size:14px}.cards,.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.cards{margin:4px 0 16px;gap:10px}.tile{border:1px solid var(--line);border-radius:13px;background:#0b16277d;padding:16px}.big{font:bold clamp(23px,3.4vw,33px)/1.25 var(--mono);font-variant-numeric:tabular-nums;margin:4px 0}.tile p{font-size:14px}.strip{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.signs{display:grid;grid-template-columns:60px repeat(8,1fr);gap:5px;align-items:center;max-width:610px;text-align:center;font:600 14px var(--mono);margin:16px 0}
+.signs i,.signs b,.signs span{padding:8px 0}.signs i{font-style:normal;color:var(--iris);background:#322952;border-radius:6px}.signs b{color:var(--mint);background:#133b3d;border-radius:6px}.signs span{color:var(--sub);font-size:12px}.tip{padding:15px 18px;background:#142a3d;border-radius:12px;color:#dae9f7;margin-top:16px;max-width:none}.mono{font-family:var(--mono)}.axis{width:100%;display:block;height:152px}.gridart{display:flex;gap:20px;align-items:center;margin-bottom:16px}.gridart svg{width:80px;height:80px}.gridart b{display:block;font:600 25px var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:12px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--sub)}td{font-family:var(--mono)}td:first-child{font:600 15px system-ui,Arial,"DejaVu Sans",sans-serif}details{border-top:1px solid var(--line);padding:18px 0}summary{cursor:pointer;color:var(--mint);font-weight:600}details p{margin-top:12px}footer{margin-bottom:40px;border-top:1px solid var(--line);padding-top:20px}.sides{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}output{font:600 15px var(--mono);color:var(--mint)}.room{margin-top:22px}p+p{margin-top:12px}
+@media(max-width:720px){.sides,.two{grid-template-columns:1fr;gap:12px}.intro{padding-top:34px}.actions{gap:6px}button,select{padding:9px 10px;font-size:13px}.surface{border-radius:16px}.plot{height:225px}.tile{padding:10px}.signs{grid-template-columns:40px repeat(8,1fr);gap:3px;font-size:13px}.signs span{font-size:10px}section{margin:15px 0 44px}td,th,td:first-child{font-size:12px;padding:10px 3px}.big{font-size:22px}.legend{gap:9px;font-size:12px}.across{gap:6px}.gridart svg{width:64px;height:64px}.tile p{font-size:13px}}
+@supports not (aspect-ratio:1 / 1){.actions button,.legend span{margin:0 6px 6px 0}.across button{margin-top:6px}}
+@media(max-width:425px){.tile .mono{font-size:12px}.intro h1{font-size:35px}.across{row-gap:12px}}
+
+.hero{display:grid;grid-template-columns:1fr 1.03fr;gap:26px;align-items:center;margin:28px 0 50px}.hero h1{font-size:clamp(41px,5.8vw,70px)}.hero p{font-size:18px}.hero .small{font-size:14px}.hero aside{min-width:0;position:relative}.hero canvas{display:block;width:100%;height:auto;aspect-ratio:1}.instrument{padding:10px 18px 18px;background:radial-gradient(ellipse at center,#192c46 0,#101c2e 62%,#0d1728);border-radius:24px;border:1px solid #2b4056}
+.hero .eyebrow{letter-spacing:.13em}.hero .across{margin:0 0 4px}.hero .actions{margin-bottom:20px}.hero .legend{margin-top:7px}.hero input{margin:6px 0}.hero .instrument button{min-width:72px}.hero strong.mint{color:var(--mint)}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 14px}.flow .tile{padding:18px}.flow h3{margin-top:12px}.flow p{font-size:15px}.label{display:block;font:600 12px var(--mono);color:var(--sub)}.bars{margin:18px 0}.rail{position:relative;display:block;border-radius:6px;height:11px;width:100%;background:#203450;margin:7px 0 16px}.rail span{display:block;background:var(--mint);height:100%;border-radius:6px}.range{font:600 15px var(--mono)}.rowname{font-weight:600}.labnote{max-width:72ch;margin:10px 0}.side{display:flex;flex-direction:column;justify-content:center}.sensor{border:1px solid var(--line);background:#0b1627;border-radius:13px;padding:17px 10px}.sensor .tiny{text-align:center}.dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:18px}.dots div{color:var(--sub);font-size:13px;text-align:center}.dots b{display:block;color:var(--fg);font:600 clamp(15px,2vw,20px) var(--mono)}.dots .center b{color:var(--amber)}.dots div:before{display:block;content:"";width:11px;height:11px;background:#90b5cf;border-radius:50%;margin:6px auto 10px}.dots .center:before{background:var(--amber);box-shadow:0 0 14px #ffb35b80}.dots .off:before{background:#30435d}.pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.sensor .mono{font-size:13px}.hero .small a{font-size:14px}
+@media(max-width:750px){.hero,.flow{grid-template-columns:1fr;gap:12px}.hero .actions{margin-bottom:8px}.hero canvas{max-width:370px;margin:0 auto}.hero h1{font-size:41px}.hero p{font-size:16px}.hero .instrument{padding:8px 14px 14px}.flow .tile{padding:15px}section{margin-bottom:40px}h2{font-size:29px}.rowname{font-size:14px}.range{font-size:13px}.hero{margin-bottom:42px}.bars .across{gap:3px}}
+</style></head>
+<body>
+<nav><a href="index.html"><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><path d="M1 12h5l4-8 6 16 6-16 4 8h5" fill="none" stroke="#75efd1" stroke-width="2.25"/></svg>Prime Light</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/ring">Data &amp; methods</a></nav>
+<main>
+<noscript>Enable JavaScript to use the wave simulation and view the measured comparisons.</noscript>
+<header class="hero"><div><div class="eyebrow">Interactive study &nbsp; / &nbsp; Ring waves</div>
+<h1>One ring, many frequencies</h1>
+<p>Start a pulse on a circle. As it spreads, its waves rotate and fade. Measuring the same pulse at different angles lets us rebuild the signals we used to study primes.</p>
+<div class="actions" id="sites"><button data-sites="24">24 positions</button><button data-sites="60" aria-pressed="true">60 positions</button></div>
+<p class="labnote" id="summary" aria-live="polite"></p>
+<p class="small">Switch the number of positions to change the experiments below. The wave itself stays the same.</p></div>
+<aside class="instrument"><canvas id="pulse" width="760" height="760" aria-label="Simulation of the two rotating components of a damped wave on a continuous ring"></canvas>
+<div class="across"><label class="tiny" for="time">Pulse time &nbsp;<output id="clock"></output></label><button id="play">Play</button></div>
+<input type="range" id="time" min="0" max="1000" value="215" aria-label="Dimensionless time">
+<div class="legend"><span class="mint">Real part</span><span class="purple">Imaginary part</span></div></aside></header>
+<section><div class="eyebrow">01 &nbsp; / &nbsp; The measurement</div><h2>Where do the tones come from?</h2>
+<div class="flow"><div class="tile"><span class="tiny mint">01 &nbsp; / &nbsp; Motion</span><h3>Square numbers</h3><p>The natural modes of this model turn at rates proportional to 1, 4, 9, 16 and so on. The drawing shows two components of the wave, scaled to fit the ring.</p></div>
+<div class="tile"><span class="tiny mint">02 &nbsp; / &nbsp; Probes</span><h3 id="howmany">16 channels</h3><p id="weights"></p></div>
+<div class="tile"><span class="tiny mint">03 &nbsp; / &nbsp; Readout</span><h3 id="howhigh">24,793 crossings</h3><p>Take a Fourier transform in logarithmic time and look for zero crossings. One channel gives the Riemann heights, starting at 14.1347, 21.0220 and 25.0109.</p></div></div>
+<p>The geometry provides the wave. The choice of probe weights and time processing brings in the arithmetic. A plain ring does not naturally ring at the Riemann zero heights.</p></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; Test a prediction</div><h2>Which prime disappears first?</h2>
+<p>We use the crossings to build a score for each number. A score above 0.75 counts as prime. Nearby primes with the same remainder can pull the score down. A second calculation uses known prime locations to forecast where that will happen.</p>
+<div class="surface room"><div class="across"><label for="height">Upper frequency limit &nbsp; <output id="top"></output></label><span id="m" class="tiny"></span></div>
+<input type="range" id="height" min="0" max="22" value="22">
+<div class="cards" aria-live="polite"><div class="tile"><div class="tiny">Predicted first miss</div><div class="big gold" id="pred"></div><p id="est"></p></div><div class="tile"><div class="tiny">First miss in simulation</div><div class="big mint" id="obs"></div><p id="val"></p></div></div>
+<div class="sides"><div class="sensor"><div class="tiny" id="caption"></div><div class="dots" id="neighbors"></div></div><p class="small" id="pair"></p></div>
+<p class="tip" id="explain"></p><p class="small">Only the 60-position forecast at 1,420 was recorded in advance for this extension. The other frequency limits reuse the same data. The forecaster uses known primes to diagnose interference.</p>
+</div></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Measurement noise</div><h2>When to stop listening</h2>
+<p>Once the ring has mostly faded, its sensors still record noise. We tested what happens when the readout gradually stops using late samples. The two methods get the same simulated recording.</p>
+<div class="surface room">
+<div class="across"><label for="noise">Sensor noise</label><select id="noise"><option value="0.001">0.1% of signal RMS</option><option value="0.01">1% of signal RMS</option></select></div>
+<h3 class="room" id="noisetitle"></h3><p class="small">Median errors through 10,000 across six noise samples. Shorter bars are better. The scale adjusts to the selected comparison.</p>
+<div id="bars" class="bars"></div>
+<p class="tip" id="effect"></p>
+<details class="room"><summary>Does the improvement hold up on new data?</summary><p id="repeat"></p><p>These trials use the same model and a fresh sequence of simulated noise. Sensor noise is independent in time, circular Gaussian and scaled to each probe group’s root mean square amplitude. Real hardware may add correlated errors or drift.</p></details></div></section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; Equal numbers of tones</div><h2>More channels have a tradeoff</h2>
+<p>Give each method 24,793 tones and the same list of test numbers. Every candidate is at least 7 and divisible by none of 2, 3 or 5. Increasing the number of channels pushes back the first error. The ordinary Riemann signal has fewer total errors by 30,000.</p>
+<div class="surface room"><div class="across"><label for="cap">Count errors through</label><select id="cap"><option>10000</option><option>15000</option><option>20000</option><option>30000</option></select></div>
+<table class="room"><thead><tr><th>Method</th><th>First miss</th><th>Total errors</th></tr></thead><tbody id="compare"></tbody></table>
+<p class="small room">Here each method uses as much frequency range as needed to get the same number of tones. This changes the 24-position result from section 02. Equipment and computation costs can differ.</p></div></section>
+<section><h3>How close is this to a device?</h3><p>The model needs a continuous ring with precisely controlled rotation and damping, plus measurements of the field and its slope. The dots show sensor positions. The two colored lines show the real and imaginary parts of a modeled wave. They do not represent measured light colors.</p>
+<details class="room"><summary>Why use two components?</summary><p>Ordinary diffusion makes the high-frequency signal extremely small. The simulated ring rotates energy between two components as it decays. That changes the scale of the transformed signal and preserves the ideal crossings.</p></details>
+<details><summary>How much arithmetic did we put in?</summary><p>At 24 positions the eight sign patterns also arise from reflections of a rectangular box. Multiplication of labels around the ring selects the same patterns, even with random calibration values. At 60 positions we explicitly supply four possible phases. The wave’s evolution, the selected weights and the transform together determine the results.</p></details>
+<details><summary>Does this prove anything about the Riemann hypothesis?</summary><p>We chose the line with real part ½ before the experiment. The simulation cannot test whether every nontrivial zero lies on it. This work studies finite measurements of known mathematical relationships.</p></details></section>
+</main><footer><span class="tiny">Prime Light &nbsp; / &nbsp; Numerical simulation</span><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/ring">Reproduce the study</a></footer>
+<script src="studies/ring/data.js"></script>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),PI=Math.PI,TAU=PI*2;
+let m=60,playing=false,last=0;
+const mint='#75efd1',iris='#c9acff',amber='#ffc177';
+function pulse(){
+ const ctx=$('pulse').getContext('2d'),t=.14*Math.exp(6.2*Number($('time').value)/1000);
+ $('clock').textContent=t.toFixed(3);
+ const D=Math.sin(.0045),B=Math.cos(.0045),limit=Math.ceil(Math.sqrt(32/(D*t))),count=720;
+ const re=new Float64Array(count),im=new Float64Array(count);
+ for(let n=1;n<=limit;n++){
+  const weight=2*Math.exp(-D*n*n*t),a=weight*Math.cos(B*n*n*t),b=-weight*Math.sin(B*n*n*t);
+  for(let j=0;j<count;j++){const c=Math.cos(n*j*TAU/count);re[j]+=a*c;im[j]+=b*c}
+ }
+ let max=0;for(let j=0;j<count;j++)max=Math.max(max,Math.abs(re[j]),Math.abs(im[j]));
+ ctx.clearRect(0,0,760,760);ctx.save();ctx.translate(380,380);
+ function path(r,color,w){ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+ function dot(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=color;ctx.fill()}
+ for(let r of [144,188,232,276,320])path(r,'#293e5a',1.6);
+ for(let j=0;j<m;j++){
+  let a=j*TAU/m,x=Math.sin(a),y=-Math.cos(a);
+  ctx.beginPath();ctx.moveTo(145*x,145*y);ctx.lineTo(320*x,320*y);ctx.strokeStyle='#243955';ctx.lineWidth=1.2;ctx.stroke();
+  dot(x*350,y*350,4,'#627991')
+ }
+ for(let [v,color] of [[im,iris],[re,mint]]){
+  ctx.beginPath();
+  for(let j=0;j<count;j++){
+    let a=j*TAU/count,r=232+86*v[j]/max;
+    if(!j)ctx.moveTo(0,-r);else ctx.lineTo(r*Math.sin(a),-r*Math.cos(a))
+  }
+  ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=3;ctx.shadowBlur=10;ctx.shadowColor=color;ctx.stroke();ctx.shadowBlur=0;
+  for(let j=0;j<m;j++){
+   let a=j*TAU/m,r=232+86*v[j*count/m]/max;
+   dot(r*Math.sin(a),-r*Math.cos(a),m===24?5.8:4.5,color)
+  }
+ }
+ ctx.fillStyle='#eff7ff';ctx.font='bold 78px Arial, sans-serif';ctx.textAlign='center';ctx.fillText(String(m),0,8);
+ ctx.font='22px monospace';ctx.fillStyle='#abbed4';ctx.fillText('POSITIONS',0,49);
+ ctx.restore()
+}
+function run(stamp){
+ if(!playing)return;
+ if(stamp-last>=50){
+   $('time').value=(Number($('time').value)+1)%1001;last=stamp;pulse()
+ }
+ requestAnimationFrame(run)
+}
+function pause(){playing=false;$('play').textContent='Play'}
+$('play').onclick=()=>{if(playing){pause();return}playing=true;$('play').textContent='Pause';requestAnimationFrame(run)};
+$('time').oninput=()=>{pause();pulse()};
+function forecast(){
+ const rows=records.bands.filter(r=>r[0]===m),[sites,T,pred,obs,est,val,left,right]=rows[+$('height').value];
+ $('top').textContent=fmt(T);$('m').textContent=m+' positions';
+ $('pred').textContent=fmt(pred);$('obs').textContent=fmt(obs);
+ $('est').textContent='Estimated score '+est.toFixed(6);
+ $('val').textContent='Score at '+fmt(pred)+' is '+val.toFixed(6);
+ $('caption').textContent='Remainder '+(obs%m)+' after division by '+m;
+ $('neighbors').innerHTML=[left,1,right].map((v,i)=>'<div class="'+(i===1?'center':v?'on':'off')+'"><b>'+fmt(obs+(i-1)*m)+'</b>'+(i===1?'Missed':v?'Prime':'Composite')+'</div>').join('');
+ $('pair').textContent=left&&right?'The missed prime has two prime neighbors in the same remainder class, each '+m+' away. Both can weaken its peak.':'Another prime sits '+m+' away in the same remainder class. That close neighbor can weaken the peak.';
+ const successes=rows.filter(r=>r[2]===r[3]).length;
+ $('explain').textContent=(pred===obs?'The predicted and observed first misses agree. ':'The forecast missed here. The score at '+fmt(pred)+' just cleared 0.75. ')+
+ 'The model located the first miss at '+successes+' of 23 tested frequency limits for this ring.'
+}
+function median(x){const a=[...x].sort((v,w)=>v-w);return (a[2]+a[3])/2}
+function noise(){
+ const r=records.noise.filter(x=>x[0]===m&&x[1]===Number($('noise').value));
+ const mx=Math.max(...r.map(x=>median(x[3])),1),names=['Full recording','Fade late samples','Ideal gain tracking'];
+ $('noisetitle').textContent=m+' positions';
+ $('bars').innerHTML=r.map((x,i)=>{
+  const errors=x[3],m0=median(errors);
+  return '<div class="across"><span class="rowname">'+names[i]+'</span><span class="range">'+fmt(m0)+' <small>('+fmt(Math.min(...errors))+'–'+fmt(Math.max(...errors))+')</small></span></div><div class="rail"><span style="width:'+100*m0/mx+'%;background:'+[iris,mint,amber][i]+'"></span></div>'
+ }).join('');
+ $('effect').textContent='With the fade, the median changed from '+fmt(median(r[0][3]))+' to '+fmt(median(r[1][3]))+' errors. Ideal gain tracking assumes noise falls along with the signal. That is a more optimistic sensor model.';
+ const total=i=>records.repeat.reduce((acc,r)=>acc+r[i],0);
+ $('repeat').textContent='For a separate test we used 60 positions, 0.1% noise and 12 new recordings. The full recordings gave '+total(0)+' errors in total. After fading there were '+total(1)+'. Each recording was tested on 2,665 candidates through 10,000.'
+}
+function compare(){
+ const j=$('cap').selectedIndex+2;
+ const names={ring60:'60 positions',ring24:'24 positions',ordinary:'Riemann only'};
+ $('compare').innerHTML=records.budget.map(x=>'<tr><td class="'+(x[0]==='ring'+m?'mint':'')+'">'+names[x[0]]+'</td><td>'+fmt(x[1])+'</td><td>'+fmt(x[j])+'</td></tr>').join('')
+}
+function choose(sites){
+ m=sites;
+ for(const b of $('sites').children)b.setAttribute('aria-pressed',Number(b.dataset.sites)===m);
+ $('summary').innerHTML=m===24?'<strong class="mint">11,476 crossings</strong> match the eight families of tones from our earlier grid experiment.':'<strong class="mint">24,793 crossings</strong> let us test a prediction about where the pattern first breaks down.';
+ $('howmany').textContent=m===24?'Eight channels':'16 channels';
+ $('weights').textContent='Mix the field and its slope at '+m+' angles. '+(m===24?'Plus and minus signs group the signals by remainder after division by 24.':'A quarter turn in either direction joins the plus and minus signs. This lets us separate more remainders.');
+ $('howhigh').textContent=(m===24?'11,476':'24,793')+' crossings';
+ pulse();forecast();noise();compare()
+}
+for(const b of $('sites').children)b.onclick=()=>choose(Number(b.dataset.sites));
+$('height').oninput=forecast;$('noise').onchange=noise;$('cap').onchange=compare;choose(60)
+</script>
+</body>
+</html>
