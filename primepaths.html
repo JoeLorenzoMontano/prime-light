@@ -9,12 +9,14 @@
 <link rel="stylesheet" href="patterns.css">
 <link rel="stylesheet" href="primepaths.css">
 <script src="path-data.js" defer></script>
+<script src="scales.js" defer></script>
+<script src="wider.js" defer></script>
 <script src="primepaths.js" defer></script>
 </head>
 <body>
 <header class="bar wrap">
 <a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
-<nav><a href="#example">The primes</a><a href="#routes">Count routes</a><a href="#proof">The argument</a></nav>
+<nav><a href="#example">The primes</a><a href="#scales">Pick a step</a><a href="#routes">Count routes</a><a href="#proof">The argument</a></nav>
 <a href="index.html#labs" class="outline">All labs</a>
 </header>
 <main class="wrap">
@@ -25,9 +27,9 @@
 <h1>Eighteen <em>primes.</em></h1>
 <p class="big">Start with two dots. Stretch their positions outward by five. Read the four dots in between. Keep the middle two and repeat.</p>
 <p>We found three ways to make it through four rounds by allowing a longer, rotated step. Each step still goes straight to the next eligible dot along its line.</p>
-<p>On the <strong>shortest edge</strong>, the same four rounds remain out of reach. Try the short example to see exactly where it breaks.</p>
+<p>On the <strong>shortest edge</strong>, the same four rounds remain out of reach. Try <strong>7,129</strong> for a shorter tilted step. Only two of the 18 values fail.</p>
 <div id="edges" class="options" aria-label="Compare examples">
-<button data-edge="0">Long A</button><button data-edge="1">Long B</button><button data-edge="2">Long C</button><button data-edge="3">Shortest</button>
+<button data-edge="0">Long A</button><button data-edge="1">Long B</button><button data-edge="2">Long C</button><button data-edge="3">Shortest</button><button data-edge="4">4,051</button><button data-edge="5">7,129</button>
 </div>
 <p id="scaleInfo" class="dim"></p>
 </div>
@@ -44,6 +46,28 @@
 <div class="cols">
 <div><h3>Shortest step</h3><p>The original rule always uses the minimum distance anywhere on the grid. A search covering smaller starting primes through <strong>22.5 quadrillion</strong> found no four-round run of fives. This example reaches 14 primes.</p></div>
 <div><h3>Longer step</h3><p>Choose a different direction and length once. Keep them fixed for all four stretches. We require the line to skip no eligible grid dots. Long A also has a prime squared length ratio of <strong>145,995,121</strong> relative to the shortest step.</p></div>
+</div>
+</section>
+<section class="band split" id="scales">
+<div>
+<div class="kicker"><i></i> Choose a step</div>
+<h2>Where does the second stretch fail?</h2>
+<p>Pick the step before looking for primes. Each little light stands for a prime multiplier of the <strong>squared</strong> step length. There are 610 that fit the grid from 13 through 10,000.</p>
+<p>At a limit of 3,360, all 610 lights turn on for one stretch. Of the 16,734 starts that give six primes, just <strong>23</strong> give ten. Now slide the limit to the right with two stretches selected.</p>
+<p><strong>All 610 light up again.</strong> A bigger box lets us find ten primes for every multiplier. The last is 3,343. It gave six primes at a limit of just 49, but needed 591,745 for ten.</p>
+<p class="dim">The box contains integer coordinates with 1 ≤ a ≤ limit and |b| ≤ limit. We use the positive pair c, d for each step and count a start only if the primes exceed seven and differ from each other and the multiplier.</p>
+</div>
+<div class="panel scan">
+<div class="options" id="rounds" aria-label="Required length"><button>One stretch · 6</button><button>Two stretches · 10</button></div>
+<div class="line"><label class="cap" for="box">Coordinate limit</label><output id="boxVal" for="box"></output></div>
+<input id="box" type="range" min="0" max="14" value="6">
+<div class="line"><span id="coverage"></span><strong id="starts"></strong></div>
+<canvas id="lights" width="1098" height="180" aria-label="610 step multipliers in ascending order from left to right, then down. Choose one using the slider below."></canvas>
+<div class="line"><label class="cap" for="pick">Multiplier</label><output id="pickVal" for="pick"></output></div>
+<input id="pick" type="range" min="0" max="609">
+<div id="quick" class="options"><button>Last to light</button><button>Small box</button><button>Surprise me</button></div>
+<div id="exampleValues" role="status"></div>
+<p class="dim">Tap a light or use the multiplier slider. Dark means no match inside the box. Above 3,360 we record the first success per multiplier. The coordinate limit measures where we looked, separate from step length.</p>
 </div>
 </section>
 <section id="routes" class="band split">
@@ -66,11 +90,12 @@
 <section class="band" id="proof">
 <h2>What can we prove?</h2>
 <div class="cols">
-<div><h3>Keeping the shortest step</h3><p>We can choose two positions in a centered row and guarantee infinitely many starts where one value is prime and the other has at most three prime factors. Whether both are prime infinitely often remains open here.</p></div>
-<div><h3>Letting the step turn and grow</h3><p>Applying Wataru Kai’s theorem on prime patterns, the divisibility test becomes sufficient for any fixed finite route. The starting pair and the step can change as the route grows. This argument relies on a research preprint.</p></div>
+<div><h3>Keeping the shortest step</h3><p>We can choose two positions in a centered row and guarantee infinitely many starts where one value is prime and the other has at most three prime factors. A new argument under review would reduce three factors to two. Whether both values are prime infinitely often remains open here.</p></div>
+<div><h3>Letting the step turn and grow</h3><p>Applying Wataru Kai’s theorem on prime patterns, the divisibility test becomes sufficient for any fixed finite route. The starting pair and the step can change as the route grows. Our new calculation suggests that almost every sufficiently large eligible prime multiplier works for each fixed route passing that test. Both arguments depend on a research preprint.</p></div>
 </div>
+<p><strong>Fixing one direction coordinate.</strong> Set the horizontal step to −6 and let the vertical part grow. A separate argument gives primes in any two chosen positions at once. It leaves the rest of the row open.</p>
 <p>No single starting pair can keep producing complete prime rows forever under the original rules, even if we choose a different neighboring pair each time.</p>
-<p><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/paths">Read the proofs, verification code and limitations</a></p>
+<p><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/bridge">Read the new arguments, verification code and limitations</a></p>
 </section>
 </main>
 <footer class="wrap"><a href="center.html#choice">Explore the middle pair</a><a href="frequencies.html">Back to the frequencies</a></footer>

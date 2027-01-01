@@ -95,3 +95,16 @@ Both files compile independently with Lean 4.19 and Std. Run `lean -DwarningAsEr
 ## Two 18-prime examples with longer steps
 
 [Eighteen.lean](Eighteen.lean) uses the ordinary definition of primality by divisors and proves that the bounded trial-division check suffices. It verifies 18 distinct prime values for each of two examples and one prime ratio of squared lengths. The finite checks use Lean's trusted native evaluator. The mathematical deductions in the [study](../paths/README.md) and shortest-edge search are outside its scope. Run `lean -DwarningAsError=true Eighteen.lean` with Lean 4.19.0.
+
+## Choosing the scale first
+
+[Scales.lean](Scales.lean) verifies a six-prime run within coordinate limit 1,036 at each eligible prime multiplier in the range 13 through 10,000. It also verifies 23 distinct multipliers with ten primes through 3,360. [AllTen.lean](AllTen.lean) verifies ten prime values through 591,745 for every such multiplier. The multiplier is excluded from the readings. Each file proves an existence theorem with all values distinct within the run. The [first-success search](../bridge/MINIMUM.md) and asymptotic arguments are separate.
+
+With Lean and leanc 4.19.0 on Linux, use the following commands in this folder. The second check builds a shared library from [Fast.lean](Fast.lean) for the proved machine-integer trial loop. The finite computations trust Lean's native evaluation and the compiler. Both every_scale declarations printed only propext, Quot.sound and Lean.ofReduceBool as dependencies.
+
+~~~sh
+mkdir -p /tmp/prime-light-lean
+lean -DwarningAsError=true -o /tmp/prime-light-lean/Eighteen.olean Eighteen.lean
+LEAN_PATH=/tmp/prime-light-lean lean -DwarningAsError=true Scales.lean
+sh check_ten.sh
+~~~

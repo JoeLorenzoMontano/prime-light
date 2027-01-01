@@ -6,6 +6,8 @@ Start with two neighboring grid dots carrying prime values. Stretch their positi
 
 **We have three explicit examples with a longer step that skips no eligible point along its own line.** The globally shortest step remains a different problem. We also obtained a formula for how many routes avoid every fixed prime obstruction, an upper bound on how many can work together, and a weaker simultaneous result for the shortest step. These are research notes. We have no external peer review of the deductions or claim of historical priority.
 
+**Follow-up.** [Choose the scale first](../bridge/README.md) covers 610 prime multipliers, two deeper examples, two simultaneous primes with the horizontal step fixed, an almost-every-scale argument and a [proposed two-factor improvement](SWITCH.md) for the shortest step.
+
 ## An example anybody can check
 
 The ordinary grid value is $N(A,B)=A^2+3B^2$. Choose midpoint $(a,b)=(343,679)$ and half-step $(-3d,c)=(-16920,7111)$. Compute

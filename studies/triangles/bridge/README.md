@@ -1,0 +1,98 @@
+# Choose the step first
+
+[Explore the lights](../../../primepaths.html#scales) · [All 610 witnesses](minima.txt) · [First-success search](MINIMUM.md) · [Lean theorem](../lean/AllTen.lean) · [Earlier 18-prime examples](../paths/README.md)
+
+Can a step chosen in advance support a complete prime pattern? **Yes for every eligible prime multiplier from 13 to 10,000 through two fivefold stretches.** A small search made 587 of the 610 scales appear to fail. Enlarging the search for starting points found examples at all of them.
+
+A scale $h$ here multiplies **squared** distance. The actual length relative to the shortest step is $\sqrt h$. The scale is neither a prime we are predicting nor a Riemann zero. This is a problem on the integer grid that emerged from the [triangular wave model](../README.md). Its frequencies differ from the original zeta frequencies.
+
+## The finite theorem
+
+For each prime $13\le h\le10000$ with $h\equiv1\bmod6$, choose positive $c,d$ with $h=c^2+3d^2$. Such primes have a unique positive representation by [Hirschhorn, equation (1)](https://www.mat.univie.ac.at/~slc/wpapers/s42hirsch.pdf). The midpoint is $(a,b)$ and the directed step is $(-6d,2c)$, with squared length $12h$ on this grid. For $a>0$ put $r=\max(a,|b|)$. This is a box limit in coordinates, distinct from the geometric step length.
+
+Each listed position has value
+
+$$
+n(m,k)=(ma-3kd)^2+3(mb+kc)^2.
+$$
+
+Use offsets $k=\pm1$ at $m=1$ and $k=\pm1,\pm3$ at $m=5,25,\ldots$. A stretch keeps the two middle positions to start the next round. We require every listed value to be prime, greater than 7, different from $h$, and distinct within that run. The numbers need not be consecutive or in increasing order.
+
+* With $r\le1036$ there is a start for each eligible $h$ giving all **six** primes through $m=5$.
+* With $r\le591745$ there is a start for each eligible $h$ giving all **ten** primes through $m=25$.
+
+These two existence statements passed Lean 4.19.0 with warnings treated as errors. [Scales.lean](../lean/Scales.lean) and [AllTen.lean](../lean/AllTen.lean) include the data and quantify over the whole range of prime multipliers. The latter uses a [proved odd-divisor scan](../lean/Fast.lean) on machine integers with explicit range checks. Both use native evaluation, so the compiler and evaluator are trusted. An independent C++ verifier reconstructs the rows from the previous pair and checks by trial division.
+
+## What changed as the box grew?
+
+| Coordinate limit | Scales giving six | Total six-prime starts | Scales giving ten |
+|---:|---:|---:|---:|
+| 70 | 124 | 139 | 1 |
+| 140 | 284 | 379 | 5 |
+| 280 | 462 | 852 | 6 |
+| 560 | 584 | 1,844 | 6 |
+| 1,120 | 610 | 4,244 | 9 |
+| 2,240 | 610 | 9,937 | 15 |
+| 3,360 | 610 | 16,734 | 23 |
+| 107,520 | 610 | uncounted | 297 |
+| 215,040 | 610 | uncounted | 507 |
+| 591,745 | 610 | uncounted | 610 |
+
+Through 3,360 there were exactly 23 ten-prime starts at 23 different scales. Two programs using different sieves and formulas reproduced the same 4,270 six-prime counts, the first witness at each scale and the complete list of 23. For larger limits we sought just the nearest successful start for each remaining scale. [MINIMUM.md](MINIMUM.md) explains the exhaustive search and its dependency on the code. The minimum claims go beyond the Lean statements.
+
+The first six-prime hit had median radius 154 across the 610 scales. For ten primes the median was 110,166. The Spearman correlation of these two lists of radii was **0.0312** using average ranks for ties. In this range, ranking a scale as easy for the first stretch told us little about its rank on the second. This descriptive statistic does not establish independence or a law.
+
+The clearest example is $h=3343=34^2+3\cdot27^2$. It gave six primes already at $(49,7)$, but was the last scale to give ten, at $(591745,336007)$. In the other direction, $h=613$ was the last to give six at radius 1,036 and gave ten at 119,714, close to the median.
+
+## Deeper runs
+
+A targeted [three-round search](fourteen.cpp) using these same scales and limit 331,968 found [two examples](deeper.txt). We recomputed each from scratch, tested all 18 values including a fourth row, and used exact integer trial division in [deeper.cpp](deeper.cpp). Neither is a full four-round success.
+
+| $h$ | Midpoint | $(c,d)$ | First 14 | Last four, in order |
+|---:|---|---|---|---|
+| 4,051 | (59,689, 268,793) | (28, 33) | All prime | Divisible by 1,447, 73, 103 and 19 respectively |
+| 7,129 | (211,694, −784) | (77, 20) | All prime | Divisible by 79, prime, prime, divisible by 163 |
+
+For 7,129 the two middle survivors are 17,506,341,730,013,887 and 17,506,309,523,153,887. The step length is about 84.4 times the shortest length. The previous full four-round example with a prime multiplier uses about 12,083 times that length. Losing either outer prime breaks the rule, even though the next middle pair exists.
+
+Our [targeted four-round search](scan.cpp) recovered the earlier example at $h=145995121$ and yielded no smaller complete run in the batches below. The filters can skip tiny primes, and the input families and bounds cover only part of the problem. This is **not** a lower bound. The [shortest-step search](../branches/four/extension/README.md) concerns a different, fixed geometry.
+
+## How the theory changes with the geometry
+
+| Step restriction | Result in our notes | What remains open here |
+|---|---|---|
+| Globally shortest, $H=1$ | [Existing argument](../paths/LOWER.md) for one chosen prime and at most three factors at another position. A [proposed refinement](../paths/SWITCH.md) reduces three to two. | Two specified primes infinitely often. The two-factor draft needs independent review. |
+| Horizontal change fixed at $-6$, so $H=c+\sqrt{-3}$ | [Two-column argument](RANK.md) using Lam, Schindler and Xiao gives two chosen primes simultaneously in a fixed centered tree. The other positions avoid any prescribed finite set of prime divisors. | A third prescribed prime. The length grows and $N(H)$ need not be prime. |
+| Prime $h=N(H)$, direction allowed to vary | [Second-moment argument](TYPICAL.md) using Kai's preprint gives many starts for almost every eligible prime scale at any fixed finite depth passing the local test. | Every scale, an explicit threshold or infinitely many starts for a single prescribed scale. |
+
+The last argument counts two independent starts sharing a step. The common step is invertible in each local test in which its norm is nonzero. This makes the two success rates multiply exactly there, so the main terms cancel in a variance calculation. [local.py](local.py) checks this identity for the 18-position list at every prime through 43. The written argument covers all primes. The analytic work is separate from the finite certificates and has no external peer review or claim of priority.
+
+**Next test.** Compare the first two rounds on a fresh range of scales while holding the search rule fixed. For a third stretch, first predict the expected coverage as a function of the box size from local densities and the actual sizes of the values. Test that prediction on a separate range before using it to steer an 18-prime search. The current 610 scales are exploratory data.
+
+## Reproduce
+
+Run from this folder with Python, NumPy, SciPy, Node and a C++17 compiler with OpenMP. The full Python replay uses about 600 MB for the prime sieve. The [minimum search commands](MINIMUM.md#replay) verify the full numerical table and the separate [Lean commands](../lean/README.md#choosing-the-scale-first) check existence.
+
+~~~sh
+python3 scales.py --rerun
+python3 wide.py
+python3 local.py
+python3 ../paths/switch.py
+node check.js
+
+g++ -O3 -std=c++17 deeper.cpp -o /tmp/deeper
+/tmp/deeper < deeper.txt
+python3 seeds.py < ../../../scales.js | cut -d' ' -f1-3 > /tmp/steps
+g++ -O3 -std=c++17 -fopenmp fourteen.cpp -o /tmp/fourteen
+OMP_NUM_THREADS=5 /tmp/fourteen < /tmp/steps | sort -n > /tmp/deeper-found
+cmp deeper.txt /tmp/deeper-found
+
+g++ -O3 -std=c++17 -fopenmp scan.cpp -o /tmp/scan18
+/tmp/scan18 97 97 146000000 1
+/tmp/scan18 1 350 48000000 0
+/tmp/scan18 351 850 24000000 0
+/tmp/scan18 1 660 24000000 2
+/tmp/scan18 1 390 145995120 0
+~~~
+
+The four-round program takes minimum and maximum input coordinate size, maximum $h$, and a mode. Modes 0 and 1 use $Z=7(x+y\sqrt{-3})$, with mode 1 also requiring a probable-prime multiplier. Mode 2 uses $Z=(2+\sqrt{-3})(x+y\sqrt{-3})$ with only one component zero at 7. Its probable-prime screens are only filters. Use independent exact checks for any output.

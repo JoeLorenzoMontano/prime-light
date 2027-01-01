@@ -48,3 +48,17 @@ strong,.band h3{color:var(--teal)}
 #proof>p{max-width:85ch;margin-top:24px}
 @media(max-width:900px){.split,.cols{grid-template-columns:1fr;gap:26px}.opening h1{font-size:clamp(3.2rem,11.5vw,5rem)}.opening em{display:inline}.options button{padding:10px 12px}.band h2{font-size:clamp(2.6rem,9vw,4rem);margin-bottom:20px}.split .panel{width:100%}.rung{height:58px}.rung:not(:last-child) .rail::after{height:58px}}
 @media(max-width:500px){.rung{grid-template-columns:22% 1fr}.axis,.line strong,.cap{font-size:.83rem}.controls button{flex:auto}.options{gap:6px}.options button{font-size:.87rem;padding:10px 9px}#numbers b,#numbers small{font-size:.91rem}#chart{gap:1px}#dotResult b{font-size:clamp(.92rem,4vw,1.24rem)}#dotResult{padding:14px 11px}#depths button{flex:1;min-width:34px}.opening .big{font-size:1.05rem}}
+.scan .options{margin:0 0 22px}
+.scan input{width:100%;accent-color:var(--teal);margin:12px 0 16px}
+.scan output{font-size:1.28rem;color:var(--teal)}
+.scan .line{gap:4px}
+#lights{display:block;width:100%;height:auto;margin:18px 0 24px;cursor:pointer}
+#rounds button{flex:1;padding-inline:5px}
+#rounds button:nth-child(2)[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+#exampleValues{border-radius:16px;padding:16px;background:#081121a6;font-size:.95rem;color:var(--mute)}
+#exampleValues b{color:var(--teal);font-weight:570}
+#exampleValues p{margin:6px 0}
+#exampleValues div{padding:8px 0;display:grid;grid-template-columns:72px 1fr;gap:7px;border-top:1px solid #ffffff14}
+#exampleValues span{font:500 .87rem/1.55 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+#exampleValues small{color:var(--lilac)}
+@media(max-width:500px){#exampleValues{padding:12px}#exampleValues div{grid-template-columns:1fr;gap:1px}.scan #quick button{flex:auto}.scan .line{font-size:.93rem}}
