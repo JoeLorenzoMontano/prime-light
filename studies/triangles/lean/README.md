@@ -39,3 +39,7 @@ The file imports only Lean's standard library. It includes exact examples for 13
 The formal proof starts from the divisor sum. Relating a wave coefficient to this sum requires a separate identity. The file makes no claim about numerical reconstruction, physical measurements, or the infinitude of twin primes.
 
 See also [the separate Lean proof for the three-mode and 81-mode signs](CANCELLATION.md).
+
+## Lattice steps
+
+Run `lean -DwarningAsError=true studies/triangles/lean/LatticeShells.lean` from the repository root. [LatticeShells.lean](LatticeShells.lean) uses Lean 4.19 and Std. It verifies separation, residue restrictions, the six shortest displacements, the corresponding trace changes, the +24 second difference for identical shortest steps and the existence of a multiple of 7 among seven consecutive positions on such a line. The standard axiom reports list only `propext`, `Quot.sound` and `Classical.choice` across these checks. The analytic estimate and short-gap argument are in the separate [mathematical note](../angles/GEOMETRY.md).

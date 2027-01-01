@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[The +24 rule](angles.html)** · Follow prime points on a triangular grid. Test the next gap, explore 1,533 real attempts and compare shuffled angles with composite controls. [Held-out results](studies/triangles/angles/README.md) · [Geometry and limits](studies/triangles/angles/GEOMETRY.md) · [Lean verification](studies/triangles/lean/LatticeShells.lean).
+
 **[A prime and its square](residues.html)** · Choose a prime, see its triangle and predict the signed wave count at its square. [All 483 squares checked](studies/triangles/trace/README.md) · [Matched primes and composites](studies/triangles/controls/README.md) · [Bound for every fixed phase period](studies/triangles/periods/UNIVERSAL.md) · [Lean cancellation proof](studies/triangles/lean/CANCELLATION.md).
 
 **[Can four waves spot a prime?](triangles.html)** · A simulated ring starts with triangular frequencies and uses a classical counting identity to produce a divisor signal. Move the probes or change the phase pattern. [500,000 odd inputs](studies/triangles/README.md) · [The 81-mode pattern](studies/triangles/PERIODIC.md) · [Probe geometry](studies/triangles/GEOMETRY.md) · [Lean arithmetic](studies/triangles/lean/README.md).

@@ -6,6 +6,12 @@
 
 This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
 
+## Follow-up · Consecutive angles and short runs
+
+[Explore the +24 rule](../../angles.html) · [Test report](angles/README.md) · [Proofs and scope](angles/GEOMETRY.md)
+
+In the sequence of primes congruent to 1 modulo 6, consecutive angles exhibit fine restrictions shared with composite lattice points. The shortest straight steps give a conditional gap identity. A replication through 1.2 billion found four four-point runs and no forecasting advantage. [Lean](lean/LatticeShells.lean) checks the discrete geometry and the seven-point obstruction.
+
 ## Follow-up · What makes three special?
 
 [Select a prime and its square](../../residues.html) · [The signed count](trace/README.md) · [Matched comparison](controls/README.md) · [All fixed periods](periods/UNIVERSAL.md)

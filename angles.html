@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e19">
+<title>Prime Light • The +24 rule</title>
+<meta name="description" content="Follow consecutive primes on a triangular grid. Find out why their gaps sometimes grow by 24, and how often that prediction fails.">
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="angles.css">
+</head>
+<body>
+<header class="bar wrap">
+<a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
+<nav><a href="#experiment">The grid</a><a href="#outcomes">All attempts</a><a href="#angles">Angle test</a></nav>
+<a class="outline" href="index.html#labs">All labs ↗</a>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript to calculate prime positions and explore the trials.</noscript>
+<section id="experiment" class="twocol">
+<div>
+<div class="kicker"><i></i>Prime geometry · 01</div>
+<h1>The <em>+24</em> rule</h1>
+<p>Start with primes that leave 1 when divided by 6. Plot each on a triangular grid. When two shortest steps continue in a straight line, the second gap grows by exactly 24.</p>
+<p>We found four runs of four primes in our later test. Compare one with a miss to see where the prediction breaks.</p>
+<div class="sequence">
+<div><i>P</i><b id="left"></b></div>
+<div><i>Q</i><b id="middle"></b><span id="firstDelta"></span></div>
+<div><i>R</i><b id="actual"></b><span id="secondDelta"></span></div>
+</div>
+<div class="formula"><span>Predicted gap</span><strong id="math"></strong></div>
+<div class="formula"><span>Predicted prime</span><strong id="guess"></strong></div>
+<div class="outcome" aria-live="polite"><b id="result"></b><p id="extra"></p></div>
+</div>
+<div class="scopebox">
+<div class="row"><span class="tiny">View</span><div class="switches"><button data-scale="0" aria-pressed="true">Close-up</button><button data-scale="1" aria-pressed="false">Full view</button></div></div>
+<canvas id="plane" width="1080" height="690" role="img" aria-label="Three successive prime points"></canvas>
+<p id="plotCaption"></p>
+<div class="row pairrow"><label for="pair">Starting pair</label><output id="idx" for="pair"></output></div>
+<div class="slide"><button id="prev" aria-label="Previous pair">←</button><input type="range" min="0" step="1" id="pair"><button id="next" aria-label="Next pair">→</button></div>
+<div class="switches choices"><button id="run">Four-prime run</button><button id="winner">Next hit</button><button id="miss">Try a miss</button></div>
+</div>
+</section>
+<details class="explanation">
+<summary>Why does 24 appear?</summary>
+<p>Each prime here has a unique position once we choose the signs. Write it as A² + 3B² with B positive and A − 1 divisible by 3. The point is (A, B√3). Its squared distance from the origin is the prime itself. In the <a href="residues.html">wave experiment</a>, the signed reading was twice A.</p>
+<p>Neighboring grid points are √12 apart. If you take exactly the same step twice, the second increase in squared distance exceeds the first by twice the squared step length. That gives 2 × 12 = 24. A straight run of these steps can contain at most six primes above 7, because every seven positions include a multiple of 7.</p>
+<p>In our test range, two shortest steps in a row must continue straight. That follows from the large radii and the small gaps in this sample. This rule can tell us what the next number would have to be if the pattern continued. It cannot tell us when it will continue.</p>
+</details>
+<section id="outcomes" class="strip">
+<div class="kicker"><i></i>02 · Test from 240 million to 1.2 billion</div>
+<h2>How often did it <span>work?</span></h2>
+<div class="twocol">
+<p>Out of 23,646,225 consecutive triples, just 1,533 began with a shortest step. We used the first two primes in each of those triples to guess the third. Each dot represents one attempt.</p>
+<p>The rule hit <strong>65 times out of 1,533</strong>. A comparison with other pairs having the same first gap and the same middle-prime remainder modulo 35 suggested about 70 hits. We found no forecasting advantage.</p>
+</div>
+<div class="panel">
+<div class="row"><div><div class="tiny">Hit rate</div><b class="big">4.24%</b></div><div class="legend"><span>65 hits</span><span>1,468 misses</span></div></div>
+<canvas id="ribbon" width="2044" height="508" role="img" aria-label="1,533 attempts in ascending order, with 65 hits. Select an attempt using the starting pair slider above."></canvas>
+<p>Pick a dot to inspect the numbers, or use the starting pair slider. The gold ring marks your selection.</p>
+</div>
+</section>
+<section id="angles" class="strip">
+<div class="kicker"><i></i>03 · A separate angle test</div>
+<h2>Can one angle predict <span>the next?</span></h2>
+<div class="twocol">
+<p>Divide the upper semicircle into 12 equal slices. We learned how often each slice followed another using primes between 12 and 60 million. Then we froze those predictions and tested two later ranges.</p>
+<p>Choose a starting angle below. Each bar is the percentage of times the next prime landed in that slice. If all slices were equally likely, each would get about 8.33%.</p>
+</div>
+<div class="panel">
+<div class="row selector"><div class="switches"><button data-part="0" aria-pressed="false">60M – 120M</button><button data-part="1" aria-pressed="true">120M – 240M</button></div>
+<span><b id="population"></b> pairs</span></div>
+<div class="row"><label for="sector">Starting angle</label><output id="anglesOut" for="sector"><span id="angleRange"></span></output></div>
+<input id="sector" type="range" min="0" max="11" value="4">
+<div id="sectorBars" role="group" aria-label="Next angle percentages by sector"></div>
+<div class="axislabels"><span>0°</span><span>45°</span><span>90°</span><span>135°</span><span>180°</span></div>
+<p>The predicted slice was correct <strong id="accuracy"></strong> of the time across the selected range. The model’s average log score was slightly worse than a forecast using only the overall frequencies of the slices.</p>
+</div>
+<h3 class="smaller">Zoom in and gaps appear</h3>
+<div class="twocol">
+<p>At tiny turns, the grid only permits certain narrow bands. We set the bands before checking the next angle. Every small turn between the actual prime points landed inside them.</p>
+<p>Shuffle the angles locally and the pattern disappears. Put composite numbers on the same grid and the pattern returns. This points to a geometric constraint shared by both groups.</p>
+</div>
+<div class="panel mini">
+<table><thead><tr><th>Small turns</th><th>Inside bands</th><th>Outside bands</th></tr></thead>
+<tbody><tr><td>Primes</td><td id="in0"></td><td id="out0"></td></tr>
+<tr><td>Shuffled angles</td><td id="in1"></td><td id="out1"></td></tr>
+<tr><td>Composites</td><td id="in2"></td><td id="out2"></td></tr></tbody></table>
+<p>For this same range, a uniform random next angle would give about <strong id="expected"></strong> small turns outside the bands. Only turns within the close-up window enter the table.</p>
+</div>
+<details><summary>What counts as a small turn?</summary>
+<p>Take the current prime p and a proposed angular change δ. Calculate t = 4p sin²(δ/2). We call a turn small when t is below 576. In these ranges, if the gap is at most 600, the grid requires t to fall within 0.03 below one of 19 possible values, starting at 12, 36, 48 and 84. The largest prime gap in the two test ranges was 486.</p>
+<p>The bands follow from the possible lengths of grid steps. Each allowed interval shrinks in angular width as the numbers grow. Even a perfect exclusion here rules out only a small fraction of all possible angles. <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/angles/GEOMETRY.md">Read the argument ↗</a></p></details>
+<p class="context">The grid describes the signed counts from the <a href="residues.html">four-wave experiment</a>. Its coordinates come from integer arithmetic. A physical interpretation of Riemann zero frequencies remains open.</p>
+</section>
+</main>
+<footer class="wrap"><a href="index.html">← Prime Light</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/angles">Methods &amp; data ↗</a><a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/lean/LatticeShells.lean">Lean proofs ↗</a></footer>
+<script src="angle-data.js"></script>
+<script src="angles.js"></script>
+</body>
+</html>

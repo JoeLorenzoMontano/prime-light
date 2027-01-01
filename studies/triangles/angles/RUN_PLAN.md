@@ -1,0 +1,7 @@
+# Conditional run check
+
+Exploratory follow-up to the initial angle study. The identity below was derived while developing the first scan. A short search below 10M had already found a run through 3,416,953. Before looking for runs above 240M, set aside (240M,1,200M] for a replication. Also report (12M,240M] as one continuous development series. Keep triples wholly within each window.
+
+When two successive steps have the minimum squared planar distance 12, a short-gap hypothesis forces the second gap to exceed the first by 24. Test each eligible triple. Also try guessing the third prime from the first two whenever the first step has distance squared 12. Count all successes and failures, including when the next step leaves the shell. Report the rate at which this rule works on arbitrary starting pairs. As a descriptive comparison, estimate expected hits by matching each first-shell start to all other starts in the same window with the same preceding gap and middle prime modulo 35. Report unsupported cases. This comparison uses realized outcomes from that window, so it is a diagnostic, not a fitted forecast. Compare realized hits with a matched Bernoulli sum as a scale only. There is no independence or random-sampling claim.
+
+The question is how often the necessary prediction succeeds without knowing the second step. Matching two small moduli leaves potential local arithmetic bias. The formula and the forecast apply to successive primes in the subsequence 1 modulo 6.

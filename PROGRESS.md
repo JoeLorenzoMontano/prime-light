@@ -6,6 +6,14 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · Can we predict the next angle?
+
+[Interactive +24 experiment](angles.html) · [All results and reproduction](studies/triangles/angles/README.md) · [Mathematical argument](studies/triangles/angles/GEOMETRY.md)
+
+For successive primes in the subsequence 1 modulo 6, a twelve-sector forecast was no better than chance on 4,799,467 held-out pairs. But very small turns concentrate in narrow bands, just as the lattice predicts. In the same windows, 5,610 actual prime turns entered the close-up range and all stayed in those bands. Composite lattice points did too. We derived a shrinking-scale bound using a published theorem on primes in short intervals. Priority and external validation are open.
+
+A separate calculation through 1.2 billion found four four-prime runs in the later window where the gaps increase by exactly 24. Two identical shortest steps imply the +24 identity. [Lean](studies/triangles/lean/LatticeShells.lean) also checks why a straight run of primes above 7 cannot reach seven points. The rule predicted the next eligible prime in 65 of 1,533 attempts against about 70 hits in a matched comparison. It has no demonstrated forecasting advantage.
+
 ## Update · What survives a change of prime?
 
 [Experiment with a prime and its square](residues.html) · [Trace calculation](studies/triangles/trace/README.md) · [Full fixed-period argument](studies/triangles/periods/UNIVERSAL.md)

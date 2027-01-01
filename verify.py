@@ -122,6 +122,9 @@ def main():
     print(run('studies/sixes', 'verify.py', '--quick').strip())
     print(run('studies/triangles', 'verify.py').strip())
     print(run('studies/triangles','verify_periods.py').strip())
+    print(run('studies/triangles/angles', 'scan.py', '--quick').strip())
+    print(run('studies/triangles/angles', 'runs.py', '--quick').strip())
+    print(run('studies/triangles/angles', 'export.py', '--check').strip())
     print('All checks passed')
 
 
