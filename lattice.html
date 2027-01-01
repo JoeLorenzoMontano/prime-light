@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Light · Separating nearby primes</title>
+<style>
+:root{color-scheme:dark;--paper:#0a1120;--card:#101e31;--line:#283950;--fg:#f1f6fa;--sub:#b0c1d5;--mint:#75efd1;--iris:#c9acff;--amber:#ffc177;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#183046 0%,transparent 50%) no-repeat,var(--paper);background-size:100% 740px;color:var(--fg);font:16px/1.55 system-ui,Arial,"DejaVu Sans",sans-serif}
+main,nav,footer{width:min(1060px,92%);margin:auto}nav,footer,.across,.actions,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding:20px 0;font-size:14px}nav a:first-child{font-weight:750;color:white;letter-spacing:.02em}nav svg{vertical-align:middle;margin-right:9px}
+a{color:var(--mint);text-underline-offset:4px}nav a{text-decoration:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;font-weight:640;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(39px,6.5vw,76px);margin:14px 0 19px}h2{font-size:clamp(27px,4vw,44px);margin:9px 0 16px}h3{font-size:22px;margin-bottom:12px}p{max-width:75ch;color:var(--sub)}strong{color:var(--fg)}.intro{padding:48px 0 24px}.intro p{font-size:clamp(16px,1.9vw,20px);max-width:68ch}.eyebrow,.tiny{font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}.tiny{color:var(--sub);letter-spacing:.05em}
+section{margin:24px 0 64px}.surface{border-radius:20px;border:1px solid var(--line);background:linear-gradient(130deg,#112238,#0e1a2d);padding:clamp(15px,3vw,31px)}.actions,.legend{justify-content:flex-start;gap:8px}.actions{margin:18px 0}
+button,select,input{font:inherit;accent-color:var(--mint)}button,select{background:#172841;border:1px solid #3a5069;border-radius:11px;color:var(--fg);padding:10px 14px;cursor:pointer;font-weight:620;font-size:14px}
+button:hover,select:hover{border-color:var(--mint)}button[aria-pressed=true]{background:var(--mint);color:#09292a;border-color:var(--mint)}:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{opacity:.45;cursor:default}input[type="range"]{width:100%;margin:14px 0;display:block}
+.legend{font-size:13px;gap:15px;font-weight:650}.legend span:before{content:"";display:inline-block;width:15px;height:3px;background:currentColor;vertical-align:middle;margin-right:6px;border-radius:3px}.purple{color:var(--iris)}.mint{color:var(--mint)}.gold{color:var(--amber)}.plot{width:100%;height:270px;display:block;margin-top:10px}.small,small{color:var(--sub);font-size:14px}.cards,.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.cards{margin:4px 0 16px;gap:10px}.tile{border:1px solid var(--line);border-radius:13px;background:#0b16277d;padding:16px}.big{font:bold clamp(23px,3.4vw,33px)/1.25 var(--mono);font-variant-numeric:tabular-nums;margin:4px 0}.tile p{font-size:14px}.strip{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.signs{display:grid;grid-template-columns:60px repeat(8,1fr);gap:5px;align-items:center;max-width:610px;text-align:center;font:600 14px var(--mono);margin:16px 0}
+.signs i,.signs b,.signs span{padding:8px 0}.signs i{font-style:normal;color:var(--iris);background:#322952;border-radius:6px}.signs b{color:var(--mint);background:#133b3d;border-radius:6px}.signs span{color:var(--sub);font-size:12px}.tip{padding:15px 18px;background:#142a3d;border-radius:12px;color:#dae9f7;margin-top:16px;max-width:none}.mono{font-family:var(--mono)}.axis{width:100%;display:block;height:152px}.gridart{display:flex;gap:20px;align-items:center;margin-bottom:16px}.gridart svg{width:80px;height:80px}.gridart b{display:block;font:600 25px var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:12px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--sub)}td{font-family:var(--mono)}td:first-child{font:600 15px system-ui,Arial,"DejaVu Sans",sans-serif}details{border-top:1px solid var(--line);padding:18px 0}summary{cursor:pointer;color:var(--mint);font-weight:600}details p{margin-top:12px}footer{margin-bottom:40px;border-top:1px solid var(--line);padding-top:20px}.sides{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}output{font:600 15px var(--mono);color:var(--mint)}.room{margin-top:22px}p+p{margin-top:12px}
+@media(max-width:720px){.sides,.two{grid-template-columns:1fr;gap:12px}.intro{padding-top:34px}.actions{gap:6px}button,select{padding:9px 10px;font-size:13px}.surface{border-radius:16px}.plot{height:225px}.tile{padding:10px}.signs{grid-template-columns:40px repeat(8,1fr);gap:3px;font-size:13px}.signs span{font-size:10px}section{margin:15px 0 44px}td,th,td:first-child{font-size:12px;padding:10px 3px}.big{font-size:22px}.legend{gap:9px;font-size:12px}.across{gap:6px}.gridart svg{width:64px;height:64px}.tile p{font-size:13px}}
+@supports not (aspect-ratio:1 / 1){.actions button,.legend span{margin:0 6px 6px 0}.across button{margin-top:6px}}
+@media(max-width:425px){.tile .mono{font-size:12px}.intro h1{font-size:35px}.across{row-gap:12px}}
+</style>
+</head>
+<body>
+<nav><a href="index.html"><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><path d="M1 12h5l4-8 6 16 6-16 4 8h5" fill="none" stroke="#75efd1" stroke-width="2.25"/></svg>Prime Light</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/lattice">Data &amp; methods</a></nav>
+<main>
+<header class="intro"><div class="eyebrow">Interactive study &nbsp; / &nbsp; Number theory</div>
+<h1>Separating nearby primes</h1>
+<p>419 and 421 are both prime. When we combine the first 1,000 Riemann tones, the two peaks interfere. Extra tones from other grids let us focus on one prime at a time.</p></header>
+<noscript>Enable JavaScript to see the numerical results and adjust the experiments.</noscript>
+<section class="surface" aria-label="Prime signal explorer">
+<div class="eyebrow">01 &nbsp; / &nbsp; Choose a pair</div>
+<div class="actions" id="pairs"></div>
+<div class="across"><div class="legend"><span class="purple">1,000 shared tones</span><span class="mint">Eight sets combined</span></div><button id="flip">Focus on 421 ⇄</button></div>
+<canvas class="plot" id="wave" aria-label="Continuous cosine sums around the selected pair. The horizontal dashed line marks the 0.75 cutoff."></canvas>
+<div class="cards" id="values" aria-live="polite"></div>
+<p class="small">In this test a peak above 0.75 counts as prime. The green curve uses the selected number’s signs across the whole plot. Each card uses its own signs.</p>
+<div class="strip sides"><div><h3>Why the signs matter</h3><p id="reason"></p><div class="signs" id="signs"></div></div><div><p id="insight" class="tip"></p><p class="small">The signs depend on the remainder after division by 24. They are fixed by arithmetic and can be calculated for composites too.</p></div></div>
+</section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; The source</div><h2>Two grids share a thousand tones</h2>
+<p>Count the points at each distance from the center of a grid. Turn those counts into a wave and mark the heights where it crosses zero. The grids have different shapes, yet some marks line up.</p>
+<div class="surface room">
+<div class="two" style="margin-top:0"><div class="gridart"><svg id="square" viewBox="-42 -42 84 84" aria-hidden="true"></svg><div><b class="purple">2,312</b>Square grid crossings</div></div>
+<div class="gridart"><svg id="triangle" viewBox="-42 -42 84 84" aria-hidden="true"></svg><div><b class="gold">2,246</b>Triangular grid crossings</div></div></div>
+<div class="across"><span class="tiny">First crossings · Height 10 to 34</span><button id="show" aria-pressed="true">Highlight shared</button></div>
+<canvas id="axis" class="axis" aria-label="The first shared heights are 14.1347, 21.0220, 25.0109, 30.4249 and 32.9351."></canvas>
+<p>In the full scan from 10 to 1,420, all 1,000 shared marks matched the first 1,000 Riemann zero heights. The heights are dimensionless. Each one sets the rate of a wave as we move along <span class="mono">log(n)</span>.</p>
+<details class="room"><summary>Where do the plus and minus signs come from?</summary><p>The square grid’s extra tones give a positive signal near primes with remainder 1 after division by 4 and a negative signal near primes with remainder 3. The triangular grid’s extra tones follow a division-by-3 rule. Combining additional grids gives eight patterns that distinguish every remainder possible for primes above 3.</p><p>At 11, the shared tones contribute about +1. The extra tones of each grid contribute about −1. That hides 11 in either full grid, even though the shared signal reveals it.</p></details>
+</div></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Equal numbers of tones</div><h2>How far does it work?</h2>
+<p>The eight sets use more tones than the original 1,000. For a fairer comparison, give the ordinary Riemann signal the same number of tones. Both methods test the same integers from 5 through 10,000 that are divisible by neither 2 nor 3.</p>
+<div class="surface room"><div class="across"><label for="limit">Height limit for each set &nbsp; <output id="height"></output></label><select id="window" aria-label="Weighting method"><option>Hann</option><option>Bartlett</option></select></div>
+<input id="limit" aria-label="Upper height index" type="range" min="0" max="22" value="22">
+<p class="small" id="budget"></p>
+<table><thead><tr><th>Method</th><th>First error</th><th>Errors to<br>5,000</th><th>Errors to<br>10,000</th></tr></thead><tbody id="compare"></tbody></table>
+<p id="trade" class="tip" aria-live="polite"></p>
+<p class="small">All 46 comparisons shared data across frequency limits. At this cutoff, eight sets always delayed the first error. The number of errors over a long range can still grow faster. The extra grids also take more work to generate.</p>
+</div></section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; A separate test</div><h2>Predict a different pair of grids</h2>
+<p>Combine 1,246 tones unique to the triangular grid in our comparison with 1,360 isolated from a second pair of grids. We recorded those positions before computing the difference of two new grid responses.</p>
+<div class="surface room"><div class="across"><label for="rank">Predicted crossing &nbsp; <output id="position"></output></label><button id="worst">Largest difference</button></div>
+<input type="range" id="rank" min="1" max="2606" value="1">
+<div class="cards"><div class="tile"><div class="tiny">Predicted</div><div class="mono mint" id="forecast"></div></div><div class="tile"><div class="tiny">Calculated</div><div class="mono" id="measured"></div></div></div>
+<p id="delta" class="small"></p><p>All 2,606 matched within 0.00001. Increasing the weight of one grid by 1% left only 80 matches. A known mathematical identity guided the choice of grids.</p></div>
+</section>
+<section><h3>What this teaches us</h3><p>The shared tones reveal a broad prime pattern. The other tones separate that pattern by remainder. Nearby peaks can cancel, reinforce or hide one another, depending on the signs and the frequency range.</p>
+<details class="room"><summary>What is a tone here?</summary><p>A tone is a zero crossing of a transformed grid count on the chosen line with real part ½. We use its height γ in a cosine, cos(γ log n). Each tone affects many numbers. Its height has no built-in unit of hertz or color.</p></details>
+<details><summary>What did we supply to the model?</summary><p>We chose special grids, a transform, the line at ½ and the eight arithmetic sign patterns using known mathematics. Prime labels and reference heights are used for scoring. The comparison uses positive heights above 10, a 0.75 decision threshold and a common weight curve. The plotted lines use Hann weights up to 1,420. The controls in section 03 change that section only.</p></details>
+<details><summary>Is this a discovery or a physical effect?</summary><p>This is numerical evidence for how established formulas interact with a finite measurement. It leaves the Riemann hypothesis open. No physical prototype, natural vibration or new rule for generating primes has been demonstrated.</p></details>
+</section></main>
+<footer><span class="tiny">Prime Light &nbsp; / &nbsp; Simulation</span><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/lattice">Reproduce the study</a></footer>
+<script src="studies/lattice/signals.js"></script>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),num=n=>n.toFixed(3).replace('-0.000','0.000');
+const pairs=[[419,421],[11,13],[2969,2971],[4153,4177],[25,49]];
+const colors=['#c9acff','#75efd1','#ffc177','#a9bcd2','#32465e'];
+let choice=0,focus=0,highlight=true;
+const signs=n=>{let a=n%4===1?1:-1,b=n%3===1?1:-1,c=[1,7].includes(n%8)?1:-1;return [1,a,b,a*b,c,a*c,b*c,a*b*c]};
+const weights=lab.waves.map(list=>list.map(t=>1-Math.cos(2*Math.PI*t/1420)));
+function chart(id){
+ const el=$(id),ctx=el.getContext('2d'),w=el.clientWidth,h=el.clientHeight,r=window.devicePixelRatio||1;
+ el.width=Math.round(w*r);el.height=Math.round(h*r);ctx.scale(r,r);ctx.font='12px monospace';
+ const line=(x,y,a,b,c,d=1)=>{ctx.strokeStyle=c;ctx.lineWidth=d;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()};
+ const label=(s,x,y,c,align='center')=>{ctx.textAlign=align;ctx.fillStyle=c;ctx.fillText(s,x,y)};
+ return {ctx,w,h,line,label}
+}
+function plot(){
+ const {ctx,w,h,line,label}=chart('wave'),[p,q]=pairs[choice],n=pairs[choice][focus],d=q-p;
+ const lo=p-Math.min(0.32*d,p*.22),hi=q+d*.32,X=x=>38+(w-52)*(x-lo)/(hi-lo),s=signs(n);
+ const steps=Math.max(420,Math.min(1100,Math.floor(w*1.5))),samples=[];
+ for(let j=0;j<=steps;j++){
+  const v=lo+(hi-lo)*j/steps,u=Math.log(v),z=-2*Math.PI*Math.sqrt(v)/(1420*u);
+  let a=0,total=0;
+  for(let k=0;k<8;k++){
+   const g=lab.waves[k],b=weights[k];let t=0;
+   for(let i=0;i<g.length;i++)t+=b[i]*Math.cos(g[i]*u);
+   if(!k)a=z*t;
+   total+=s[k]*t
+  }
+  samples.push([v,a,z*total/8])
+ }
+ const low=Math.min(-.5,...samples.map(t=>Math.min(t[1],t[2])))-.08,high=Math.max(1.12,...samples.map(t=>Math.max(t[1],t[2])))+.08;
+ const Y=y=>26+(h-51)*(high-y)/(high-low);
+ for(let v=Math.ceil(low);v<=Math.floor(high);v++){
+   line(35,Y(v),w-7,Y(v),colors[4]);label(v,25,Y(v)+4,colors[3],'right')
+ }
+ ctx.setLineDash([4,5]);line(35,Y(.75),w-7,Y(.75),colors[2]);ctx.setLineDash([]);label('.75',27,Y(.75)+4,colors[2],'right');
+ for(let t of [p,q]){
+  line(X(t),22,X(t),h-24,t===n?'#427c78':colors[4]);
+  label((t===n?'● ':'')+fmt(t),X(t),14,t===n?colors[1]:colors[3])
+ }
+ for(let j=1;j<=2;j++){
+   ctx.strokeStyle=colors[j-1];ctx.lineWidth=j===1?1.6:2.4;ctx.beginPath();
+   samples.forEach((t,i)=>i?ctx.lineTo(X(t[0]),Y(t[j])):ctx.moveTo(X(t[0]),Y(t[j])));ctx.stroke()
+ }
+ label('Number',w/2,h-3,colors[3])
+}
+function change(){
+ const [a,b]=pairs[choice],signsA=signs(a),signsB=signs(b),diff=signsA.filter((v,i)=>v!==signsB[i]).length;
+ [...$('pairs').children].forEach((t,i)=>t.setAttribute('aria-pressed',i===choice));
+ $('flip').textContent='Focus on '+fmt(pairs[choice][1-focus])+' ⇄';
+ $('values').innerHTML=[a,b].map(v=>{
+ const [n,y,x,c]=lab.scores.find(row=>row[0]===v);
+ return '<div class="tile"><div class="tiny">'+fmt(n)+' · '+(y===1?'prime':'prime square')+'</div><div class="big mint">'+num(c)+'</div><p>Shared <span class="purple">'+num(x)+'</span></p><p>'+(c>.75?'Above':'Below')+' cutoff</p></div>'}).join('');
+ $('reason').textContent=diff?'Four signs agree and four disagree. When we focus on one number, the other’s ideal contribution cancels.':'All eight signs agree. The numbers share a remainder of '+a%24+' when divided by 24, so this filter cannot separate them.';
+ $('signs').innerHTML=['Set','ζ','−4','−3','12','8','−8','−24','24'].map(v=>'<span>'+v+'</span>').join('')+
+ [a,b].map(n=>'<span>'+n+'</span>'+signs(n).map(v=>v>0?'<b>+</b>':'<i>−</i>').join('')).join('');
+ $('insight').textContent=[
+ '419 and 421 each fall below the cutoff in the shared signal. Focusing on each in turn brings its score back to nearly 1.',
+ 'Both scores are already near 1. Focus on 11 and watch the peak at 13 disappear from the green curve.',
+ 'This is the first missed pair when all 11,476 tones come from the Riemann spectrum. Their ordinary scores are both near 0.706.',
+ '4,129 and 4,177 are each 24 away from 4,153. Together they pull its peak down. A simple estimate gives 0.676 and the simulated score is 0.681.',
+ '25 and 49 are prime squares. They produce peaks near ½. The same sign pattern can occur at both prime and composite numbers.'
+ ][choice];
+ plot()
+}
+pairs.forEach(([a,b],i)=>{let t=document.createElement('button');t.textContent=fmt(a)+' & '+fmt(b);t.onclick=()=>{choice=i;focus=0;change()};$('pairs').append(t)});
+$('flip').onclick=()=>{focus=1-focus;change()};
+function grids(){
+ ['square','triangle'].forEach((id,k)=>{
+ let out='<circle r="32" fill="none" stroke="'+colors[4]+'"/>';
+ for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){
+ const x=12*(a+k*b*.5),y=12*b*(k ? .8660254 : 1);
+ if(Math.hypot(x,y)<=41)out+='<circle cx="'+x+'" cy="'+y+'" r="'+(a||b?1.85:3.3)+'" fill="'+(a||b?colors[k*2]:colors[1])+'"/>'
+ }$(id).innerHTML=out})
+}
+function axis(){
+ const {ctx,w,h,line,label}=chart('axis'), X=v=>16+(w-32)*(v-10)/24;
+ for(let k=0;k<2;k++){
+ const y=37+k*55;line(12,y,w-12,y,colors[4]);
+ lab.tones[k].filter(v=>v<34).forEach(v=>line(X(v),y-11,X(v),y+11,colors[k*2],2))
+ }
+ if(highlight)lab.tones[2].filter(v=>v<34).forEach(v=>{
+  line(X(v),22,X(v),107,colors[1],2);if(w>510||v<28)label(v.toFixed(w>520?3:2),X(v),15,colors[1])});
+ for(let j=10;j<=34;j+=4)label(j,X(j),137,colors[3])
+}
+$('show').onclick=()=>{highlight=!highlight;$('show').setAttribute('aria-pressed',highlight);axis()};
+function sweep(){
+ const i=Number($('limit').value),win=$('window').value;
+ const [a,b]=lab.stats.filter(t=>t[0]===win).slice(2*i,2*i+2);
+ $('height').textContent=fmt(a[1]);$('budget').textContent=fmt(a[2])+' tones per method. The ordinary signal reaches height '+fmt(a[3])+'.';
+ $('compare').innerHTML=[a,b].map((r,j)=>'<tr><td class="'+(j?'purple':'mint')+'">'+(j?'Riemann only':'Eight sets')+'</td>'+r.slice(5).map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('');
+ $('trade').textContent='The first error moves from '+fmt(b[5])+' to '+fmt(a[5])+'. Through 10,000, the eight sets make '+fmt(Math.abs(a[7]-b[7]))+(a[7]>b[7]?' more':' fewer')+' errors.'
+}
+function predict(){
+ let i=Number($('rank').value)-1,[x,y]=lab.prediction[i];
+ $('position').textContent=fmt(i+1)+' / 2,606';$('forecast').textContent=x.toFixed(8);$('measured').textContent=y.toFixed(8);
+ $('delta').textContent='Absolute difference at stored precision is '+Math.abs(x-y).toExponential(3)+'.'
+}
+$('worst').onclick=()=>{$('rank').value=1+lab.prediction.reduce((best,[x,y],i,a)=>Math.abs(x-y)>Math.abs(a[best][0]-a[best][1])?i:best,0);predict()};
+$('rank').oninput=predict;$('limit').oninput=sweep;$('window').onchange=sweep;
+let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>{plot();axis()},125)});
+grids();axis();change();sweep();predict()
+</script></body></html>

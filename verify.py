@@ -110,6 +110,7 @@ def main():
         print(f'Noise {sigma} Hz, median worst held-out error {stat:.2f} Hz')
     check_studies()
     print(run('studies/nulls', 'verify.py').strip())
+    print(run('studies/lattice', 'verify.py').strip())
     print('All checks passed')
 
 

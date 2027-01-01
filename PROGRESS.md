@@ -6,6 +6,16 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · What the extra tones tell us about primes
+
+Counting points in square and triangular grids produced 1,000 shared transform zeros in the band from 10 to 1,420. All match the first 1,000 Riemann zero heights. The other tones carry arithmetic information too. Their signs repeat with the remainder after division by a small integer. A separate test combined measured sets of zeros and predicted all 2,606 crossings of a different signed pair of grids. This is a numerical demonstration of classical factorization. The geometry and transform were chosen using that theory.
+
+In a comparison with 11,476 tones on each side, using eight families delayed the first error from 2,969 to 4,153 under Hann weighting. The first missed prime had a prime neighbor 24 away in all 46 nested comparisons. The mixed system had 40 errors through 5,000 versus 93 for the ordinary spectrum, then 356 through 10,000 versus 296. Both methods used the same integers coprime to 24, the same 0.75 threshold and a finite range of heights. Generating the multiple grids takes extra work.
+
+[Explore the eight signs](lattice.html) · [Experiment and reproduction](studies/lattice/README.md) · [Twin-prime interference](studies/lattice/windows/README.md) · [Exact count from visible directions](studies/lattice/rays/README.md)
+
+A useful next experiment is to compare spectral resolution at fixed noise and acquisition cost. The numerical success depends on finely resolved crossings. No device has been tested.
+
 ## Update · Can the chamber produce a zero directly?
 
 The [Horizon experiment](studies/horizon/README.md) used a mathematical formula to turn peaks into estimated zero heights. In the [reflection study](studies/nulls/README.md) the quantity we search is the wave that the chamber sends back.
