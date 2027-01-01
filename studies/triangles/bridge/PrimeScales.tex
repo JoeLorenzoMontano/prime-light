@@ -45,7 +45,7 @@
 \medskip
 \labelled{Question}Choose the step of a geometric pattern first. Can we then find many starting points for which every specified position gives a different prime? Counting all patterns together could hide a concentration on a few lucky steps. We count pairs of patterns sharing a step to rule this out.
 
-\labelled{Status}This note gives a deduction for review from \sourcekai, as stated in the preprint. It does not reprove that input. The finite searches play no role in the proof.
+\labelled{Status}This note gives a deduction for review from \sourcekai, as stated in the preprint. It does not reprove that input. The finite searches play no role in the proof. The shared-prime second moment follows the method of \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p04-p.pdf\#page=24}{Ford, Green, Konyagin and Tao, \emph{Large gaps between consecutive prime numbers}, Lemma 2.1(i) and \S6 (2016)} for rational prime progressions.
 
 \heading{1\quad Statement}
 Put $\delta=\sqrt{-3}=i\sqrt3$, $R=\Z[\delta]$, $K=\K$ and $N(z)=z\bar z$. For a midpoint $Z=a+b\delta$ and a step parameter $H=c+d\delta$, the actual step is $2\delta H$. Its squared length is $12h$, where $h=N(H)=c^2+3d^2$. We call the multiplier $h$ the scale.
@@ -81,7 +81,7 @@ Here $\const>0$ depends only on the pattern. Areas are coordinate areas. Logarit
 \heading{2\quad Analytic input and the shared step}
 The maximal order is $\OO=\Z[(1+\delta)/2]$. The index of $R$ in $\OO$ is two. Our variables run over integer coordinates of $R$, whereas the prime weights and their normalization use $\OO$. This distinction matters at 2.
 
-For $x\in\OO$ put $\Lam(x)=\log \NN\mathfrak p$ if $(x)=\mathfrak p^e$ for a nonzero prime ideal and $e\ge1$, and set it to zero otherwise, including at $x=0$. Here $\NN\mathfrak p=|\OO/\mathfrak p|$. In particular, if $N(x)$ is a rational prime then $\Lam(x)=\log N(x)$. Put
+Following [1, \S5, p.~16], for $x\in\OO$ put $\Lam(x)=\log \NN\mathfrak p$ if $(x)=\mathfrak p^e$ for a nonzero prime ideal and $e\ge1$, and set it to zero otherwise, including at $x=0$. Here $\NN\mathfrak p=|\OO/\mathfrak p|$. In particular, if $N(x)$ is a rational prime then $\Lam(x)=\log N(x)$. Put
 \[
  \rho=\operatorname*{Res}_{s=1}\zeta_K(s),\qquad
  t_p=\frac{p^2}{|(\OO/p\OO)^\times|}.

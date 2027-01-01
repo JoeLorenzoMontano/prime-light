@@ -1,14 +1,18 @@
 # Choose the step first
 
-[Explore the lights](../../../primepaths.html#scales) · [All 610 witnesses](minima.txt) · [First-success search](MINIMUM.md) · [Lean theorem](../lean/AllTen.lean) · [Earlier 18-prime examples](../paths/README.md)
+[Explore the lights](../../../primepaths.html#scales) · [Original 610 witnesses](minima.txt) · [First-success search](MINIMUM.md) · [Lean theorem](../lean/AllTen.lean) · [Earlier 18-prime examples](../paths/README.md)
 
-Can a step chosen in advance support a complete prime pattern? **Yes for every eligible prime multiplier from 13 to 10,000 through two fivefold stretches.** A small search made 587 of the 610 scales appear to fail. Enlarging the search for starting points found examples at all of them.
+Can a step chosen in advance support a complete prime pattern? **Two centered fivefold stretches work for all 611 eligible primes through 10,000.** The original experiment studied 610 scales starting at 13. A separate calculation covers 7, where the search filter changes. The tables and ranks below refer to the original 610.
+
+[Review and references](REVIEW.md) · [Alternative proof of the analytic reduction](REDUCTION.md) · [Local tests](audit.py) · [Lean obstruction](../lean/Obstruction.lean)
+
+At $h=7$ take $(c,d)=(2,1)$ and $(a,b)=(1340,100)$. This gives all ten primes. The same scale defeats every sevenfold first stretch under the distinctness requirement. The [review](REVIEW.md) explains how to detect the difference before searching.
 
 A scale $h$ here multiplies **squared** distance. The actual length relative to the shortest step is $\sqrt h$. The scale is neither a prime we are predicting nor a Riemann zero. This is a problem on the integer grid that emerged from the [triangular wave model](../README.md). Its frequencies differ from the original zeta frequencies.
 
 For the general result at almost every eligible prime scale, see the [proof for review](TYPICAL.md), [typeset source](PrimeScales.tex) and [finite inequality in Lean](../lean/OrderedMoments.lean).
 
-## The finite theorem
+## The original 610 scales
 
 For each prime $13\le h\le10000$ with $h\equiv1\bmod6$, choose positive $c,d$ with $h=c^2+3d^2$. Such primes have a unique positive representation by [Hirschhorn, equation (1)](https://www.mat.univie.ac.at/~slc/wpapers/s42hirsch.pdf). The midpoint is $(a,b)$ and the directed step is $(-6d,2c)$, with squared length $12h$ on this grid. For $a>0$ put $r=\max(a,|b|)$. This is a box limit in coordinates, distinct from the geometric step length.
 
@@ -65,7 +69,7 @@ Our [targeted four-round search](scan.cpp) recovered the earlier example at $h=1
 |---|---|---|
 | Globally shortest, $H=1$ | [Existing argument](../paths/LOWER.md) for one chosen prime and at most three factors at another position. A [proposed refinement](../paths/SWITCH.md) reduces three to two. | Two specified primes infinitely often. The two-factor draft needs independent review. |
 | Horizontal change fixed at $-6$, so $H=c+\sqrt{-3}$ | [Two-column argument](RANK.md) using Lam, Schindler and Xiao gives two chosen primes simultaneously in a fixed centered tree. The other positions avoid any prescribed finite set of prime divisors. | A third prescribed prime. The length grows and $N(H)$ need not be prime. |
-| Prime $h=N(H)$, direction allowed to vary | [Second-moment argument](TYPICAL.md) using Kai's preprint gives many starts for almost every eligible prime scale at any fixed finite depth passing the local test. | Every scale, an explicit threshold or infinitely many starts for a single prescribed scale. |
+| Prime $h=N(H)$, direction allowed to vary | [Second-moment argument](TYPICAL.md) using Kai's preprint gives many starts for almost every eligible prime scale at any fixed finite depth passing the local test. | Whether every eligible scale works for centered fives. Universal success across admissible lists is false. |
 
 The last argument counts two independent starts sharing a step. The common step is invertible in each local test in which its norm is nonzero. This makes the two success rates multiply exactly there, so the main terms cancel in a variance calculation. [local.py](local.py) checks this identity for the 18-position list at every prime through 43. The written argument covers all primes. The analytic work is separate from the finite certificates and has no external peer review or claim of priority.
 
@@ -79,6 +83,7 @@ Run from this folder with Python, NumPy, SciPy, Node and a C++17 compiler with O
 python3 scales.py --rerun
 python3 wide.py
 python3 local.py
+python3 audit.py
 python3 ../paths/switch.py
 node check.js
 

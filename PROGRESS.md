@@ -6,6 +6,12 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Review · When does a step force a composite or a repeated prime?
+
+At the smallest eligible scale, 7, two centered stretches by five produce ten distinct primes from $(1340,100)$ with $(c,d)=(2,1)$. That brings the verified total to **611 of 611 eligible primes through 10,000**. A sevenfold stretch at this same scale always fails because it forces a multiple of 7. [Lean covers the obstruction](studies/triangles/lean/Obstruction.lean) and [the finite successes](studies/triangles/lean/AllTen.lean). The earlier search table below still starts at 13.
+
+The [review and new bounds](studies/triangles/bridge/REVIEW.md) explain why the stronger every-scale claim fails in general. They also bound the fraction of scales reachable with a small search. Ford, Green, Konyagin and Tao already used the shared-prime second moment for integer progressions. Our argument adapts it to these norm patterns. We make no claim of priority or external validation.
+
 ## Update · Which step sizes support a full pattern?
 
 [Light up the grid](primepaths.html#scales) · [Study and data](studies/triangles/bridge/README.md) · [Lean theorem](studies/triangles/lean/AllTen.lean)

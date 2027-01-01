@@ -109,6 +109,12 @@ LEAN_PATH=/tmp/prime-light-lean lean -DwarningAsError=true Scales.lean
 sh check_ten.sh
 ~~~
 
+## The smallest eligible prime and the general obstruction
+
+At $h=7$ the original filter on midpoints would discard all successes. The separate witness in [AllTen.lean](AllTen.lean) gives ten distinct primes above 7. The theorem `every_prime_scale` combines it with the 610 earlier witnesses and covers all primes $h\le10000$ with $h\equiv1\pmod6$. Run the same `sh check_ten.sh` as above. The computational checks use native evaluation.
+
+[Obstruction.lean](Obstruction.lean) proves that $h=N(H)>1$ dividing any coefficient $m$ forces $h$ to divide the corresponding reading. A prime reading distinct from $h$ is then impossible. Run `lean -DwarningAsError=true Obstruction.lean`. The general proof and its specialization to 7 use only `propext` and `Quot.sound`. This part uses no native evaluation.
+
 ## From three moment estimates to a bound on exceptions
 
 [OrderedMoments.lean](OrderedMoments.lean) proves the finite inequality in [Section 6 of the general argument](../bridge/TYPICAL.md#6-few-steps-can-have-an-atypical-count). For nonnegative weights and a target $m\ge0$, assume the total weight is at most $A+e_0$, the weighted sum of scores is at least $Am-e_1$, and the weighted sum of squared scores is at most $Am^2+e_2$. If $E$ entries have weight at least $q>0$ and absolute deviation at least $d>0$, then

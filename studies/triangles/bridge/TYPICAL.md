@@ -1,12 +1,12 @@
 # Prime patterns at almost every prime scale
 
-[Typeset source](PrimeScales.tex) · [Finite inequality in Lean](../lean/OrderedMoments.lean) · [Numerical study](README.md)
+[Review, precedent and bounds](REVIEW.md) · [Alternative reduction](REDUCTION.md) · [Typeset source](PrimeScales.tex) · [Finite inequality in Lean](../lean/OrderedMoments.lean) · [Numerical study](README.md)
 
 Compile the typeset source twice with XeLaTeX. Only the finite inequality in Section 6 has been checked in Lean. We make no priority claim.
 
 **Question**  Choose the step of a geometric pattern first. Can we then find many starting points for which every specified position gives a different prime? Counting all patterns together could hide a concentration on a few lucky steps. We count pairs of patterns sharing a step to rule this out.
 
-**Status**  This note gives a deduction for review from [Kai, Theorem 12.1](https://arxiv.org/pdf/2306.16983v5#page=54), as stated in the preprint. It does not reprove that input. The finite searches play no role in the proof.
+**Status**  This note gives a deduction for review from [Kai, Theorem 12.1](https://arxiv.org/pdf/2306.16983v5#page=54), as stated in the preprint. It does not reprove that input. The finite searches play no role in the proof. The shared-prime second moment follows the method of [Ford, Green, Konyagin and Tao, Lemma 2.1(i) and §6](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p04-p.pdf#page=24). Their setting is rational prime progressions. This argument treats prime norms.
 
 ## 1. Statement
 
@@ -51,7 +51,7 @@ Here $C_{\mathcal P}>0$ depends only on the pattern. Areas are coordinate areas.
 
 The maximal order is $\mathcal{O}=\mathbb{Z}[(1+\delta)/2]$. The index of $R$ in $\mathcal{O}$ is two. Our variables run over integer coordinates of $R$, whereas the prime weights and their normalization use $\mathcal{O}$. This distinction matters at 2.
 
-For $x\in\mathcal{O}$ put $\Lambda_K(x)=\log \mathrm{N}\mathfrak p$ if $(x)=\mathfrak p^e$ for a nonzero prime ideal and $e\ge1$, and set it to zero otherwise, including at $x=0$. Here $\mathrm{N}\mathfrak p=|\mathcal{O}/\mathfrak p|$. In particular, if $N(x)$ is a rational prime then $\Lambda_K(x)=\log N(x)$. Put
+Following [Kai, §5, equations (5.1)–(5.2) in the HTML edition](https://arxiv.org/html/2306.16983v5#S5), for $x\in\mathcal{O}$ put $\Lambda_K(x)=\log \mathrm{N}\mathfrak p$ if $(x)=\mathfrak p^e$ for a nonzero prime ideal and $e\ge1$, and set it to zero otherwise, including at $x=0$. Here $\mathrm{N}\mathfrak p=|\mathcal{O}/\mathfrak p|$. In particular, if $N(x)$ is a rational prime then $\Lambda_K(x)=\log N(x)$. Put
 
 $$
  \rho=\operatorname*{Res}_{s=1}\zeta_K(s),\qquad
@@ -220,9 +220,9 @@ Here $S\asymp\sqrt h$ and $\log S\asymp\log h$. One can cover the primes by the 
 
 ## Further consequences and limits
 
-* A finite collection of boxes can be used together by a union bound. Choose one of four small boxes about the signed axes so that $\langle Z,\delta H\rangle$ is positive and comparable to $|Z||H|$. Then values increase along each fixed row for large $S$ by differentiating the norm in its offset. The step is primitive because $h$ is prime. Its relative length is of order $(\log S)^{-B}$.
+* A finite collection of boxes can be used together by a union bound. Choose one of four small boxes about the signed axes so that $\langle Z,\delta H\rangle$ is positive and comparable to $|Z||H|$. Then values increase along each fixed row for large $S$ by differentiating the norm in its offset. Here $T=S(\log S)^B$. The step $(-6d,2c)$ is primitive in the [difference lattice](../paths/DILATION.md) $D=\{(u,v):3\mid u,\ u+v\equiv0\pmod2\}$. Each vector of $D$ has norm divisible by 12. Division of the step by $j>1$ within $D$ would give $j^2\mid h$. In the ambient integer lattice the step is divisible by 2. Its relative length is of order $(\log S)^{-B}$.
 * We can even require the direction to approach vertical. For fixed $E>0$ take $1.2S<c<1.4S$, $S/(\log S)^E<d<2S/(\log S)^E$. This box lies in the shell eventually. The two-independent-map argument there, discarding higher powers as above, gives order $S^2/(\log S)^{E+1}$ prime-norm steps. Choose $A>E+2$. Almost all of these directions support the whole prescribed pattern. This does not fix $d=1$.
-* For any fixed $B,U$, one exceptional set can serve all finite admissible lists, with list-dependent thresholds. Use dyadic $S=2^n$. Each list's exceptional set has finite sum of $(\log h)^m/h$ for every fixed nonnegative integer $m$, by choosing $A>m+1$. Enumerate lists by $j\ge1$. For each discard a finite initial segment of its exceptional set so that the remaining sum with $m=j$ is below $2^{-j}$. The union of these tails has all those sums finite, hence relative density zero in the eligible primes. Outside it each fixed list works eventually. This gives no explicit rate for increasing depth.
+* For any fixed $B,U$, one exceptional set can serve all finite admissible lists **on the dyadic shells $S=2^n$**, with list-dependent thresholds. Use the bad representations defined before (6), independently of $A$. Each list's exceptional set has finite sum of $(\log h)^m/h$ for every fixed nonnegative integer $m$, by choosing $A>m+1$. Enumerate lists by $j\ge1$. For each discard a finite initial segment of its exceptional set so that the remaining sum with $m=j$ is below $2^{-j}$. The union of these tails has all those sums finite, hence relative density zero in the eligible primes. Outside it each fixed list works eventually. This gives no explicit rate for increasing depth.
 * A single prescribed scale can remain exceptional at its own size. This proof does not supply infinitely many starts for any one fixed $H$, does not settle $h=1$, and gives no numerical prediction for the small scales in [the experiment](README.md).
 
 ## References

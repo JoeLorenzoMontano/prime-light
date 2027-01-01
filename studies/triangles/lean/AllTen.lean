@@ -2,7 +2,7 @@ import Eighteen
 import Fast
 
 /-!
-Two successive fivefold stretches at every prime scale h in [13,10000] with h ≡ 1 (mod 6).
+Two successive fivefold stretches at every prime scale h in [7,10000] with h ≡ 1 (mod 6).
 Compile Fast.lean with leanc and load it as a shared library before checking.
 The concrete data use native_decide, trusting Lean's native evaluator.
 The lists supply witnesses only. No minimality or search counts are assumed.
@@ -783,5 +783,36 @@ theorem every_scale (h : Nat) (lo : 13 ≤ h) (hi : h ≤ 10000)
   exact ⟨s, hh, of_attest (List.all_eq_true.mp all_first s hs)⟩
 
 #print axioms every_scale
+
+
+/- The original table starts at 13. At h = 7 the modular restriction
+   7 ∣ a and 7 ∣ b used in that search is invalid. Use a separate seed. -/
+def seven : Seed := ⟨1340, 100, 2, 1⟩
+
+def TenAt (s : Seed) (h : Nat) : Prop :=
+  scaleNorm s = h ∧ box s 591745 ∧ (readings s 2).length = 10 ∧
+  (h :: readings s 2).Nodup ∧ ∀ n ∈ readings s 2, 7 < n ∧ Prime n
+
+theorem at_seven : TenAt seven 7 := by
+  have checks : (readings seven 2).all test = true := by native_decide
+  exact ⟨by decide, by unfold box; decide, by decide, by decide, by
+    intro n hn
+    have t := List.all_eq_true.mp checks n hn
+    simp only [test, Bool.and_eq_true, decide_eq_true_eq] at t
+    exact ⟨t.1, prime_of_fast t.2⟩⟩
+
+/-- This includes the smallest prime that is 1 mod 6. -/
+theorem every_prime_scale (h : Nat) (hi : h ≤ 10000) (mod6 : h % 6 = 1) (pr : Prime h) :
+    ∃ s : Seed, TenAt s h := by
+  by_cases hl : 13 ≤ h
+  · obtain ⟨s, hs, hb, _, _, _, hn, hd, hp⟩ := every_scale h hl hi mod6 pr
+    subst h
+    exact ⟨s, rfl, hb, hn, hd, fun n hm => hp n (List.mem_cons_of_mem _ hm)⟩
+  have := pr.1
+  have h7 : h = 7 := by omega
+  subst h
+  exact ⟨seven, at_seven⟩
+
+#print axioms every_prime_scale
 
 end PrimeLight.AllTen
