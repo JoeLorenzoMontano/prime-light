@@ -7,7 +7,7 @@ $$
 \sqrt{118098/567176}=0.456312482063\ldots
 $$
 
-This is the earliest failure within that family for any fixed period $3^\ell$ with $\ell\ge4$. A pattern of period 81 attains the limit. Shorter powers of three cannot do better. We prove a finite variance inequality for **all** powers of three, then apply a published equidistribution theorem with the period held fixed as $p$ increases. This leaves other periods, growing periods and unrestricted phase errors open. The [finite range bounds](RANGE.md) answer a separate question without a periodicity assumption.
+This is the earliest failure within that family for any fixed period $3^\ell$ with $\ell\ge4$. A pattern of period 81 attains the limit. Shorter powers of three cannot do better. We prove a finite variance inequality for **all** powers of three, then apply a published equidistribution theorem with the period held fixed as $p$ increases. The [extension to arbitrary fixed periods](periods/UNIVERSAL.md) removes the symmetry assumption and gives a bound within 0.4% of this pattern. Growing periods and unrestricted phase errors remain open. The [finite range bounds](RANGE.md) answer a separate question without a periodicity assumption.
 
 This is a mathematical argument with a small exact computer certificate. It has not undergone peer review or a comprehensive priority check. It describes a failure mode of an instrument. It does not predict where the primes occur.
 

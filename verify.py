@@ -121,6 +121,7 @@ def main():
     print(run('studies/reach', 'view.py', '--check').strip())
     print(run('studies/sixes', 'verify.py', '--quick').strip())
     print(run('studies/triangles', 'verify.py').strip())
+    print(run('studies/triangles','verify_periods.py').strip())
     print('All checks passed')
 
 

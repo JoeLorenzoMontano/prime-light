@@ -37,3 +37,5 @@ lean studies/triangles/lean/DivisorSignal.lean
 The file imports only Lean's standard library. It includes exact examples for 13, 25, 15 and 21. The final `#print axioms` commands show the dependencies of the main theorems. Checking with Lean 4.19.0 returned only `propext`, `Classical.choice` and `Quot.sound` across those lists.
 
 The formal proof starts from the divisor sum. Relating a wave coefficient to this sum requires a separate identity. The file makes no claim about numerical reconstruction, physical measurements, or the infinitude of twin primes.
+
+See also [the separate Lean proof for the three-mode and 81-mode signs](CANCELLATION.md).

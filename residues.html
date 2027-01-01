@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e19">
+<title>Prime Light • A prime and its square</title>
+<meta name="description" content="Explore four triangular waves, compare a prime with its square, and see the geometry behind the readings.">
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="residues.css">
+</head>
+<body>
+<header class="bar wrap">
+<a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
+<nav><a href="#geometry">Geometry</a><a href="#distribution">Prime data</a><a href="#compare">Phase test</a></nav>
+<a class="outline" href="index.html#labs">All labs ↗</a>
+</header>
+<main class="wrap">
+<noscript>Enable JavaScript to run the counters and inspect the charts.</noscript>
+<section class="duo opening" id="dial">
+<div>
+<div class="kicker"><i></i>Four waves · Live calculation</div>
+<h1>A prime and<br><em>its square</em></h1>
+<p>Pick a prime. Count the ways four waves can reach it, then give some combinations extra weight. The resulting score predicts what you’ll read at the prime’s square.</p>
+<div class="readings" aria-live="polite">
+<div><span id="atPrime"></span><b id="firstTrace"></b></div>
+<div><span id="atSquare"></span><b id="secondTrace"></b></div>
+</div>
+<div class="equation"><small>Square the first score, subtract the prime</small>
+<strong id="prediction"></strong><span id="check"></span></div>
+</div>
+<div class="instrument">
+<canvas id="plot" width="1120" height="810" role="img" aria-label="Prime and square readings"></canvas>
+<div class="caption"><label for="picker">Prime <output id="readPrime" for="picker"></output></label><span id="primeIndex"></span></div>
+<div class="sliderpair"><button id="previous" aria-label="Previous prime">←</button><input type="range" id="picker" min="0" step="1"><button id="next" aria-label="Next prime">→</button></div>
+<div class="choices" aria-label="Sample primes"><button data-sample="7">7</button><button data-sample="13">13</button><button data-sample="37">37</button><button data-sample="997">997</button><button data-sample="1999">1,999</button></div>
+<p class="scale">Both arcs run from −1 to +1. The outer score is divided by 2√p and the inner by 3p. The slider includes primes that leave 1 when divided by 6.</p>
+</div>
+</section>
+<details class="breakdown" open>
+<summary>How do we get the two scores?</summary>
+<div class="steps">
+<div><h3>Start with triangular tones</h3><p>Use the wave values 0, <strong>1</strong>, 3, 6, <strong>10</strong>, 15, 21, <strong>28</strong>… Mark every third tone, starting with 1. Each marked value leaves 1 when divided by 3.</p></div>
+<div><h3>Count groups of four</h3><p>For a target m, choose four tones adding to (m − 1)/2. Repeats are allowed and order counts. At 13, the sum must be 6. One group is 1 + 1 + 1 + 3.</p></div>
+<div><h3>Give the groups a sign</h3><p>For these targets, each group contains zero or three marks. Give each unmarked group +1 and each three-mark group −2. Add up the scores.</p></div>
+</div>
+<div class="counts"><div>At the prime <b id="calc"></b></div><div>At its square <b id="squarecalc"></b></div></div>
+<p>Your browser counts both targets independently. The square rule comes from a classical modular form. It matched all 483 prime squares tested with prime roots from 5 through 3,463, including roots that leave 5 when divided by 6. Those roots always score zero. <a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/trace">See the calculation ↗</a></p>
+</details>
+<section class="duo band" id="geometry">
+<div>
+<div class="kicker"><i></i>01 · Geometry</div>
+<h2>The same score<br>from a <span>triangle</span></h2>
+<p>Each prime on the slider can be written as A² + 3B². Draw a horizontal step A, then go up by B√3. The distance from the center is √p. Twice the horizontal step gives the prime’s wave score.</p>
+<p>Take B positive and choose the sign of A so that A − 1 is divisible by 3. Try <button class="inline" data-sample="37">37</button> or <button class="inline" data-sample="13">13</button> to watch the point change sides.</p>
+<p><a href="#dial">Change the prime ↑</a></p>
+</div>
+<div class="geometry">
+<div id="identity"></div>
+<svg viewBox="0 0 420 250" role="img" aria-label="Triangle mapping a prime to the upper semicircle">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#344961"/></pattern></defs>
+<path d="M38 203A172 172 0 0 1 382 203Z" fill="url(#dots)" stroke="#516784" stroke-width="1.5"/>
+<path d="M210 31V203" stroke="#516784" stroke-dasharray="4 6"/>
+<path id="legs" stroke="#b9a1ff" stroke-width="3" fill="none"/>
+<path id="radius" stroke="#67efdb" stroke-width="2" fill="none"/>
+<circle cx="210" cy="203" r="4" fill="#f5f7fe"/>
+<circle id="spot" r="6" fill="#67efdb"/>
+<g fill="#abb9d2" text-anchor="middle" font-size="14" font-family="monospace"><text x="38" y="229">−√p</text><text x="210" y="229">0</text><text x="382" y="229">+√p</text></g>
+</svg>
+<div id="coords"></div>
+<div class="caption"><strong id="twice"></strong><span id="angle"></span></div>
+</div>
+</section>
+<section id="distribution" class="band">
+<div class="kicker"><i></i>02 · The distribution</div>
+<h2>Why the edges <span>fill up</span></h2>
+<div class="duo copy"><p>Imagine moving at a steady pace along that semicircle. Near either end, you travel almost straight up or down. Your horizontal position barely changes, so more readings land near −1 and +1.</p>
+<p>This is the arcsine distribution. For primes that leave 1 when divided by 6, the scaled score is the horizontal position on a unit semicircle. The angles become uniformly distributed in the limit.</p></div>
+<div class="histogram">
+<div class="caption"><b><span id="howmany"></span> primes</b><div class="choices" aria-label="Data range"><button data-part="0">First 6M</button><button data-part="1">Later 6M</button><button data-part="2">All</button></div></div>
+<div class="legend"><span>Observed share</span><span>Arcsine prediction</span></div>
+<div class="graph"><div id="chart" role="group" aria-label="Share of primes by scaled score"></div><div class="axis"><span>−1</span><span>−0.5</span><span>0</span><span>+0.5</span><span>+1</span></div></div>
+<div class="statsrow"><div>Score interval<b id="interval"></b></div><div>Observed<b id="actual"></b></div><div>Expected<b id="expect"></b></div></div>
+<p>Tap or hover over a bar. The largest gap between the observed and expected cumulative percentages over all scores is <strong id="distance"></strong> percentage points in this sample. The full run ends at 12,000,001.</p>
+</div>
+<details><summary>Could this identify a prime on its own?</summary><p>A prime in this remainder class always has a nonzero score of magnitude less than 2√p. But 363,593 of the 1,606,092 composites in the same class also passed that check. The square rule starts with a known prime. Predicting the location of the next prime remains a different problem.</p></details>
+</section>
+<section id="compare" class="band">
+<div class="kicker"><i></i>03 · The 81-mode experiment</div>
+<h2>What makes the waves <span>cancel?</span></h2>
+<div class="duo copy"><p>Now change the measurement. Apply small phase shifts to the <a href="triangles.html">four-wave ring</a> in a repeating pattern of 81 tones. A longer bar means the signal weakens faster as the error grows.</p><p>The first three numbers leave 1 on division by 3. The last two leave 2. Compare primes and composites in the same group, then look across the dividing line.</p></div>
+<div class="comparison">
+<div class="caption"><label for="group">Square <output for="group" id="anchor"></output></label><span id="rank"></span></div>
+<input type="range" id="group" min="0" max="26" value="0">
+<div id="controls"></div>
+<p>Each row uses the same rule to choose signs for its target. The bars show phase variance on a scale of 0 to 10. In the second group, all four shifts sum to zero in every contributing combination. This happens for both primes and composites.</p>
+</div>
+<details><summary>How close is 81 to the most disruptive pattern?</summary>
+<p>We studied how small a phase shift can make a large prime square look prime to the ideal centered detector. Multiply that angle in radians by the square root of the prime. The 81-mode rule approaches 0.456312. Our lower bound for every fixed repeating period is 0.454604. Any improvement is therefore under 0.4% in this limit.</p>
+<p>This mathematical argument awaits external review. The period must stay fixed as the prime grows. The result gives no guarantee for a particular finite number or for a physical device. <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/periods/UNIVERSAL.md">Read the bound ↗</a></p>
+</details>
+<p class="endnote">These experiments use an ideal mathematical ring. The triangular tones are separate from the Riemann zero frequencies in the <a href="mixer.html">original wave lab</a>. The connection to geometry here comes from integer coordinates. No physical resonator has been identified.</p>
+</section>
+</main>
+<footer class="wrap"><a href="index.html">← Prime Light</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles">Code &amp; data ↗</a><a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/lean/ThreeModes.lean">Lean proof ↗</a></footer>
+<script src="residue-data.js"></script>
+<script src="residues.js"></script>
+</body>
+</html>

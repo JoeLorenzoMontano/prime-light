@@ -6,7 +6,24 @@
 
 This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
 
-## Three separate experiments
+## Follow-up · What makes three special?
+
+[Select a prime and its square](../../residues.html) · [The signed count](trace/README.md) · [Matched comparison](controls/README.md) · [All fixed periods](periods/UNIVERSAL.md)
+
+The 81-mode response was nearly the same at matched primes and composites. It canceled exactly for all 54 targets in the opposite class. The [Lean proof](lean/CANCELLATION.md) covers that cancellation. A smaller signed count recovers the coefficients of a classical modular form. Its prime-square recurrence agreed on all 483 eligible squares through 12,000,001. Its geometry and its failure as a simple primality test are in the [trace report](trace/README.md).
+
+Our updated bounds use the limiting scaled failure angle $\sqrt p\,T_M(p)$ at a prime square $p^2$, with $M$ fixed. Smaller angles correspond to more disruptive patterns.
+
+| Period | Lower bound on the limit inferior | Proof |
+|---|---:|---|
+| Every fixed positive integer | 0.454603668… | [Full bound](periods/UNIVERSAL.md) and [transfer to positive modes](periods/TRANSFER.md) |
+| Every period coprime to 3 | 0.5 | [Conditional eigenvalue bound](periods/README.md) |
+| Power of three times one other odd prime | 0.456312482… | [Small factors](MIXED.md) and [general single prime](CAP.md) |
+| Power of three times any product of primes at least 41 | 0.456312482… | [Large factors](periods/MIXED.md) |
+
+The period-81 rule reaches the last constant, including when repeated to a multiple of 81. The transfer argument lets us apply the finite residue inequalities without imposing reflection symmetry. These are mathematical arguments with computer-assisted steps. They have not received external peer review.
+
+## Three original experiments
 
 ### 1. How far can the probes move?
 
@@ -44,10 +61,16 @@ Use Python 3.12, NumPy and SciPy from the repository requirements. The full comp
 python -B verify.py
 python -B verify.py --full
 node check_site.js
+python -B verify_periods.py
+python -B verify_periods.py --full
+node check_residues.js
+lean -DwarningAsError=true lean/ThreeModes.lean
 lean -DwarningAsError=true lean/DivisorSignal.lean
 ```
 
-The quick run checks the exact moment identities and interpolation bounds, rational matrix certificate, small ordered sums and early phase identities. The full run regenerates both million-scale sweeps in memory, compares every row with the archived results, checks the 384-point proof calculations, reproduces the gain experiment and verifies the phase inequalities and larger square tests. The numerical search for a Gram factor can vary by platform. The decisive inequalities use integers. The [Lean file](lean/DivisorSignal.lean) formalizes the divisor-sum implications only. The identity, analytic estimates and numerical algorithms remain outside Lean.
+The full fixed-period check runs the rational certificates, compares the archived matched groups, checks the web export, and recomputes the trace and the distribution table. The browser check tests all 148 prime and square pairs.
+
+The original quick run checks the exact moment identities and interpolation bounds, rational matrix certificate, small ordered sums and early phase identities. The full run regenerates both million-scale sweeps in memory, compares every row with the archived results, checks the 384-point proof calculations, reproduces the gain experiment and verifies the phase inequalities and larger square tests. The numerical search for a Gram factor can vary by platform. The decisive inequalities use integers. The [Lean file](lean/DivisorSignal.lean) formalizes the divisor-sum implications only. The identity, analytic estimates and numerical algorithms remain outside Lean.
 
 ## What was actually measured?
 
@@ -61,4 +84,4 @@ These are exploratory, deterministic simulations. The original displacement comp
 
 Both four-triangular-number counting and wave-based prime sieves predate this study. [Simple wave-optical superpositions as prime number sieves](https://arxiv.org/abs/1812.04203) is a useful comparison. The [two-orbit note](geometry384/README.md) describes related work on spherical integration. Our candidate contributions are the specific extremal and robustness arguments in this model. No claim of historical priority is made.
 
-The next open question is whether non-power-of-three periods, nonperiodic distortions or periods growing with the number can lower the limiting phase threshold. A separate practical question is whether a measured ring can maintain the required phase and gain stability while reading complex fields.
+The next open question is whether a product of small auxiliary primes can narrow the remaining 0.4% gap. Distortions without a fixed period require a separate argument. A separate practical question is whether a measured ring can maintain the required phase and gain stability while reading complex fields.

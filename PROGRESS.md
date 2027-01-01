@@ -6,6 +6,16 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · What survives a change of prime?
+
+[Experiment with a prime and its square](residues.html) · [Trace calculation](studies/triangles/trace/README.md) · [Full fixed-period argument](studies/triangles/periods/UNIVERSAL.md)
+
+**The prominent 81-mode effect follows the remainder.** On 27 [matched groups](studies/triangles/controls/README.md), the median phase variances at primes, nonsquare composites and prime squares in the same class were 9.605605, 9.606335 and 9.605034. All 54 targets in the opposite class had zero variance under the original target-dependent rule. The [Lean check](studies/triangles/lean/CANCELLATION.md) explains why cancellation is exact there. Holding the square's signs fixed instead also produced a large change, with medians near 0.834 in the opposite class.
+
+**A smaller signed count has a geometric description.** Among primes leaving remainder 1 after division by 6, write the prime as $A^2+3B^2$ with $A=1$ modulo 3. The signed four-wave count equals $2A$. We verified this for all 393,908 such primes through 12,000,001. We also checked the classical square recurrence at all 483 eligible prime squares and independently recovered all 2,000,001 trace coefficients with integer arithmetic. The scaled readings follow the expected arcsine profile. Even in this one class, 363,593 composites pass the simple size and nonzero check.
+
+**How much room is left?** For the centered unit-gain model at large prime squares, we bound the scaled failure angle below by 0.454603668… for every fixed period, including even periods and asymmetric rules. The 81-mode pattern reaches 0.456312482… in the limit. This leaves less than 0.4% possible improvement. We close the gap for [one extra prime](studies/triangles/CAP.md) and for [products of large primes](studies/triangles/periods/MIXED.md). These are candidate results about an ideal detector. The bound has a mathematical argument and exact arithmetic certificates. Peer review, priority, exact optimality for general products and the effect of periods growing with the prime remain open.
+
 ## Update · A four-wave ring and a repeating phase error
 
 [Try the ring](triangles.html) · [Read the full report](studies/triangles/README.md) · [Check the proof and certificate](studies/triangles/PERIODIC.md)
@@ -184,6 +194,8 @@ With the earlier fitted wall, reducing the peak index from 6.928 to 6.900 raised
 [Optics equations and assumptions](studies/wave-speed/optics/README.md) · [Material controls](studies/wave-speed/optics/refined_metrics.csv) · [Height checks](studies/wave-speed/optics/height_check.csv)
 
 ## Proposed next tests
+
+For the four-wave study, first try to close the remaining fixed-period gap for products of small primes, starting with 5 and 7 together. For the prime-distribution question, isolate any residual effect after accounting for the known modular form and the exact residue classes. A comparison with its classical prediction should precede any novelty claim.
 
 1. Keep the readout rule fixed, then simulate unseen deformations and losses with a separate solver. Compare a single recording, a frequency sweep and two pickups on identical cases. Count missed changes and false alarms.
 2. Record the pilot and its doubled-capacitance control. Use measured loss to decide whether the full network is feasible. Keep raw captures separate from these simulations.

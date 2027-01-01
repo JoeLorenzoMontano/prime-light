@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[A prime and its square](residues.html)** · Choose a prime, see its triangle and predict the signed wave count at its square. [All 483 squares checked](studies/triangles/trace/README.md) · [Matched primes and composites](studies/triangles/controls/README.md) · [Bound for every fixed phase period](studies/triangles/periods/UNIVERSAL.md) · [Lean cancellation proof](studies/triangles/lean/CANCELLATION.md).
+
 **[Can four waves spot a prime?](triangles.html)** · A simulated ring starts with triangular frequencies and uses a classical counting identity to produce a divisor signal. Move the probes or change the phase pattern. [500,000 odd inputs](studies/triangles/README.md) · [The 81-mode pattern](studies/triangles/PERIODIC.md) · [Probe geometry](studies/triangles/GEOMETRY.md) · [Lean arithmetic](studies/triangles/lean/README.md).
 
 **[The last reading](index.html)** · The new homepage lets you play through the 24,007 example, browse 5,020 runs of six evenly spaced primes, compare two counters and push a simulated reading to its first tie. The original [wave mixer](mixer.html) and earlier experiments remain available.
@@ -90,10 +92,13 @@ For the new experiments, run the following additional checks from the repository
 python -B studies/sixes/verify.py --full
 python -B studies/groups/verify.py --full
 node studies/reach/check_site.js
+python -B studies/triangles/verify_periods.py --full
+node studies/triangles/check_residues.js
 ```
 
 | Study | Supporting material |
 | --- | --- |
+| Four-wave ring | [Geometry](studies/triangles/GEOMETRY.md) · [Phase limits](studies/triangles/periods/UNIVERSAL.md) · [Prime powers](studies/triangles/trace/README.md) |
 | Periodic ambiguity | [Proof and count](studies/groups/PERIODS.md) · [Counter limits](studies/groups/COUNTERS.md) · [Lean](studies/groups/lean/README.md) |
 | Six-prime runs | [Criterion and conditional predictions](studies/sixes/README.md) · [All examples](studies/sixes/runs.csv) |
 | Wave fit to 78,000 | [Simulation and exact stability audit](studies/reach/README.md) · [Results](studies/reach/results.csv) |
