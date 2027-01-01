@@ -1,0 +1,171 @@
+{
+  "scales": [
+    {
+      "scale": 7,
+      "prefix": [
+        16754176,
+        1865555,
+        208154,
+        20990,
+        2064,
+        188,
+        16
+      ],
+      "full_by_d_mod13": [
+        3,
+        1,
+        0,
+        2,
+        5,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0
+      ],
+      "independent": 4.0355,
+      "screens": [
+        {
+          "limit": 3,
+          "parents": 16754176,
+          "controls": 1943245799,
+          "control_hits": 3167,
+          "matched_parents": 16754176,
+          "matched_hits": 16,
+          "matched_reference": 27.1329
+        },
+        {
+          "limit": 13,
+          "parents": 2875380,
+          "controls": 108415991,
+          "control_hits": 776,
+          "matched_parents": 2875380,
+          "matched_hits": 16,
+          "matched_reference": 20.63197
+        },
+        {
+          "limit": 31,
+          "parents": 713835,
+          "controls": 18375587,
+          "control_hits": 462,
+          "matched_parents": 713835,
+          "matched_hits": 16,
+          "matched_reference": 17.95343
+        },
+        {
+          "limit": 97,
+          "parents": 147022,
+          "controls": 2265604,
+          "control_hits": 259,
+          "matched_parents": 147022,
+          "matched_hits": 16,
+          "matched_reference": 16.82321
+        },
+        {
+          "limit": 997,
+          "parents": 14314,
+          "controls": 94514,
+          "control_hits": 112,
+          "matched_parents": 14314,
+          "matched_hits": 16,
+          "matched_reference": 16.88733
+        },
+        {
+          "limit": 9973,
+          "parents": 2504,
+          "controls": 8498,
+          "control_hits": 56,
+          "matched_parents": 2504,
+          "matched_hits": 16,
+          "matched_reference": 16.20012
+        }
+      ]
+    },
+    {
+      "scale": 5,
+      "prefix": [
+        16754176,
+        1256211,
+        81761,
+        3902,
+        125
+      ],
+      "full_by_d_mod13": [
+        19,
+        5,
+        0,
+        2,
+        6,
+        3,
+        6,
+        14,
+        5,
+        19,
+        30,
+        4,
+        12
+      ],
+      "independent": 695.03994,
+      "screens": [
+        {
+          "limit": 3,
+          "parents": 16754176,
+          "controls": 1943245799,
+          "control_hits": 72646,
+          "matched_parents": 16754176,
+          "matched_hits": 125,
+          "matched_reference": 682.89805
+        },
+        {
+          "limit": 13,
+          "parents": 268456,
+          "controls": 10288987,
+          "control_hits": 4575,
+          "matched_parents": 268456,
+          "matched_hits": 125,
+          "matched_reference": 119.1811
+        },
+        {
+          "limit": 31,
+          "parents": 114439,
+          "controls": 2968672,
+          "control_hits": 2836,
+          "matched_parents": 114439,
+          "matched_hits": 125,
+          "matched_reference": 109.31886
+        },
+        {
+          "limit": 97,
+          "parents": 39516,
+          "controls": 610711,
+          "control_hits": 1650,
+          "matched_parents": 39516,
+          "matched_hits": 125,
+          "matched_reference": 106.74968
+        },
+        {
+          "limit": 997,
+          "parents": 8456,
+          "controls": 55732,
+          "control_hits": 699,
+          "matched_parents": 8456,
+          "matched_hits": 125,
+          "matched_reference": 106.09461
+        },
+        {
+          "limit": 9973,
+          "parents": 2735,
+          "controls": 8955,
+          "control_hits": 356,
+          "matched_parents": 2735,
+          "matched_hits": 125,
+          "matched_reference": 109.10322
+        }
+      ]
+    }
+  ],
+  "both": []
+}
