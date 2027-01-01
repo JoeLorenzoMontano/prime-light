@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Light · Five time scales</title>
+<style>
+:root{color-scheme:dark;--paper:#0a1120;--card:#101e31;--line:#283950;--fg:#f1f6fa;--sub:#b0c1d5;--mint:#75efd1;--iris:#c9acff;--amber:#ffc177;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#183046 0%,transparent 50%) no-repeat,var(--paper);background-size:100% 740px;color:var(--fg);font:16px/1.55 system-ui,Arial,"DejaVu Sans",sans-serif}
+main,nav,footer{width:min(1060px,92%);margin:auto}nav,footer,.across,.actions,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid var(--line);padding:20px 0;font-size:14px}nav a:first-child{font-weight:750;color:white;letter-spacing:.02em}nav svg{vertical-align:middle;margin-right:9px}
+a{color:var(--mint);text-underline-offset:4px}nav a{text-decoration:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;font-weight:640;letter-spacing:-.04em;text-wrap:balance}h1{font-size:clamp(39px,6.5vw,76px);margin:14px 0 19px}h2{font-size:clamp(27px,4vw,44px);margin:9px 0 16px}h3{font-size:22px;margin-bottom:12px}p{max-width:75ch;color:var(--sub)}strong{color:var(--fg)}.intro{padding:48px 0 24px}.intro p{font-size:clamp(16px,1.9vw,20px);max-width:68ch}.eyebrow,.tiny{font:600 12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}.tiny{color:var(--sub);letter-spacing:.05em}
+section{margin:24px 0 64px}.surface{border-radius:20px;border:1px solid var(--line);background:linear-gradient(130deg,#112238,#0e1a2d);padding:clamp(15px,3vw,31px)}.actions,.legend{justify-content:flex-start;gap:8px}.actions{margin:18px 0}
+button,select,input{font:inherit;accent-color:var(--mint)}button,select{background:#172841;border:1px solid #3a5069;border-radius:11px;color:var(--fg);padding:10px 14px;cursor:pointer;font-weight:620;font-size:14px}
+button:hover,select:hover{border-color:var(--mint)}button[aria-pressed=true]{background:var(--mint);color:#09292a;border-color:var(--mint)}:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button:disabled{opacity:.45;cursor:default}input[type="range"]{width:100%;margin:14px 0;display:block}
+.legend{font-size:13px;gap:15px;font-weight:650}.legend span:before{content:"";display:inline-block;width:15px;height:3px;background:currentColor;vertical-align:middle;margin-right:6px;border-radius:3px}.purple{color:var(--iris)}.mint{color:var(--mint)}.gold{color:var(--amber)}.plot{width:100%;height:270px;display:block;margin-top:10px}.small,small{color:var(--sub);font-size:14px}.cards,.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.cards{margin:4px 0 16px;gap:10px}.tile{border:1px solid var(--line);border-radius:13px;background:#0b16277d;padding:16px}.big{font:bold clamp(23px,3.4vw,33px)/1.25 var(--mono);font-variant-numeric:tabular-nums;margin:4px 0}.tile p{font-size:14px}.strip{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}.signs{display:grid;grid-template-columns:60px repeat(8,1fr);gap:5px;align-items:center;max-width:610px;text-align:center;font:600 14px var(--mono);margin:16px 0}
+.signs i,.signs b,.signs span{padding:8px 0}.signs i{font-style:normal;color:var(--iris);background:#322952;border-radius:6px}.signs b{color:var(--mint);background:#133b3d;border-radius:6px}.signs span{color:var(--sub);font-size:12px}.tip{padding:15px 18px;background:#142a3d;border-radius:12px;color:#dae9f7;margin-top:16px;max-width:none}.mono{font-family:var(--mono)}.axis{width:100%;display:block;height:152px}.gridart{display:flex;gap:20px;align-items:center;margin-bottom:16px}.gridart svg{width:80px;height:80px}.gridart b{display:block;font:600 25px var(--mono)}
+table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:12px 5px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:var(--sub)}td{font-family:var(--mono)}td:first-child{font:600 15px system-ui,Arial,"DejaVu Sans",sans-serif}details{border-top:1px solid var(--line);padding:18px 0}summary{cursor:pointer;color:var(--mint);font-weight:600}details p{margin-top:12px}footer{margin-bottom:40px;border-top:1px solid var(--line);padding-top:20px}.sides{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center}output{font:600 15px var(--mono);color:var(--mint)}.room{margin-top:22px}p+p{margin-top:12px}
+@media(max-width:720px){.sides,.two{grid-template-columns:1fr;gap:12px}.intro{padding-top:34px}.actions{gap:6px}button,select{padding:9px 10px;font-size:13px}.surface{border-radius:16px}.plot{height:225px}.tile{padding:10px}.signs{grid-template-columns:40px repeat(8,1fr);gap:3px;font-size:13px}.signs span{font-size:10px}section{margin:15px 0 44px}td,th,td:first-child{font-size:12px;padding:10px 3px}.big{font-size:22px}.legend{gap:9px;font-size:12px}.across{gap:6px}.gridart svg{width:64px;height:64px}.tile p{font-size:13px}}
+@supports not (aspect-ratio:1 / 1){.actions button,.legend span{margin:0 6px 6px 0}.across button{margin-top:6px}}
+@media(max-width:425px){.tile .mono{font-size:12px}.intro h1{font-size:35px}.across{row-gap:12px}}
+
+header.intro{padding:38px 0 12px}h1{font-size:clamp(38px,5.7vw,65px)}.surface{padding:clamp(15px,2.7vw,28px)}.mainplot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:30px;align-items:center}.mainplot figure{margin:0;min-width:0}.plot{height:358px;margin:0}.compact{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.actions{margin:10px 0 20px}.actions button{font-size:13px;padding:9px 12px}.actions button[aria-pressed=true]{color:#051a18}.actions:last-child{margin-bottom:0}.aside p{font-size:15px}output{font-variant-numeric:tabular-nums}.big{font-size:26px}.dial{display:flex;align-items:center;gap:14px;margin-bottom:16px}.dial svg{width:76px;height:76px;flex:none}.dial h3{margin:6px 0}.legend{margin-top:12px}.legend span:before{height:8px;width:8px;border-radius:50%}.formula{display:block;margin-top:15px;font:14px/1.6 var(--mono);color:var(--mint);overflow-wrap:anywhere}.tiny{letter-spacing:.05em}.level{position:relative;background:#203350;border-radius:6px;height:15px;overflow:hidden;margin:8px 0 16px}.level div{height:100%;background:var(--mint);border-radius:6px}.level div.violet{background:var(--iris)}.strip{margin-top:16px}.caption{font-size:13px;color:var(--sub);margin:4px 0 10px}.range{margin-top:10px}.room{margin-top:18px}.linkbar{display:flex;gap:18px;align-items:center}.linkbar button{padding:6px 10px}.side-label{color:var(--sub);font-size:14px}.calc{font-family:var(--mono);color:var(--fg)}
+@media(max-width:760px){.mainplot{grid-template-columns:minmax(0,1fr);gap:18px}.plot{height:277px}.actions{gap:5px}.actions button{padding:8px 9px}header.intro{padding-top:26px}.dial svg{width:64px;height:64px}.dial h3{font-size:20px}.big{font-size:22px}.caption{font-size:12px}.legend{font-size:12px}.mainplot .tiny{font-size:11px}}
+@supports not (aspect-ratio:1 / 1){.actions button,.legend span{margin:3px 5px 3px 0}.dial svg{margin-right:12px}}
+</style></head><body>
+<nav><a href="index.html"><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><path d="M1 12h5l4-8 6 16 6-16 4 8h5" fill="none" stroke="#75efd1" stroke-width="2.25"/></svg>Prime Light</a><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/echo">Data &amp; methods</a></nav>
+<main>
+<header class="intro"><div class="eyebrow">Ring experiment &nbsp; / &nbsp; Simulated data</div>
+<h1>One pulse, five time scales</h1>
+<p>Which zeros belong to the Riemann signal, and which ones come from how we measure it? Change the detector or mix copies of one recording. Watch what moves.</p></header>
+<noscript>Enable JavaScript to explore the saved wave simulations.</noscript>
+<section class="surface"><div class="tiny">01 &nbsp; / &nbsp; Choose a recording</div>
+<div class="actions" id="modes">
+<button data-key="antipode" aria-pressed="true">Opposite side</button><button data-key="third">Third turn</button><button data-key="three_A">Three scales</button><button data-key="five_A">Five scales</button><button data-key="asymmetric_A">Asymmetric</button><button data-key="wrong_angle">Offset sensor</button></div>
+<div class="mainplot"><figure><div class="compact"><span class="tiny">Zero positions</span><button id="all" aria-pressed="false">Full range</button></div>
+<canvas class="plot" id="plot" width="960" height="720" aria-label="Simulated zero positions by height and real part"></canvas>
+<figcaption class="legend"><span class="mint">Interior</span><span class="gold">Edges</span><span class="purple">Halfway line</span></figcaption>
+<div class="compact range"><label for="start">Height window</label><output id="band"></output></div>
+<input id="start" type="range" min="10" max="1360" value="10" step="1">
+<p class="caption">Slide to inspect a different band. All counts at right or below cover heights 10 to 1,420.</p></figure>
+<div class="aside" aria-live="polite">
+<div class="dial"><svg id="ring" viewBox="-42 -42 84 84" aria-label="Source at top of the ring and detector at selected angle"></svg>
+<div><div id="position" class="tiny"></div><h3 id="title"></h3></div></div>
+<div class="cards"><div class="tile"><div class="tiny">Interior</div><div class="big mint" id="inside"></div></div>
+<div class="tile"><div class="tiny">Edge zeros</div><div class="big gold" id="edges"></div></div></div>
+<p id="text"></p><span class="formula" id="formula"></span>
+<div class="strip compact"><span class="small">Best symmetry weight</span><output id="weight"></output></div>
+<p class="caption" id="note"></p>
+</div></div></section>
+<section><div class="eyebrow">02 &nbsp; / &nbsp; The pattern</div><h2>What stayed in place?</h2>
+<p>The simulation searches across both coordinates. In the first five settings, 1,000 interior zeros appeared at the same heights near the halfway line. The first three heights are about 14.135, 21.022 and 25.011. The dots along the edges depend on our choice of measurement.</p>
+<div class="two"><div class="tile"><h3>One detector away from the source</h3><p>Compare a reading with a later reading at the same angle. Opposite the source, use four times the original time. At a third turn, use nine times. The edge patterns repeat about every 9.06 or 5.72 height units respectively.</p></div>
+<div class="tile"><h3>One detector at the source</h3><p>Mix earlier and later copies of the source recording. Three balanced scales remove the background but keep an edge pattern. Five balanced scales combine the rhythms of 2 and 3. The repeats cannot line up exactly again at a positive height.</p></div></div>
+<p class="tip">The asymmetric three-scale control also has no edge zeros in this scan. Its reflection symmetry is weaker. The significance of the five-scale choice is that it preserves symmetry while clearing both edges.</p>
+<details class="room"><summary>What is the detector actually measuring?</summary><p>The ring supports a damped, rotating wave. F(t) stands for its complex field at a fixed point and time t. We combine copies of that signal and transform it over logarithmic time. Dots are zeros of this processed response. The ring’s natural modes rotate at rates proportional to square numbers.</p></details>
+<details><summary>How are the dots counted?</summary><p>The solver lets the real coordinate vary and looks for phase winding around small boxes. Points within 0.00001 of either edge count as edge zeros. Only positions strictly between 0.00001 and 0.99999 count as interior. Dots beyond the strip are omitted. At full range, nearby dots can overlap.</p><p>The symmetry weight is fitted separately by comparing the recording with its reflected complex conjugate. The scan runs independently of that fit.</p></details></section>
+<section><div class="eyebrow">03 &nbsp; / &nbsp; Finite ring</div><h2>How fine must the ring be?</h2>
+<p>Replace the continuous ring with a grid of cells. The opposite-side experiment now depends on how well the cells mimic the wave. Compare two numerical approximations of the same motion.</p>
+<div class="surface room"><div class="compact"><label for="cells">Cells around the ring &nbsp; <output id="count"></output></label>
+<select id="tol" aria-label="Distance tolerance"><option value="2">Within 0.01</option><option value="3">Within 0.00001</option></select></div>
+<input id="cells" type="range" min="0" max="4" value="2">
+<div id="bars" aria-live="polite"></div><p class="small">Each bar counts matches to 1,000 reference zeros. These cell counts concern a numerical grid. They do not specify the number of physical detectors.</p></div></section>
+<section><div class="eyebrow">04 &nbsp; / &nbsp; Calibration</div><h2>Can we catch a false crossing?</h2>
+<p>Near height 480, two extra zeros sit just outside the strip. A small error in how strongly each reading is amplified can move them inside. Process the same readings a second time, doubling the weight on the pattern from 3. Keep only crossings that stay in place to within 0.001.</p>
+<div class="surface room">
+<div class="compact"><label for="gain">Gain error, RMS</label><output id="percent" class="calc"></output></div>
+<input type="range" id="gain" min="0" max="5" value="5" step="1">
+<table aria-live="polite"><thead><tr><th>Accepted</th><th>One mix</th><th>Both agree</th></tr></thead>
+<tbody><tr><td>False crossings</td><td class="gold" id="single"></td><td class="mint" id="double"></td></tr>
+<tr><td>Reference zeros</td><td>2,048</td><td class="mint" id="kept"></td></tr></tbody></table>
+<p class="small">Each row tracks two selected positions across 512 trials on each of two grids. The same gain errors apply to both mixes. These are repeated checks of four positions.</p>
+</div><p class="tip">Why keep testing? Near height 6,028, two different false crossings are only 0.000037 apart. They would pass this agreement test. Both are still outside the strip in the ideal calculation.</p></section>
+<section><h3>What remains open</h3><p>The simulated data cover a finite range. They cannot rule out zeros elsewhere or establish the Riemann hypothesis. The measurement weights and times were chosen using known mathematics. No hardware measurements are included.</p></section></main>
+<footer><span class="tiny">Prime Light &nbsp; / &nbsp; Simulation</span><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/echo">Reproduce the study</a></footer>
+<script src="studies/echo/data.js"></script><script>
+const $=id=>document.getElementById(id),fmt=v=>v.toLocaleString('en-US');
+const choices={
+ antipode:[Math.PI,'Opposite the pulse','The detector sits halfway around the ring. The repeating gold dots land on both edges. Switch to a third turn and watch their spacing change.','F(t) − F(4t)','Edge spacing ≈ 9.065'],
+ third:[2*Math.PI/3,'A third turn away','This detector sits 120° from the source. The simulation also changes the time rate. The interior points stay in place as the edge dots move closer together.','F(t) − F(9t)','Edge spacing ≈ 5.719'],
+ three_A:[0,'Balanced triplet','Measure the return at the launch point. One early and one late copy accompany the middle reading. The edge pattern matches the opposite-side detector.','3F(t) − F(t/4) − 2F(4t)','Try five scales to clear the edges.'],
+ five_A:[0,'Five balanced copies','Add a second pair of scales to the triplet. The edge patterns no longer repeat together. The interior family remains.','7F(t) − F(t/4) − 2F(4t) − F(t/9) − 3F(9t)','The fitted weight remains near ½.'],
+ asymmetric_A:[0,'Uneven spacing','This mix clears the edges in the scanned band too. Its best symmetry weight shifts away from the halfway value.','2F(t/4) − F(t) − F(t/9)','Reflection overlap ≈ 0.935.'],
+ wrong_angle:[Math.PI-.037,'Sensor shifted by 2.12°','Moving the opposite detector slightly changes the interior positions. Their heights alone can give a misleading impression of agreement.','F(t) − F(4t)','Off-center dots here belong to a changed response.']};
+let key='antipode',full=false;
+function plot(){
+ const c=$('plot'),ctx=c.getContext('2d'),W=c.clientWidth||335,H=c.clientHeight||300,R=window.devicePixelRatio||1;
+ c.width=W*R;c.height=H*R;ctx.scale(R,R);
+ const lo=full?10:+$('start').value,hi=full?1420:lo+60;
+ $('band').textContent=fmt(lo)+' – '+fmt(hi);$('start').disabled=full;
+ $('all').textContent=full?'Zoom in':'Full range';$('all').setAttribute('aria-pressed',full);
+ const X=x=>50+(W-69)*x,Y=t=>H-48-(t-lo)*(H-76)/(hi-lo);
+ function line(x,y,a,b,color){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.strokeStyle=color;ctx.stroke()}
+ function text(t,x,y,align='center'){ctx.fillStyle='#b0c1d5';ctx.font='12px monospace';ctx.textAlign=align;ctx.fillText(t,x,y)}
+ text('Height',6,14,'left');
+ for(let j=0;j<=6;j++){let t=lo+(hi-lo)*j/6;line(X(0),Y(t),X(1),Y(t),'#283950');text(t,40,Y(t)+4,'right')}
+ for(let x of [0,.25,.5,.75,1]){
+ line(X(x),Y(lo),X(x),Y(hi),x===.5?'#c9acff':x===0||x===1?'#8e7863':'#283950');
+ text(x,X(x),H-27)}
+ text('Real part',X(.5),H-5);
+ for(const [x,y,e] of records.scans[key][1]){
+ if(y<lo||y>hi)continue;
+ ctx.beginPath();ctx.arc(X(x),Y(y),full?1.55:3.45,0,2*Math.PI);
+ ctx.fillStyle=e?'#ffc177':'#75efd1';ctx.fill()
+ }
+}
+function choose(k){
+ key=k;const [angle,title,text,formula,note]=choices[k],[weight,pts]=records.scans[k],e=pts.filter(t=>t[2]).length;
+ for(let b of $('modes').children)b.setAttribute('aria-pressed',k===b.dataset.key);
+ $('title').textContent=title;$('text').textContent=text;$('formula').textContent=formula;
+ $('weight').textContent=weight.toFixed(6);$('inside').textContent=fmt(pts.length-e);
+ $('edges').textContent=fmt(e);$('note').textContent=note;
+ $('position').textContent=angle?'Detector · '+(180*angle/Math.PI).toFixed(angle===Math.PI-.037?2:0)+'°':'Detector · Source';
+ $('ring').innerHTML='<circle r="31" fill="#0c192a" stroke="#425c7c" stroke-width="2"/><circle cy="-31" r="7" fill="#ffc177"/><circle cx="'+31*Math.sin(angle)+'" cy="'+(-31*Math.cos(angle))+'" r="4.8" fill="#75efd1"/><path d="M-20 0 L-11 0 -6 -9 0 11 6 -7 10 0 20 0" fill="none" stroke="#c9acff" stroke-width="2"/>';
+ plot()
+}
+function cells(){
+ const data=records.cells.slice(2*Number($('cells').value),2*Number($('cells').value)+2);
+ $('count').textContent=fmt(data[0][0]);
+ $('bars').innerHTML=data.map(([n,o,a,b])=>{
+ const v=Number($('tol').value)===2?a:b;
+ return '<div class="compact"><span>'+(o===2?'Second':'Fourth')+' order</span><span class="calc">'+fmt(v)+' / 1,000</span></div><div class="level"><div class="'+(o===2?'violet':'')+'" style="width:'+v/10+'%"></div></div>'}).join('')
+}
+for(let b of $('modes').children)b.onclick=()=>choose(b.dataset.key);
+$('all').onclick=()=>{full=!full;plot()};$('start').oninput=plot;
+$('cells').oninput=cells;$('tol').onchange=cells;
+function pair(){
+ const i=Number($('gain').value),[a,b,c]=records.pair[i];
+ $('percent').textContent=['0%','0.000001%','0.00001%','0.0001%','0.001%','0.01%'][i];
+ $('single').textContent=fmt(a);$('double').textContent=fmt(b);$('kept').textContent=fmt(c);
+}
+$('gain').oninput=pair;pair();
+window.addEventListener('resize',plot);choose('antipode');cells()
+</script></body></html>

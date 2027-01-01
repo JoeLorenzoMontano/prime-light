@@ -1,0 +1,12 @@
+Exploratory follow-up to the five-scale scans
+
+Use the same five simulated field traces twice. Add F2 and F3 with weight
+ratios 1:1 and 1:2. Track both exterior candidates near 480.417 and the
+two neighboring interior crossings, using the five_A scan for starting points.
+Score a coincidence when complex separation < 0.001. Separately count
+candidates in the open strip and check root displacement from the clean value.
+Perturb the five scale gains independently with fixed real Gaussian offsets
+shared between the two reductions of each record. Use 512 trials per setting
+and RMS fractional errors 0, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4.
+This is a local calibration stress test using selected known candidates.
+It is neither a blind detection study nor an external preregistration.

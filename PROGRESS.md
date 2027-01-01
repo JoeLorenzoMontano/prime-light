@@ -6,6 +6,16 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · Which zeros come from the detector?
+
+We measured a simulated ring at one position and searched in two dimensions. A detector opposite the pulse produced 1,000 reference matches plus 310 crossings at the edges of the strip. A detector one third of the way around produced the same 1,000 matches plus 494 edge crossings. Changing the observation setting moved the extra crossings in a predictable way.
+
+At the source, combining five rescaled copies of the signal cleared the edges in two scans. The [proof draft](studies/echo/PROOF.md) classifies the smallest finite real filter that cancels both background terms, preserves reflection symmetry and adds no zeros on the closed strip. Relax symmetry and three scales suffice. **This result concerns the measurement.** The underlying connection to zeta follows from a classical transform. Priority for the precise classification remains open.
+
+The main obstacle for hardware is resolution. One filter zero lay about 0.000057 beyond the edge. Optimizing for a narrow band can place one even closer just outside that band. In a separate finite-ring test, improving the coupling law at 8,192 cells increased matches within 0.01 from 100 to 797. On two selected exterior crossings around height 480, checking two different mixtures rejected all 858 false entries produced by 0.01% gain error across the trials. The two neighboring reference crossings passed every time. Near 6,028, ideal exterior crossings from both mixtures are closer than our tolerance of 0.001. The next test needs a tolerance that adapts to frequency and calibration error.
+
+[Try the single sensor](echo.html) · [Read the experiment and its controls](studies/echo/README.md) · [Explore a moving sensor](studies/echo/moving/README.md)
+
 ## Update · Can one ring supply all eight sets of tones?
 
 [Interactive ring](ring.html) · [Methods and reproduction](studies/ring/README.md) · [Paired noise trials](studies/ring/repeat.csv)

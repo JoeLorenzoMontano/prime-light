@@ -1,0 +1,12 @@
+Design check before running the scan
+
+Use the complete complex ring record, without adding a reflected half.
+The horizontal coordinate of zeros is free. The detector measures the field only.
+Start with a single detector at pi. Subtract its value at 4 times the original time.
+Test a second geometry separately at 2pi/3 with a 9-fold delay and time rate 1.37.
+Expect these two scans to give the same 1,000 interior positions at heights
+between 10 and 1420 within 1e-5. The edge families should have spacings
+2pi/log(2) and 2pi/log(3). Expect the weight that best restores time reversal
+to be 0.5 in both clean cases. Test a changed delay and angle as controls.
+These identities guided the choice of the two settings. There is no claim
+of independent discovery of the critical line or of an external preregistration.

@@ -112,6 +112,7 @@ def main():
     print(run('studies/nulls', 'verify.py').strip())
     print(run('studies/lattice', 'verify.py').strip())
     print(run('studies/ring', 'verify.py').strip())
+    print(run('studies/echo', 'verify.py').strip())
     print('All checks passed')
 
 
