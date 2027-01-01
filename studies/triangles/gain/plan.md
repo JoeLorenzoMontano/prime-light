@@ -1,0 +1,5 @@
+Calibration comparison for the half-shift ring
+
+Every odd input 78,001 through 999,999 is evaluated. Compute one and two linear passes through each real diagonal stage before the fourth-power operation. Match the two-pass detector against a raw readout, an exact-DC normalized single observation, a minimax-scaled single observation and a fixed pair with multipliers 2 and −1. Use centered threshold n+1+sqrt(n)/2. Compare the minimax two-pass result to its exact uniform error bound and test the repeatability assumption by reversing the gain errors on the second traversal. No label enters the construction of the measurements. All outputs are synthetic Fourier coefficients computed with double precision. Correct labels and divisor sums will be obtained separately by a sieve.
+
+The per-mode tolerance is 0.0075. Test both common signs, alternating signs, independent uniform errors using seed 1420, a linear slope in triangular frequency, a cosine ripple of period 17 modes, and a fixed random sign pattern using seed 35.

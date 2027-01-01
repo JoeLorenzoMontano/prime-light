@@ -1,0 +1,64 @@
+# Four triangular waves • December 31, 2026
+
+[Open the interactive page](../../triangles.html) · [Phase pattern and proof](PERIODIC.md) · [Geometry and proof](GEOMETRY.md) · [Lean scope](lean/README.md) · [Study plan](PLAN.md)
+
+**What changed?** Instead of requiring zeta zeros or earlier prime indicators, we start with the frequencies $0,1,3,6,10,\ldots$ of an idealized ring with quadratic dispersion and an antiperiodic boundary. Multiplying four complex fields and taking a Fourier coefficient counts representations by four triangular numbers. [Legendre's identity](https://campus.lakeforest.edu/trevino/triangular2.pdf#page=2) identifies the count with the sum of the positive divisors of the corresponding odd integer. For 13 there are 14 combinations. For 15 there are 24.
+
+This classical identity explains why a perfectly centered system works. Our questions concern how much arithmetic information survives when probes move or waves accumulate errors. This route does not imply a physical interpretation of the Riemann zeros, a proof of RH, a shortcut to the next prime or a computational speedup.
+
+## Three separate experiments
+
+### 1. How far can the probes move?
+
+We computed all 500,000 odd inputs from 3 through 1,000,001, including 78,497 primes. All layouts have the same root mean square displacement and use the same spherical attenuation correction. At scaled displacement 3.50 we saw the following.
+
+| Probe layout | Composites called prime | Primes missed | Wrong sums after rounding | Maximum absolute sum error |
+|---|---:|---:|---:|---:|
+| Together | 124 | 4,817 | 422,676 | 5,977.688 |
+| Balanced | 0 | 0 | 113,323 | 42.278 |
+| Two layouts, weighted 8 to 5 | 0 | 0 | 0 | 0.045893 |
+
+The two-layout result uses two field products. At 3.70 all sums still rounded correctly. At 3.80 there were 95 incorrect rounded sums. At 3.83 there were 2,397. The same two-layout method retained all prime decisions at these settings. A single balanced layout made 153 wrong decisions at 3.83. With zero displacement all layouts were already exact in the mathematical model.
+
+[The geometry argument](GEOMETRY.md) guarantees the two-layout **prime decisions** through displacement 3.70 in exact arithmetic. It explains how to cancel errors through degree 11 and why degree 12 cannot be matched in every direction by two such layouts. [A companion theorem](geometry384/README.md) classifies the degree-11 pairs and gives an optimal 384-point example under the two-orbit restriction. Points are symmetry copies in four coordinates, distinct from physical probes.
+
+[Initial simulation](run.py) · [Initial data](results.csv) · [Two-layout study](design.py) · [Follow-up data](follow.csv)
+
+### 2. Which phase errors do the most damage?
+
+This experiment uses the **centered magnitude** with the cutoff $m+1$ and unit gains. It does not include probe displacement. At $997^2=994{,}009$, an error of 0.830° on each mode is harmless with the three- and 27-mode patterns we tested. The 81-mode pattern lowers the magnitude to 994,004.647, below the 994,010 cutoff.
+
+* [Range certificate](RANGE.md) and [matrix method](BRACKET.md) show that every odd input from 3 through one million is safe through 0.82640° per mode. A specific vector of signs causes failure by 0.82720°. The bracket width is under 0.1% of the lower bound. This is a worst-case guarantee in the specified model.
+* [Three-mode calculation](PHASE.md) explains the fourth-root scaling of the phase tolerance and a four-dimensional reflection behind the tuple counts.
+* [Period-81 result](PERIODIC.md) identifies an extremal phase pattern among fixed, reflection-symmetric periods that are powers of three, in the limit along larger prime squares. The proof uses [Xiong's four-square equidistribution theorem](https://doi.org/10.3390/sym18122115) and an exact [81 by 81 matrix check](residue_certificate.py). On all 135 additional prime squares with roots between 1,000 and 2,000, the 81-mode pattern reached failure sooner than the other two. [Data](periodic.csv)
+
+### 3. Can repeated passes correct loss?
+
+In a [separate real-gain model](gain/README.md), repeating a fixed linear loss of up to 0.75% and combining the two observations cut 19,750 wrong decisions to zero on 461,000 odd inputs. Reversing the gain errors in the second traversal gave 31,177 mistakes. Repeatability matters. This guarantee assumes a diagonal stage with no phase errors or mode mixing. We have not proved a joint noise budget for all three experiments.
+
+## Reproduction
+
+Use Python 3.12, NumPy and SciPy from the repository requirements. The full companion geometry check also uses SymPy 1.14.0. Use Node for the interactive numerical checks and Lean 4.19.0 for arithmetic. From this directory run
+
+```sh
+python -B verify.py
+python -B verify.py --full
+node check_site.js
+lean -DwarningAsError=true lean/DivisorSignal.lean
+```
+
+The quick run checks the exact moment identities and interpolation bounds, rational matrix certificate, small ordered sums and early phase identities. The full run regenerates both million-scale sweeps in memory, compares every row with the archived results, checks the 384-point proof calculations, reproduces the gain experiment and verifies the phase inequalities and larger square tests. The numerical search for a Gram factor can vary by platform. The decisive inequalities use integers. The [Lean file](lean/DivisorSignal.lean) formalizes the divisor-sum implications only. The identity, analytic estimates and numerical algorithms remain outside Lean.
+
+## What was actually measured?
+
+The spectrum uses $T_0$ through $T_{999}=499{,}500$. The next triangular number exceeds the largest requested bin. A 2,097,152-point time grid exceeds the product degree 1,998,000. The implementation exploits conjugate symmetry of transforms of real modal coefficients. It multiplies complex field samples coherently before taking the inverse transform. A separate divisor sieve and a primality sieve supply the evaluation labels. At the center the largest numerical error in a requested coefficient was about $1.05\times 10^{-9}$. The web page obtains the live coefficient independently by pairing complementary sums of two modes. The large result table replays stored data.
+
+Above the earlier wave cutoff 78,000 there are 461,001 odd inputs, including 70,836 primes. For the optional link to [the earlier 23-reading experiment](../groups/COUNTERS.md), we passed the balanced predictions at displacement 2 through the 13 integer weights on the 16 classes coprime to 60. From each block's 23 totals modulo 17 we recovered all 35 bits. The final blocks overlap to cover the tails. All 7,040 blocks matched, spanning 245,867 distinct positions. That step repackages an already decoded signal.
+
+These are exploratory, deterministic simulations. The original displacement comparison was planned before its sweep. The two-layout method and residue-pattern models were developed after inspecting earlier results. See [the plan and amendments](PLAN.md). The tests on larger prime squares use a deliberately narrow population, and the mathematical arguments remain open to independent review.
+
+## Relation to existing work
+
+Both four-triangular-number counting and wave-based prime sieves predate this study. [Simple wave-optical superpositions as prime number sieves](https://arxiv.org/abs/1812.04203) is a useful comparison. The [two-orbit note](geometry384/README.md) describes related work on spherical integration. Our candidate contributions are the specific extremal and robustness arguments in this model. No claim of historical priority is made.
+
+The next open question is whether non-power-of-three periods, nonperiodic distortions or periods growing with the number can lower the limiting phase threshold. A separate practical question is whether a measured ring can maintain the required phase and gain stability while reading complex fields.

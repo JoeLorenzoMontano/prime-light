@@ -1,0 +1,107 @@
+.experiment{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);column-gap:2%;padding:52px 0 42px;align-items:center}
+.opening{align-self:end}
+.opening p{font-size:1.1rem;max-width:43ch;color:#c5d0e6}
+h1{font-size:clamp(3.75rem,6.7vw,6.1rem);line-height:.98;margin:20px 0 22px}
+.panel{align-self:start;padding-top:24px}
+#pick,.choose,.shortcuts,.edges,.verdict,.replay,.under{display:flex;gap:10px;align-items:center}
+#pick{justify-content:space-between}
+#pick label,.panel .railLabel{font-size:.93rem;color:#cbd5e7;letter-spacing:.01em}
+#candidate{min-width:0;flex:1;width:30%;font:1.06rem var(--mono);padding:11px 14px;background:#080f20;border:1px solid #384763;border-radius:12px;margin-left:10px}
+.shortcuts{margin:11px 0 22px;gap:7px;justify-content:flex-end}
+.shortcuts button,.flat{background:none;border:1px solid var(--rule);padding:5px 13px;font:500 .83rem/1.4 var(--mono);color:var(--mute)}
+.flat{color:var(--teal);border:0;padding:5px 0;white-space:nowrap}
+.flat:hover{background:none;text-decoration:underline}
+.edges{font: .74rem var(--mono);color:#9eafc9;justify-content:space-between;margin:-4px 0 23px}
+.choose{gap:7px}
+.choose button{flex:auto;padding:12px 5px}
+.verdict,.replay{justify-content:space-between;gap:22px;margin-top:17px}
+.verdict{min-height:50px;align-items:baseline}
+.verdict p{color:var(--teal);font-size:.94rem}
+.verdict p.bad{color:var(--gold)}
+.scope{grid-column:2;grid-row:1/3;min-width:0}
+.glass{position:relative;width:100%;aspect-ratio:1;background:radial-gradient(circle,#091224 20%,#0f193256 42%,#77aaff0d 52%,transparent 69%)}
+#wheel{width:100%;height:100%;display:block}
+.face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font:clamp(.7rem,1.05vw,.95rem) var(--mono);color:#bdcce3}
+.face strong{font:clamp(2.25rem,4.2vw,4.3rem)/1.12 var(--serif);letter-spacing:-.055em;margin:9px 0 21px}
+.face small{font:inherit;font-size:.9em}
+.face b{font:500 1.45em/1.65 var(--mono);color:var(--ink);letter-spacing:-.045em}
+.under{justify-content:center;gap:20px;color:#b7c4dc;font-size:.86rem;line-height:1.38}
+.highlight,.walk{display:grid;grid-template-columns:repeat(4,1fr);background:#111b2daa;border:1px solid var(--rule);border-radius:18px}
+.highlight>div,.walk>div{padding:24px 26px}
+.highlight>div+div,.walk>div+div{border-left:1px solid var(--rule)}
+.highlight span{display:block;color:var(--mute);font-size:.88rem}
+.highlight b{font:500 clamp(1.3rem,2vw,1.9rem)/1.65 var(--mono);letter-spacing:-.055em}
+.highlight>div:last-child b,.walk small{color:var(--teal)}
+.info{margin:20px auto 65px;border:0;background:none;padding:0}
+.info p{max-width:90ch}
+.walk{grid-template-columns:repeat(3,1fr)}
+.walk small{font:600 .83rem var(--mono)}
+.triangles,.formula{height:112px;display:flex;align-items:center;font:2rem var(--serif);color:var(--lilac)}
+.triangles svg{width:min(100%,270px)}
+table{border-collapse:collapse;margin:28px 0;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:16px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:550;text-align:left}
+thead th{color:var(--mute);font-size:.88rem}
+thead th+th{text-align:right}
+td{font:1.12rem var(--mono)}
+td div{height:4px;background:#223048;border-radius:8px;margin-top:7px}
+td i{display:block;background:currentColor;height:100%;border-radius:inherit}
+tbody tr:nth-child(1){color:var(--gold)}
+tbody tr:nth-child(2){color:var(--lilac)}
+tbody tr:nth-child(3){color:var(--teal)}
+.replay p{color:var(--ink)}
+@media(max-width:980px){
+.experiment{grid-template-columns:minmax(0,47fr) minmax(0,53fr);padding-top:32px}
+.walk>div,.highlight>div{padding:18px}
+.under{font-size:.77rem}
+}
+@media(max-width:800px){
+.experiment{display:flex;flex-direction:column;align-items:stretch;padding:28px 0}
+.opening,.panel{align-self:stretch}
+.opening p{font-size:1rem}
+h1{font-size:clamp(2.5rem,9vw,3.95rem);margin:15px 0}
+h1 br{display:none}
+h1 em{margin-left:0}
+.scope{width:100%;max-width:470px;align-self:center}
+.glass{width:min(100%,420px);margin:0 auto}
+.face{font-size:clamp(.65rem,2.75vw,.82rem)}
+.face strong{font-size:clamp(2rem,8.3vw,3rem);margin:6px 0 10px}
+.panel{padding-top:20px}
+.under{gap:12px;justify-content:space-between}
+.highlight{grid-template-columns:repeat(2,1fr)}
+.highlight>div:nth-child(odd){border-left:0}
+.highlight>div:nth-child(n+3){border-top:1px solid var(--rule)}
+.highlight span{font-size:.78rem}
+.highlight>div{padding:16px 12px}
+.info{margin-bottom:36px}
+.walk{grid-template-columns:1fr}
+.walk>div+div{border-left:none;border-top:1px solid var(--rule)}
+.formula,.triangles{height:80px}
+th,td{font-size:clamp(.73rem,2.45vw,.96rem);padding:12px 3px;line-height:1.4}
+thead th{font-size:.74rem}
+#evidence table{margin:18px 0}
+.replay{align-items:start;flex-direction:column}
+.choose button{font-size:.85rem}
+}
+@media(max-width:385px){
+.shortcuts button{padding:5px 9px}
+#candidate{padding:9px 6px;margin:0}
+#pick .primary{padding:10px 13px}
+.face{font-size:.59rem}
+.face strong{font-size:1.85rem}
+.choose button{font-size:.79rem}
+th,td,thead th{font-size:.68rem}
+}
+.phasebox{display:grid;grid-template-columns:1.28fr 1fr;gap:6%;align-items:center;background:#111b2daa;border:1px solid var(--rule);border-radius:18px;padding:32px}
+.phasecontrols .railLabel{margin-top:22px}
+#phaseTiles{display:grid;grid-template-columns:repeat(27,1fr);margin:16px 0;gap:6px}
+#phaseTiles i{display:block;aspect-ratio:1;border-radius:50%;background:currentColor;box-shadow:0 0 8px color-mix(in srgb,currentColor 30%,transparent)}
+.plus{color:var(--teal)}
+.minus{color:var(--lilac)}
+.phasecontrols .edges{margin-bottom:0}
+.phaseRead{font-family:var(--mono);display:flex;align-items:start;flex-direction:column}
+.phaseRead small{color:var(--mute);font-size:.88rem}
+.phaseRead b{font:normal clamp(2rem,3.8vw,3.7rem)/1.35 var(--serif);margin:6px 0 12px}
+.phaseRead strong{font-weight:500}
+.phaseRead p{font:1rem/1.5 system-ui,sans-serif;margin-top:6px}
+@media(max-width:800px){.phasebox{grid-template-columns:100%;gap:24px;padding:20px}.phasecontrols button{font-size:.78rem}#phaseTiles{gap:4px}}

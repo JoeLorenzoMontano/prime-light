@@ -4,6 +4,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
+**[Can four waves spot a prime?](triangles.html)** · A simulated ring starts with triangular frequencies and uses a classical counting identity to produce a divisor signal. Move the probes or change the phase pattern. [500,000 odd inputs](studies/triangles/README.md) · [The 81-mode pattern](studies/triangles/PERIODIC.md) · [Probe geometry](studies/triangles/GEOMETRY.md) · [Lean arithmetic](studies/triangles/lean/README.md).
+
 **[The last reading](index.html)** · The new homepage lets you play through the 24,007 example, browse 5,020 runs of six evenly spaced primes, compare two counters and push a simulated reading to its first tie. The original [wave mixer](mixer.html) and earlier experiments remain available.
 
 **[What makes two patterns indistinguishable?](studies/groups/PERIODS.md)** · An argument using periodic sequences classifies every ambiguity at the lengths of interest. For the 13 weights and 35 slots, keeping the remainder of each total on division by 17 suffices. Division by 18 can fail. [Sharp counter limits](studies/groups/COUNTERS.md) · [Lean 4 checks and scope](studies/groups/lean/README.md) · [Billion-start scan](studies/sixes/README.md).

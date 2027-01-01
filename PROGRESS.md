@@ -6,6 +6,16 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Update · A four-wave ring and a repeating phase error
+
+[Try the ring](triangles.html) · [Read the full report](studies/triangles/README.md) · [Check the proof and certificate](studies/triangles/PERIODIC.md)
+
+The ring generates triangular frequencies without prime labels or a zero table. A classical identity gives the sum of divisors at the center. Combining two displaced four-probe layouts in an 8 to 5 ratio recovered all 500,000 divisor sums after rounding at scaled displacement 3.50. At 3.80 it missed 95 sums while retaining every prime decision.
+
+The more interesting result concerns the centered ring. A repeating 81-mode phase disturbance hid each of 135 larger prime squares sooner than the three- and 27-mode comparisons. We derived a sharp limiting bound within the family of reflection-symmetric patterns whose fixed period is a power of three. The proof uses an exact matrix check. Separate [phase bounds](studies/triangles/RANGE.md) place the first possible error through one million between 0.82640° and 0.82720° per mode, without assuming periodicity.
+
+These results concern detector sensitivity. The [Lean proof](studies/triangles/lean/README.md) covers what the exact divisor sum tells us. The phase and geometry arguments are written mathematical proofs with computational checks and have yet to receive independent external review. Historical priority is open.
+
 ## Update · Six equally spaced primes, and what a counter can forget
 
 [Play the experiment](index.html) · [Inspect the formal checks](studies/groups/lean/README.md) · [See the scan](studies/sixes/README.md) · [Test the noisy fit](studies/reach/README.md)

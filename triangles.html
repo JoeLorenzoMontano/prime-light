@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e19">
+<title>Prime Light • The four-wave test</title>
+<meta name="description" content="Try a simulated ring that counts ways to build a number from four triangular waves. Move the probes and watch a prime square fool the detector.">
+<link rel="stylesheet" href="patterns.css">
+<link rel="stylesheet" href="triangles.css">
+</head>
+<body>
+<header class="bar wrap">
+<a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
+<nav><a href="#demo">Try a number</a><a href="#math">How it works</a><a href="#phase">Phase error</a><a href="#evidence">Results</a></nav>
+<a class="outline" href="index.html#labs">All labs ↗</a>
+</header>
+<main>
+<section id="demo" class="wrap experiment">
+<div class="opening">
+<div class="kicker"><i></i> Ring simulation</div>
+<h1>Can waves<br> <em>spot a prime?</em></h1>
+<p>Start with 997 squared. It fools four probes sitting together. Spread them out and watch the answer change.</p>
+</div>
+<div class="scope">
+<div class="glass">
+<canvas width="1120" height="1120" id="wheel" aria-hidden="true"></canvas>
+<div class="face" aria-live="polite"><span id="trial"></span><strong id="call"></strong><small>Estimated divisor sum</small><b id="reading"></b></div>
+</div>
+<div class="under"><span id="probeInfo"></span><button class="flat" id="motion">Pause waves</button></div>
+</div>
+<div class="panel">
+<form id="pick">
+<label for="candidate">Odd number</label>
+<input id="candidate" type="number" min="3" step="2" max="1000001" value="994009" required inputmode="numeric">
+<button class="primary">Test ↗</button>
+</form>
+<div class="shortcuts"><button data-n="13">13</button><button data-n="15">15</button><button data-n="994009">997²</button><button data-n="999983">999,983</button></div>
+<div class="railLabel"><label for="level">Probe displacement</label><output id="radius" for="level"></output></div>
+<input id="level" type="range" min="0" max="3.83" value="3.5" step=".01">
+<div class="edges"><span>At center</span><span>Near signal loss</span></div>
+<div class="choose" role="group" aria-label="Probe layout"><button data-method="0">Together</button><button data-method="1">Balanced</button><button data-method="2">Two layouts</button></div>
+<div class="verdict"><p id="assessment" aria-live="polite"></p><button class="flat" id="reset">Reset</button></div>
+</div>
+</section>
+<div class="wrap highlight">
+<div><span>Prime baseline</span><b id="base"></b></div>
+<div><span>Decision threshold</span><b id="cut"></b></div>
+<div><span>Actual divisor sum</span><b id="true"></b></div>
+<div><span>Excess above baseline</span><b id="excess"></b></div>
+</div>
+<details class="wrap info"><summary>What am I moving?</summary>
+<p>Each probe reads the wave at a position along the same ring. The slider changes their overall distance from the source. All three choices keep the same root mean square distance. The dots show the relative locations with angles magnified. The ribbons illustrate interference. The number inside is computed live.</p>
+<p>The slider shows a scaled distance R at the largest input, 1,000,001. The root mean square angle in radians is R divided by twice the square root of 1,000,001. At smaller numbers the same physical offset distorts the reading less. Test any odd number from 3 to 1,000,001. Two is the only even prime.</p>
+<p>“Balanced” uses four different offsets chosen to cancel the leading errors. “Two layouts” combines the results of two other four-probe configurations with weights 8/13 and 5/13. Their dots occupy separate tracks so you can see both.</p>
+</details>
+<section id="math" class="wrap ruled">
+<div class="kicker">The counting trick</div>
+<div class="lead"><h2>Why four waves<span>?</span></h2><p>Use a ring where the wave changes sign after one lap and its energy follows a quadratic rule. Its scaled frequencies follow a simple sequence. Combining four copies counts ways to add four numbers.</p></div>
+<div class="walk">
+<div><small>01 &nbsp; Build the tones</small><div class="triangles" aria-label="One, three, six and ten dots in triangular arrangements"><svg viewBox="0 0 270 66" fill="currentColor" aria-hidden="true"><defs><g id="one"><circle cx="0" cy="0" r="4"/></g><g id="three"><use href="#one"/><use href="#one" x="-8" y="14"/><use href="#one" x="8" y="14"/></g><g id="six"><use href="#three"/><use href="#one" x="-16" y="28"/><use href="#one" y="28"/><use href="#one" x="16" y="28"/></g></defs><use href="#one" x="15" y="54"/><use href="#three" x="65" y="40"/><use href="#six" x="130" y="26"/><g transform="translate(212 12)"><use href="#six"/><use href="#one" x="-24" y="42"/><use href="#one" x="-8" y="42"/><use href="#one" x="8" y="42"/><use href="#one" x="24" y="42"/></g></svg></div>
+<p>Start at zero and add 1, then 2, then 3. The tones are 0, 1, 3, 6, 10 and so on. No list of primes or Riemann zeros goes into the wave.</p></div>
+<div><small>02 &nbsp; Count combinations</small><div class="formula">6 + 0 + 0 + 0</div><p>For 13, the target is (13 − 1) / 2 = 6. We can use a 6, two 3s, or a 3 and three 1s. Counting their different orders gives 4 + 6 + 4 = 14.</p></div>
+<div><small>03 &nbsp; Read the result</small><div class="formula">14 = 13 + 1</div><p>A classical identity says this count equals the sum of all positive divisors. For a prime only 1 and the number itself contribute. A composite always adds at least its square root in extra weight.</p></div>
+</div>
+<p class="note">Your wave uses target <strong id="freq"></strong>. Away from the center the four fields contribute unequal weights. We correct for the average attenuation and call a number prime when the result falls below the baseline plus half the square root of the number. The exact sum is computed separately to check the answer.</p>
+</section>
+<section id="phase" class="wrap ruled">
+<div class="kicker">Phase experiment · 997²</div>
+<div class="lead"><h2>Less than<br> one degree<span>.</span></h2><p>Put the probes back at the center. Now let some tones run a little ahead and the rest a little behind. At the same angle, changing which tones lead can hide the extra weight of 997 squared.</p></div>
+<div class="phasebox">
+<div class="phasecontrols">
+<div class="choose" role="group" aria-label="Phase pattern"><button data-cycle="3">3 modes</button><button data-cycle="27">27 modes</button><button data-cycle="81">81 modes</button></div>
+<div class="railLabel"><label for="phaseAngle">Error per tone</label><output id="angleText" for="phaseAngle"></output></div>
+<input id="phaseAngle" type="range" min="0" max="1" value=".83" step=".001">
+<div id="phaseTiles" aria-hidden="true"></div>
+<div class="edges"><span>First 81 modes</span><span class="plus">Ahead +</span><span class="minus">Behind −</span></div>
+</div>
+<div class="phaseRead" aria-live="polite"><small>Signal magnitude</small><b id="strength"></b><strong id="phaseResult"></strong><p id="delta"></p></div>
+</div>
+<p class="note">At 0.830°, switch between 3, 27 and 81 modes. This separate test uses just the magnitude of the centered signal. At or below 994,010 the detector reports a prime. The true answer is always composite.</p>
+<details><summary>What makes 81 special?</summary><p>On every one of the 135 larger prime squares we tested, the 81-mode pattern hid the square with less phase error than either shorter pattern. The mathematics goes further. For very large prime squares, no longer fixed period that is a power of three improves the limiting result under our symmetry assumption. Other periods remain an open question for this project.</p><p>Each rule repeats within one test and can depend on the number being tested. The dots show the first 81 signs. All 997 modes contribute to the reading. <a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/PERIODIC.md">Read the argument and exact check</a>.</p></details>
+</section>
+<section id="evidence" class="wrap ruled">
+<div class="kicker">500,000 odd numbers · 3 to 1,000,001</div>
+<div class="lead"><h2>Where detail<br> disappears<span>.</span></h2><p>Try 3.80. With two layouts, every prime decision is still right, even though 95 sums round incorrectly. Getting a yes or no takes less precision than getting the entire integer back.</p></div>
+<div class="railLabel"><label for="sweep">Displacement in the full simulation</label><select id="sweep"><option value="2">2.00</option><option value="2.5">2.50</option><option value="3">3.00</option><option value="3.5" selected>3.50</option><option value="3.7">3.70</option><option value="3.8">3.80</option><option value="3.83">3.83</option></select></div>
+<table>
+<thead><tr><th>Probe layout</th><th>Wrong prime decisions</th><th>Wrong rounded sums</th><th>Largest sum error</th></tr></thead>
+<tbody>
+<tr><th>Together</th><td id="dec0"></td><td><span id="sum0"></span><div><i id="fill0"></i></div></td><td id="peak0"></td></tr>
+<tr><th>Balanced</th><td id="dec1"></td><td><span id="sum1"></span><div><i id="fill1"></i></div></td><td id="peak1"></td></tr>
+<tr><th>Two layouts</th><td id="dec2"></td><td><span id="sum2"></span><div><i id="fill2"></i></div></td><td id="peak2"></td></tr>
+</tbody></table>
+<div class="replay"><p id="finding" aria-live="polite"></p><button class="primary" id="try">Try this setting ↑</button></div>
+<p class="note">The table replays saved tests with a fixed grid of 1,000 modes. The live demo above counts matching pairs of tones directly. Both use the same model. At 3.83 the average signal is almost zero near the top of the range, so tiny errors get amplified.</p>
+</section>
+<section class="wrap ruled">
+<div class="kicker">Evidence and limits</div><div class="lead"><h2>What’s proven<span>?</span></h2><p>The ring uses a known counting identity. These experiments test which probe positions preserve it. We have yet to build a prototype, demonstrate a speed advantage or find a law predicting the next prime.</p></div>
+<div class="refs">
+<a href="https://github.com/JoeLorenzoMontano/prime-light/blob/main/studies/triangles/GEOMETRY.md"><small>Mathematical argument</small><h3>Why 8 to 5?</h3><p>Two layouts cancel directional errors through degree 11. The bound guarantees the prime decisions through displacement 3.70 in the ideal model.</p></a>
+<a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/lean"><small>Lean 4</small><h3>The exact sum</h3><p>Check the prime and prime-square rules. The formal proof starts with the divisor sum and leaves the wave physics separate.</p></a>
+<a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles"><small>Reproduce the runs</small><h3>When the signal drifts</h3><p>Inspect the source and data, including separate tests of repeated gain errors and phase shifts that can fool the detector.</p></a>
+</div>
+<p class="note">Looking for the connection to zeta zeros? The <a href="mixer.html">original wave mixer</a> starts with measured zero heights. This experiment takes a different route to prime information, through sums of triangular numbers.</p>
+</section>
+</main>
+<footer class="wrap"><a href="index.html">← Prime Light</a><a href="https://github.com/JoeLorenzoMontano/prime-light">Source on GitHub ↗</a></footer>
+<script src="triangles.js"></script>
+</body></html>
