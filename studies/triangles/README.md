@@ -2,6 +2,8 @@
 
 [Open the interactive page](../../triangles.html) · [Phase pattern and proof](PERIODIC.md) · [Geometry and proof](GEOMETRY.md) · [Lean scope](lean/README.md) · [Study plan](PLAN.md)
 
+**[First-hit distances](first-hit/README.md)** · Ten-prime witnesses for all 10,996 eligible scales through 250,000, plus a separate test of the conjectured distribution.
+
 **[Choosing a step first](bridge/README.md)** · Two complete fivefold stretches work for all 2,556 eligible prime scales through 50,000. [Interactive test](../../primepaths.html#scales) · [Lean verification](lean/RevisedTen.lean) · [How the geometry affects the argument](bridge/TYPICAL.md).
 
 **What changed?** Instead of requiring zeta zeros or earlier prime indicators, we start with the frequencies $0,1,3,6,10,\ldots$ of an idealized ring with quadratic dispersion and an antiperiodic boundary. Multiplying four complex fields and taking a Fourier coefficient counts representations by four triangular numbers. [Legendre's identity](https://campus.lakeforest.edu/trevino/triangular2.pdf#page=2) identifies the count with the sum of the positive divisors of the corresponding odd integer. For 13 there are 14 combinations. For 15 there are 24.

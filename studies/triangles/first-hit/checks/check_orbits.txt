@@ -1,0 +1,21 @@
+Recursion matched explicit enumeration: 63 cases of 4096 assignments
+Local density factors verified for 60 unit steps
+h = 903992601675487 radii (48, 4800, 537600) small factors excluded through 19
+Probability per eligible position = 1/6
+depths 0 1 inner/extension counts 3 2 log ratio 6.42689658053e-05, two terms 6.43004115226e-05 minus 3.30763433758e-08, residual 1.631e-09
+depths 0 2 inner/extension counts 2 2 log ratio 3.30508225987e-08, two terms 3.30763433758e-08 minus 2.55218698888e-11, residual 1.093e-15
+depths 1 2 inner/extension counts 9585 238 log ratio 0.000158513344332, two terms 0.000158518375629 minus 3.03710251676e-09, residual -1.994e-09
+Three-depth log residual 0
+Probability per eligible position = 1/12
+depths 0 1 inner/extension counts 3 2 log ratio 1.00466202299e-06, two terms 1.00469393004e-06 minus 3.2301116578e-11, residual 3.941e-13
+depths 0 2 inner/extension counts 2 2 log ratio 3.22995588477e-11, two terms 3.2301116578e-11 minus 1.55773131645e-15, residual 1.043e-21
+depths 1 2 inner/extension counts 9585 238 log ratio 1.54802885647e-07, two terms 1.548031012e-07 minus 1.85370026658e-13, residual -3.018e-14
+Three-depth log residual 0
+Probability per eligible position = 1/24
+depths 0 1 inner/extension counts 3 2 log ratio 1.56983112088e-08, two terms 1.56983426569e-08 minus 3.15440591582e-14, residual 9.593e-17
+depths 0 2 inner/extension counts 2 2 log ratio 3.15439640818e-14, two terms 3.15440591582e-14 minus 9.50763742952e-20, residual 9.95e-28
+depths 1 2 inner/extension counts 9585 238 log ratio 1.51174891742e-10, two terms 1.51174903516e-10 minus 1.13140885411e-17, residual -4.594e-19
+Three-depth log residual 0
+Sign rule: 1056 cases, 50 positive, 93 negative, 913 zero
+Direct counts of noncolliding split residues: 117 cases
+Verified association intervals by directed integer products through 1000000

@@ -1,0 +1,10 @@
+L1 OK
+L3 OK
+L2 OK
+L0 OK
+L4 OK
+L5 OK
+
+real	1m41.569s
+user	6m47.273s
+sys	0m6.007s

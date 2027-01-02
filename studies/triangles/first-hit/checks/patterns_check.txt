@@ -1,0 +1,8 @@
+Pair first radius 4 confirmed by trial division for scale 1051459 [3153649, 3155137]
+Part IV coefficient equations through degree 40 force every homogeneous mixed term to vanish in the zero-error case.
+Local counts agree for 108 combinations of prime modulus and depth.
+At the integrated forecasts for the four ten-reading bands: 1505 / 3008
+Limiting prediction at 0.5 times the median: 15.910358%
+Limiting prediction at 1 times the median: 50.000000%
+Limiting prediction at 1.5 times the median: 78.977590%
+Limiting prediction at 2 times the median: 93.750000%

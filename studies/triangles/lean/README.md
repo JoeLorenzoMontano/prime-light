@@ -1,5 +1,11 @@
 # Divisor sums and the gap between factors
 
+## Ten prime readings through 250,000
+
+[RevisedTen.lean](RevisedTen.lean) proves the existence of a start within 390,866 for the first 2,556 eligible prime scales. [Extension.lean](Extension.lean) gives the bound 520,184 for the next 8,440 scales through 250,000. Each result concerns a common start giving ten distinct prime readings, all above 7 and different from the scale. The first-hit distribution and the minimality of individual reported radii remain outside these statements.
+
+From this directory, run `JOBS=4 bash check_extension.sh` with Lean and leanc 4.19.0 on Linux. This builds the batch files and both theorems in a temporary directory. The checks use native evaluation through Lean.ofReduceBool. See [archived run outputs](records/) and the [independent numerical replay](../first-hit/README.md#replay).
+
 [DivisorSignal.lean](DivisorSignal.lean) checks what can be read from the exact sum σ(n) of the positive divisors of a natural number n ≥ 2. It defines σ by adding each divisor once from 1 through n. A prime is an integer n ≥ 2 whose only positive divisors are 1 and n.
 
 Removing the two end terms leaves **g = σ(n) − (n + 1)**. For example, the divisors of 15 are 1, 3, 5 and 15. The two middle terms give g = 8, so g² = 64 = 4 × 15 + 4.

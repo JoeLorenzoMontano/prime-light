@@ -1,0 +1,6 @@
+("extended scales and radius bound", 8440, 520184)
+'PrimeLight.Extension.extended_bound' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+
+real	0m9.066s
+user	0m8.454s
+sys	0m0.399s

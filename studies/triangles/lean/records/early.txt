@@ -1,0 +1,10 @@
+E1 OK
+E0 OK
+E2 OK
+E3 OK
+E5 OK
+E4 OK
+
+real	3m16.737s
+user	4m55.642s
+sys	0m3.932s

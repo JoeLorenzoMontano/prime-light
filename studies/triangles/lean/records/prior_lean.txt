@@ -1,0 +1,6 @@
+'PrimeLight.Revised.corrected_bound' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+
+real	3m35.731s
+user	3m9.067s
+sys	0m1.815s
+PASS corrected_bound

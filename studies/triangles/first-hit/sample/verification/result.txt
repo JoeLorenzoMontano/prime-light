@@ -1,0 +1,14 @@
+j k checked censored small_norm_retests small_norm_hits
+10 2 1024 0 0 0
+10 6 1024 200 6116 0
+10 10 8 2 2118 0
+16 2 1024 0 0 0
+16 6 1024 181 0 0
+16 10 8 2 695 0
+22 2 640 4 0 0
+22 6 640 118 0 0
+22 10 8 2 2 0
+28 2 320 9 0 0
+28 6 320 55 0 0
+28 10 8 2 0 0
+PASS. All 6048 first-hit radii or exclusion decisions agree. Exclusion check only.

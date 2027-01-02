@@ -1,0 +1,6 @@
+j k checked censored small_norm_retests small_norm_hits
+10 10 513 513 155017 0
+16 10 513 513 23737 0
+22 10 321 321 31 0
+28 10 161 161 0 0
+PASS. All 1508 first-hit radii or exclusion decisions agree. Exclusion check only.

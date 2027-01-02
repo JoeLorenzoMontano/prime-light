@@ -6,6 +6,12 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## How far to the first ten-prime pattern?
+
+The [finite check and first-hit study](studies/triangles/first-hit/README.md) separate two questions. A witness exists within radius 520,184 at all 10,996 eligible prime scales through 250,000. Lean verified that finite result with native evaluation. Predicting the typical first radius as the scales grow remains open.
+
+The [corrected screen](studies/triangles/bridge/fives/FILTER.md) lowered 1,235 earlier radii. In a separate four-band test of 3,008 scales, 1,505 had a ten-prime hit at the size-adjusted median cutoffs. Only 536 did so at the leading asymptotic cutoffs. A [second test](studies/triangles/first-hit/validation/PLAN.md) fixes the sample, predictions and scoring rules before the scan.
+
 ## Review · When does a step force a composite or a repeated prime?
 
 At the smallest eligible scale, 7, two centered stretches by five produce ten distinct primes from $(1340,100)$ with $(c,d)=(2,1)$. This case completes the first 611 eligible primes through 10,000. A sevenfold stretch at this same scale always fails because it forces a multiple of 7. [Lean covers the obstruction](studies/triangles/lean/Obstruction.lean) and [the original 611 successes](studies/triangles/lean/AllTen.lean).

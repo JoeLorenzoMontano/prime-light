@@ -1,0 +1,9 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+("rows, distinct scales", 73, 73)
+'PrimeLight.Fourteen.input_check' depends on axioms: [propext, Lean.ofReduceBool]
+'PrimeLight.Fourteen.certified_rows' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+
+real	2m14.913s
+user	1m48.337s
+sys	0m1.047s
+PASS: Lean verified input_check and certified_rows for every listed witness.

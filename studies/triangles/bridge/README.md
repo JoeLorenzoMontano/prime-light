@@ -1,5 +1,7 @@
 # Choose the step first
 
+[Later finite result and first-radius experiments](../first-hit/README.md) · The bound through 250,000 extends the earlier boxes discussed below.
+
 [Explore the lights](../../../primepaths.html#scales) · [610 revised starts](minima.txt) · [1,945 additional starts](fives/revised/fresh.txt) · [First-success search](MINIMUM.md) · [Lean theorem](../lean/RevisedTen.lean) · [Earlier 18-prime examples](../paths/README.md)
 
 Can a step chosen in advance support a complete prime pattern? **Two centered fivefold stretches work for all 2,556 eligible prime scales through 50,000.** Lean 4.19.0 checked a start within coordinate radius 390,866 at each scale. The first 611 scales include 7 and the original 610 primes from 13 through 10,000. The 1,945 additional scales above 10,000 all worked within radius 367,997.
