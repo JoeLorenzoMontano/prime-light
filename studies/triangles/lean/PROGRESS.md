@@ -30,6 +30,12 @@ The [sign experiment](../first-hit/halves/README.md) has its own [witness build]
 bash ../first-hit/windows/lean.sh
 ~~~
 
+[Successive](Successive.lean) verifies an error bound for one round of shuffling columns on a given list. It uses the row and column flag totals and the earlier [pair inequality](Probe.lean). The [same build](../first-hit/successive/lean.sh) separately verifies 2,048 distinct eligible prime scales and lower bounds of 1,790 complete rows, 1,564 ordered pairs and 1,186 covered scales at radius 150,000. See the [record](../first-hit/successive/lean.txt) and [limits of the result](../first-hit/successive/README.md#4-what-the-arguments-cover). Run from this directory with Lean 4.19.0 and leanc.
+
+~~~bash
+JOBS=4 bash ../first-hit/successive/lean.sh
+~~~
+
 ## Reproduce the build
 
 Run from this directory on Linux with Lean and leanc 4.19.0 on the path. The scripts use the standard library and a temporary build directory. The second command includes the first set of proofs and all ten-reading witness batches.

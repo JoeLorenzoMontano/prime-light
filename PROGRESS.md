@@ -6,6 +6,10 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## What changed when the tests ran in order?
+
+A [forecast on 2,048 new scales](studies/triangles/first-hit/successive/README.md) predicted 59.21% coverage from the earlier sample and each new scale's four-prime starting count. The search found 57.91%. A [new draft](studies/triangles/first-hit/notes/fine.md) reconstructs the endpoint asymptotically from position rates measured along the actual surviving lists. The distribution of those rates is unknown. In a separate replay stopping one interval early, simply checking for surviving rows made fewer coverage mistakes than the product of rates.
+
 ## Can we predict joint success after four positions are prime?
 
 A [new estimate for review](studies/triangles/first-hit/notes/windows.md) keeps four through nine actual primes in a row and compares separate divisor tests on the remaining positions, averaging over the choice of test. [Lean checked a finite part](studies/triangles/lean/WindowGram.lean). The frequency of the starting rows and the effect of imposing every test in sequence remain open.

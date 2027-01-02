@@ -1,0 +1,8 @@
+trained_completion_probability 0.042574558817
+scales initial four_prime half_way complete 2048 354300 43321 10475 1790
+coverage_observed_expected 1186 1212.662434
+coverage_pct_observed_expected 57.910156 59.212033
+observed_minus_forecast_pp -1.301877
+paired_se_pp_conditional_on_training 1.066262
+hits_observed_expected 1790 1844.372463
+ordered_pairs 1564
