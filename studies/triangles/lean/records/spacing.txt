@@ -1,0 +1,5 @@
+'PrimeLight.ToneSpacing.adjacent' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.balanced' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.stretch' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.residue' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.example_hit' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]

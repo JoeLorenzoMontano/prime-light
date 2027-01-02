@@ -1,0 +1,4 @@
+w 1/8 D 1/99 lower 89/99 partitions checked 5604
+w 1/6 D 557/5832 lower 131/2916 partitions checked 5604
+w 1/4 D 1/19 lower 9/19 partitions checked 5604
+w 27/100 D 1211/12800 lower 69/1280 partitions checked 5604

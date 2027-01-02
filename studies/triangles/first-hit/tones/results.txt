@@ -1,0 +1,8 @@
+scales mixed wins losses ties 2048 1769 893 876 0
+win_rate Wilson_low Wilson_high one_sided_p 0.504804975 0.481520986 0.528068140 0.351824893
+stage hits ordered_pairs
+initial 11958 70266
+prior_rates 4644.40008 10546.27419
+finite 4577.53805 10274.67973
+observed 4629 10340
+covered 1835

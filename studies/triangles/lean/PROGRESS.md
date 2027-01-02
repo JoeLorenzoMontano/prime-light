@@ -2,6 +2,8 @@
 
 **January 1, 2027.** Lean verifies a finite existence theorem, a rule for checking candidates in order, and a conditional bound on the fraction of searches with no hits. The [proposed distribution of first radii](../first-hit/README.md#definition-and-conjecture) remains open.
 
+The [additional wave comparison](../first-hit/tones/README.md) has a [separate build](../first-hit/tones/check_lean.sh) and [run record](../first-hit/tones/lean.txt). [ToneSpacing](ToneSpacing.lean) checks the consequences of the coordinate formula and the example at 13. [Mirror](Mirror.lean) checks cancellation for the raw readings. The wave formulas and analytic estimates are separate.
+
 ## Reproduce the build
 
 Run from this directory on Linux with Lean and leanc 4.19.0 on the path. The scripts use the standard library and a temporary build directory. The second command includes the first set of proofs and all ten-reading witness batches.

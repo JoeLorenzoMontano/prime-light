@@ -23,6 +23,10 @@ A [test fixed before searching](genuine/README.md) found 4,715 hits across 2,048
 
 The [mean and pair calculation](notes/hazards.md) asks how often a single reading fails when we sample one surviving row or a pair of survivors. A [draft proof](notes/early.md) estimates the first screening intervals. Later intervals with all earlier tests enforced are open. A [bound for early ranks](notes/prefix.md) uses the [single-prime comparison](notes/projections.md) to control how soon one or two genuine hits can occur. These arguments give no positive limiting frequency of ten-prime hits.
 
+## Do the original waves identify genuine hits?
+
+The [signed triangular counts](tones/spacing.md) form arithmetic progressions on each successful stage, with step magnitude $12d$ and alternating direction. On a separate sample of 2,048 prime scales the [fixed Riemann score](tones/README.md) won 893 of 1,769 comparisons, consistent with chance. Previously measured failure rates predicted 4,644 hits from the new screened totals. The search found 4,629. [Lean checked](tones/lean.txt) the witness lower bounds and the coordinate algebra. A [draft estimate](notes/logmass.md) gives partial information about large prime factors simultaneously in all ten readings.
+
 ## What would close the gap?
 
 A proof needs to control **how often** a box contains a genuine hit as the scale increases. One [finite error bound](notes/empty.md) uses an upper bound on the number of pairs of hits and lower bounds on the number of hits contributed by searches above each count threshold. The first threshold already requires a lower bound on the average number of hits. These arithmetic estimates remain open.

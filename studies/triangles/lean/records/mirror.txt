@@ -1,0 +1,2 @@
+'PrimeLight.Mirror.mirror' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Mirror.ten_sum' depends on axioms: [propext, Quot.sound]

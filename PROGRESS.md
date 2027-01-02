@@ -6,6 +6,10 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## What survived from the original frequencies?
+
+The [signed counts from triangular waves](studies/triangles/first-hit/tones/spacing.md) change in equal steps on each successful stage. At scale 13 the step is 24 and reverses after each stretch. The prime gaps themselves vary. A [separate test of 1,000 Riemann tones](studies/triangles/first-hit/tones/README.md) picked the genuine row in 50.48% of comparisons, consistent with chance. Lean verified the spacing arithmetic and at least 4,629 hits across 2,048 further scales.
+
 ## How far to the first ten-prime pattern?
 
 The [finite check and first-hit study](studies/triangles/first-hit/README.md) separate two questions. A witness exists within radius 520,184 at all 10,996 eligible prime scales through 250,000. Lean verified that finite result with native evaluation. Predicting the typical first radius as the scales grow remains open.

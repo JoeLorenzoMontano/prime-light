@@ -1,0 +1,37 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'PrimeLight.Eighteen.prime_of_check' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Eighteen.first_witness' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Eighteen.second_witness' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Eighteen.second_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.AllTen.every_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.AllTen.every_prime_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Mirror.mirror' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Mirror.ten_sum' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.adjacent' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.balanced' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.stretch' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.residue' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ToneSpacing.example_hit' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Genuine.valid_of_check' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Genuine.monotone' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Genuine.of_checks' depends on axioms: [propext, Quot.sound]
+Genuine OK
+GenuinePart5 OK
+GenuinePart2 OK
+GenuinePart0 OK
+GenuinePart1 OK
+GenuinePart3 OK
+GenuinePart4 OK
+GenuinePart10 OK
+GenuinePart9 OK
+GenuinePart6 OK
+GenuinePart11 OK
+GenuinePart7 OK
+GenuinePart8 OK
+GenuinePart13 OK
+GenuinePart12 OK
+GenuinePart14 OK
+GenuinePart15 OK
+'PrimeLight.GenuineData.result' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+GenuineReport OK
+Scales, hits, ordered pairs, covered 2048 4629 10340 1835
