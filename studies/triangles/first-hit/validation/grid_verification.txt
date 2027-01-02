@@ -1,0 +1,3 @@
+continuous mean absolute error 40.5180
+parity3 mean absolute error 13.0219
+local mean absolute error 13.1211

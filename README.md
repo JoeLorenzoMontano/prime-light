@@ -4,7 +4,9 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
-**[How far to the first prime pattern?](studies/triangles/first-hit/README.md)** · Lean verified ten distinct primes at a common starting point for each of the 10,996 eligible scales through 250,000. The typical distance remains conjectural. [Proof records](studies/triangles/lean/README.md) · [Predictions for 2,304 fresh scales](studies/triangles/first-hit/validation/PLAN.md).
+**[How far to the first prime pattern?](studies/triangles/first-hit/README.md)** · Lean verified ten distinct primes at a common starting point for each of the 10,996 eligible scales through 250,000. The typical distance remains conjectural. [Proof records](studies/triangles/lean/README.md) · [Test plan](studies/triangles/first-hit/validation/PLAN.md).
+
+**[Explore the first-hit chart](studies/triangles/first-hit/validation/README.md)** · A forecast aimed at 50% reached ten primes on 1,136 of 2,304 new scales (49.31%). A separate two-prime study on 4,096 scales tested a correction for small grids. [Reproduce the searches](studies/triangles/first-hit/validation/README.md#reproduce).
 
 **[Choose the scale first](primepaths.html#scales)** · All 2,556 eligible prime multipliers through 50,000 have starts giving ten distinct primes in two centered fivefold stretches. The [corrected search](studies/triangles/bridge/MINIMUM.md) reaches every scale by coordinate radius 390,866. [Why the type of stretch matters](studies/triangles/bridge/REVIEW.md). [Results](studies/triangles/bridge/README.md) · [Lean verification](studies/triangles/lean/RevisedTen.lean) · [Almost every scale](studies/triangles/bridge/TYPICAL.md).
 
@@ -51,6 +53,8 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 For the experiment in this chart, we set wave speed proportional to height. The extension uses an outlet at height 13. [Inspect all 30 predictions](studies/shape-search/open_search/results/extension.csv).
 
 ## Explore in a browser
+
+For the interactive first-hit comparison, open [primepaths.html](primepaths.html#first-hit) in the extracted project and choose **First hits**. Use the buttons for two, six or ten primes and select a scale group.
 
 [Download the repository](https://github.com/JoeLorenzoMontano/prime-light/archive/refs/heads/main.zip) and extract it, or clone it. From the project directory, start a local server.
 

@@ -48,13 +48,18 @@ Here $S=2^j$. The [adjustment](model.md) accounts for how the sizes of the teste
 
 ## Replication
 
-The [second test plan](validation/PLAN.md) specifies 2,304 different prime scales and [forecasts](validation/predictions.csv) up to double the integrated median. It also tests the number of successful starts and pairs at a scale.
+We committed the [plan and forecasts](https://github.com/JoeLorenzoMontano/prime-light/commit/1b90c7940c387050b6d9d6ed2ff30fb698321413) before searching **2,304 new scales**. The integrated forecast expected 1,151.99 ten-prime hits at the median cutoffs. We observed **1,136 (49.31%)**, within one reference standard deviation. The leading and central formulas reached 472 and 795 at their own cutoffs. Doubling the integrated median left 307 scales without a hit, compared with about 285 expected by the finite model. The limiting curve alone would suggest 144.
+
+The continuous model consistently underestimated two-prime coverage in small boxes. A [follow-up on 4,096 separate scales](validation/README.md#small-grids) found that counting the points allowed by parity and divisibility by three reduced mean absolute error by 67.9%. This improvement concerns two primes only.
+
+[Results, limitations and replay instructions](validation/README.md) · [Original plan](validation/PLAN.md) · [Ten-prime chart](validation/coverage.svg) · [Run the interactive chart](../../../README.md#explore-in-a-browser)
 
 ## Mathematical drafts
 
 1. [Large-box argument](notes/result.md) and [local uniformity](notes/uniform.md). The proposed bound for almost all eligible scales is $h^{3/8+\epsilon}$ for every fixed positive $\epsilon$. Even if valid, this still greatly exceeds the conjectured radius. The new two-dimensional uniformity step especially needs scrutiny.
 2. [Dilations](notes/coeff.md), [higher degrees](notes/peel.md), [high frequencies](notes/high.md), [Möbius](notes/mobius.md), [zero density](notes/density.md) and [low frequencies](notes/twists.md) supply Parts III–VIII.
 3. [Almost primes](notes/switch.md) works at the desired order of radius with a weaker test. All ten readings may be composite. [Growing depth](notes/depth.md) bounds certain chains of overlapping tests.
+4. [A uniform bound for the 23-factor test](notes/void.md) gives a proposed two-sided approximation across radii for the weaker test in [BOUNDED_FACTORS](prior/BOUNDED_FACTORS.md). The numerical inequalities have a [rational certificate](checks/check_void.py). The underlying sieve proof is a draft.
 
 Background documents in [prior](prior/) retain their original notation and section numbering. For context, compare [Kowalski on conditional Poisson statistics](https://arxiv.org/abs/0805.4682) and [Kai on linear patterns in number fields](https://arxiv.org/abs/2306.16983). Neither is being cited as a proof of this first-hit conjecture. There is no claimed implication for the Riemann hypothesis.
 
@@ -67,10 +72,12 @@ python3 -B finite/check.py
 python3 -B finite/verify14.py
 python3 -B checks/check_patterns.py
 python3 -B checks/check_switch.py
+python3 -B checks/check_void.py
 python3 -B checks/check_orbits.py
 (cd sample && sha256sum -c fixed.sha256 && python3 -B analyze.py)
 (cd sample/verification && sha256sum -c inputs.sha256 && bash run.sh && bash middle.sh)
-(cd validation && sha256sum -c frozen.sha256)
+bash validation/replay.sh quick
+bash validation/replay.sh grid
 JOBS=4 bash ../lean/check_extension.sh
 ~~~
 

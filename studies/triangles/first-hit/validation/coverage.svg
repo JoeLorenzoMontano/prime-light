@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="465" viewBox="0 0 800 465" role="img" aria-labelledby="title desc">
+<title id="title">Ten primes on 2,304 fresh scales</title>
+<desc id="desc">The observed fraction tracks the adjusted forecast at four radii. At twice the predicted median, coverage remains below the proposed limiting curve.</desc>
+<rect width="800" height="465" rx="15" fill="#0b1322"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34" y="44" fill="#f9fafc" text-anchor="start" font-size="26" font-weight="700">Ten primes on 2,304 fresh scales</text>
+<circle cx="44" cy="83" r="5.5" fill="#65f0db" stroke="#0b1322" stroke-width="1.4"/>
+<text x="61" y="89" fill="#65f0db" text-anchor="start" font-size="17" font-weight="400">Observed</text>
+<path d="M198 72l11 11 -11 11 -11 -11Z" stroke="#ffbd80" stroke-width="2.5" fill="none"/>
+<text x="219" y="89" fill="#ffbd80" text-anchor="start" font-size="17" font-weight="400">Size-adjusted forecast</text>
+<path d="M454 83h39" stroke="#bcabff" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="503" y="89" fill="#bcabff" text-anchor="start" font-size="17" font-weight="400">Proposed limit</text>
+<path d="M76 385.0H747" stroke="#35445a"/>
+<text x="65" y="390.0" fill="#c4d1e3" text-anchor="end" font-size="15" font-weight="400">0%</text>
+<text x="76.0" y="410" fill="#c4d1e3" text-anchor="middle" font-size="16" font-weight="400">0×</text>
+<path d="M76 321.5H747" stroke="#35445a"/>
+<text x="65" y="326.5" fill="#c4d1e3" text-anchor="end" font-size="15" font-weight="400">25%</text>
+<text x="237.0" y="410" fill="#c4d1e3" text-anchor="middle" font-size="16" font-weight="400">0.5×</text>
+<path d="M76 258.0H747" stroke="#35445a"/>
+<text x="65" y="263.0" fill="#c4d1e3" text-anchor="end" font-size="15" font-weight="400">50%</text>
+<text x="398.0" y="410" fill="#c4d1e3" text-anchor="middle" font-size="16" font-weight="400">1×</text>
+<path d="M76 194.5H747" stroke="#35445a"/>
+<text x="65" y="199.5" fill="#c4d1e3" text-anchor="end" font-size="15" font-weight="400">75%</text>
+<text x="559.0" y="410" fill="#c4d1e3" text-anchor="middle" font-size="16" font-weight="400">1.5×</text>
+<path d="M76 131.0H747" stroke="#35445a"/>
+<text x="65" y="136.0" fill="#c4d1e3" text-anchor="end" font-size="15" font-weight="400">100%</text>
+<text x="720.0" y="410" fill="#c4d1e3" text-anchor="middle" font-size="16" font-weight="400">2×</text>
+<polyline fill="none" stroke="#bcabff" stroke-width="2.7" stroke-dasharray="7 5" points="76.00,385.00 79.22,384.98 82.44,384.93 85.66,384.84 88.88,384.72 92.10,384.56 95.32,384.37 98.54,384.14 101.76,383.88 104.98,383.58 108.20,383.25 111.42,382.88 114.64,382.48 117.86,382.04 121.08,381.57 124.30,381.07 127.52,380.53 130.74,379.96 133.96,379.36 137.18,378.72 140.40,378.05 143.62,377.35 146.84,376.62 150.06,375.86 153.28,375.06 156.50,374.23 159.72,373.37 162.94,372.48 166.16,371.57 169.38,370.62 172.60,369.64 175.82,368.63 179.04,367.60 182.26,366.53 185.48,365.44 188.70,364.32 191.92,363.18 195.14,362.01 198.36,360.81 201.58,359.58 204.80,358.34 208.02,357.06 211.24,355.77 214.46,354.45 217.68,353.10 220.90,351.74 224.12,350.35 227.34,348.94 230.56,347.51 233.78,346.06 237.00,344.59 240.22,343.10 243.44,341.59 246.66,340.06 249.88,338.52 253.10,336.95 256.32,335.38 259.54,333.78 262.76,332.17 265.98,330.55 269.20,328.91 272.42,327.25 275.64,325.59 278.86,323.91 282.08,322.22 285.30,320.52 288.52,318.80 291.74,317.08 294.96,315.35 298.18,313.61 301.40,311.85 304.62,310.10 307.84,308.33 311.06,306.56 314.28,304.78 317.50,302.99 320.72,301.20 323.94,299.40 327.16,297.60 330.38,295.80 333.60,294.00 336.82,292.19 340.04,290.38 343.26,288.56 346.48,286.75 349.70,284.94 352.92,283.12 356.14,281.31 359.36,279.50 362.58,277.69 365.80,275.88 369.02,274.07 372.24,272.27 375.46,270.47 378.68,268.67 381.90,266.88 385.12,265.09 388.34,263.31 391.56,261.53 394.78,259.76 398.00,258.00 401.22,256.24 404.44,254.49 407.66,252.75 410.88,251.02 414.10,249.29 417.32,247.57 420.54,245.86 423.76,244.17 426.98,242.48 430.20,240.80 433.42,239.13 436.64,237.47 439.86,235.82 443.08,234.18 446.30,232.56 449.52,230.95 452.74,229.35 455.96,227.76 459.18,226.18 462.40,224.62 465.62,223.07 468.84,221.53 472.06,220.00 475.28,218.49 478.50,217.00 481.72,215.51 484.94,214.04 488.16,212.59 491.38,211.15 494.60,209.72 497.82,208.31 501.04,206.91 504.26,205.53 507.48,204.17 510.70,202.81 513.92,201.48 517.14,200.16 520.36,198.85 523.58,197.56 526.80,196.29 530.02,195.03 533.24,193.78 536.46,192.55 539.68,191.34 542.90,190.15 546.12,188.96 549.34,187.80 552.56,186.65 555.78,185.52 559.00,184.40 562.22,183.29 565.44,182.21 568.66,181.14 571.88,180.08 575.10,179.04 578.32,178.02 581.54,177.01 584.76,176.01 587.98,175.04 591.20,174.07 594.42,173.12 597.64,172.19 600.86,171.27 604.08,170.37 607.30,169.48 610.52,168.61 613.74,167.75 616.96,166.91 620.18,166.08 623.40,165.27 626.62,164.47 629.84,163.68 633.06,162.91 636.28,162.15 639.50,161.40 642.72,160.67 645.94,159.96 649.16,159.25 652.38,158.56 655.60,157.88 658.82,157.22 662.04,156.57 665.26,155.93 668.48,155.30 671.70,154.69 674.92,154.09 678.14,153.50 681.36,152.92 684.58,152.36 687.80,151.80 691.02,151.26 694.24,150.73 697.46,150.21 700.68,149.70 703.90,149.20 707.12,148.72 710.34,148.24 713.56,147.78 716.78,147.32 720.00,146.88"/>
+<path d="M237.0 323.1832353385417l11 11 -11 11 -11 -11Z" stroke="#ffbd80" stroke-width="2.5" fill="none"/>
+<circle cx="237.0" cy="336.49305555555554" r="5.5" fill="#65f0db" stroke="#0b1322" stroke-width="1.4"/>
+<text x="237.0" y="372.49305555555554" fill="#65f0db" text-anchor="middle" font-size="17" font-weight="700">19.1%</text>
+<path d="M398.0 247.00060854166668l11 11 -11 11 -11 -11Z" stroke="#ffbd80" stroke-width="2.5" fill="none"/>
+<circle cx="398.0" cy="259.7638888888889" r="5.5" fill="#65f0db" stroke="#0b1322" stroke-width="1.4"/>
+<text x="398.0" y="295.7638888888889" fill="#65f0db" text-anchor="middle" font-size="17" font-weight="700">49.3%</text>
+<path d="M559.0 186.39826016493055l11 11 -11 11 -11 -11Z" stroke="#ffbd80" stroke-width="2.5" fill="none"/>
+<circle cx="559.0" cy="200.34288194444443" r="5.5" fill="#65f0db" stroke="#0b1322" stroke-width="1.4"/>
+<text x="559.0" y="236.34288194444443" fill="#65f0db" text-anchor="middle" font-size="17" font-weight="700">72.7%</text>
+<path d="M720.0 151.41132341145834l11 11 -11 11 -11 -11Z" stroke="#ffbd80" stroke-width="2.5" fill="none"/>
+<circle cx="720.0" cy="164.84461805555557" r="5.5" fill="#65f0db" stroke="#0b1322" stroke-width="1.4"/>
+<text x="720.0" y="200.84461805555557" fill="#65f0db" text-anchor="middle" font-size="17" font-weight="700">86.7%</text>
+<text x="399" y="446" fill="#c4d1e3" text-anchor="middle" font-size="17" font-weight="400">Search radius as a multiple of the predicted median</text>
+</g></svg>

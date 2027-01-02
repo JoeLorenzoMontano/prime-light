@@ -10,7 +10,9 @@ Everything here comes from mathematical models, numerical solvers and simulated 
 
 The [finite check and first-hit study](studies/triangles/first-hit/README.md) separate two questions. A witness exists within radius 520,184 at all 10,996 eligible prime scales through 250,000. Lean verified that finite result with native evaluation. Predicting the typical first radius as the scales grow remains open.
 
-The [corrected screen](studies/triangles/bridge/fives/FILTER.md) lowered 1,235 earlier radii. In a separate four-band test of 3,008 scales, 1,505 had a ten-prime hit at the size-adjusted median cutoffs. Only 536 did so at the leading asymptotic cutoffs. A [second test](studies/triangles/first-hit/validation/PLAN.md) fixes the sample, predictions and scoring rules before the scan.
+The [corrected screen](studies/triangles/bridge/fives/FILTER.md) lowered 1,235 earlier radii. In a separate four-band test of 3,008 scales, 1,505 had a ten-prime hit at the size-adjusted median cutoffs. Only 536 did so at the leading asymptotic cutoffs. A [second test](studies/triangles/first-hit/validation/README.md) with predictions committed in advance found 1,136 of 2,304 successes at the adjusted cutoffs, against 1,152 expected. At twice that distance 307 boxes still had no hit. The finite forecast predicted about 285 empty boxes and the limiting curve would give 144.
+
+The same approach underestimated the chance of finding two primes in very small boxes. Counting the exact grid points allowed by parity and divisibility by three cut mean absolute error by 67.9% on [4,096 further scales](studies/triangles/first-hit/validation/README.md#small-grids). The two-prime forecast still tends to be low. The next mathematical question is how simultaneous successes at distinct starting points affect the probability that a box remains empty. The [weaker test allowing up to 23 prime factors](studies/triangles/first-hit/notes/void.md) has a draft argument for this probability.
 
 ## Review · When does a step force a composite or a repeated prime?
 

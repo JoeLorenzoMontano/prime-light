@@ -12,11 +12,13 @@
 <script src="scales.js" defer></script>
 <script src="wider.js" defer></script>
 <script src="primepaths.js" defer></script>
+<script src="first-hit-data.js" defer></script>
+<script src="first-hit.js" defer></script>
 </head>
 <body>
 <header class="bar wrap">
 <a href="index.html" class="logo"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true" stroke-width="3.8" stroke-linecap="round"><path d="M3 14v5M11 7v18" stroke="#5de8e1"/><path d="M19 3v26M27 8v16" stroke="#a4a0ff"/><path d="M35 13v6" stroke="#ffa3bc"/></svg>Prime Light</a>
-<nav><a href="#example">The primes</a><a href="#scales">Pick a step</a><a href="#routes">Count routes</a><a href="#proof">The argument</a></nav>
+<nav><a href="#example">The primes</a><a href="#scales">Pick a step</a><a href="#first-hit">First hits</a><a href="#routes">Count routes</a><a href="#proof">The argument</a></nav>
 <a href="index.html#labs" class="outline">All labs</a>
 </header>
 <main class="wrap">
@@ -69,6 +71,35 @@
 <div id="quick" class="options"><button>Last to light</button><button>Small box</button><button>Surprise me</button></div>
 <div id="exampleValues" role="status"></div>
 <p class="dim">Tap a light or use the multiplier slider. Dark means no match inside the box. Above 3,360 we record the first success per multiplier. The coordinate limit measures where we looked, separate from step length.</p>
+</div>
+</section>
+<section id="first-hit" class="band split">
+<div>
+<div class="kicker"><i></i> A test on fresh scales</div>
+<h2>How far to the first hit?</h2>
+<p>Each starting point gives a row of numbers. We widen the search box until one point gives the required number of distinct primes. A larger box gives us more chances.</p>
+<p>For each group of scales, we predicted how far to look to succeed half the time. Choose the number of primes and compare the measured fraction with that forecast at four distances.</p>
+<p class="dim">The dotted curve is what we expect in the limit of very large scales. The finite forecast accounts for the actual sizes of the numbers in the box. Cutoffs are rounded down to whole grid steps.</p>
+<p><a href="https://github.com/JoeLorenzoMontano/prime-light/tree/main/studies/triangles/first-hit/validation">See the predictions and results</a></p>
+<p class="dim">Separate Lean checks guarantee at least one ten-prime hit within radius 520,184 for all 10,996 eligible scales through 250,000. The typical first distance remains conjectural.</p>
+</div>
+<div class="panel first-panel">
+<div class="line">
+<div class="options" id="hit-size" role="group" aria-label="Number of primes"><button aria-pressed="false" data-size="2">2</button><button aria-pressed="false" data-size="6">6</button><button aria-pressed="true" data-size="10">10</button><span>primes</span></div>
+<select aria-label="Prime scale group" id="hit-band">
+<option value="all">All 2,304 scales</option>
+<option value="12">Small · 768 scales</option><option value="18">Medium · 768 scales</option>
+<option value="23">Large · 512 scales</option><option value="26">Largest · 256 scales</option>
+</select>
+</div>
+<div class="hit-key"><span>● Observed</span><span>◇ Forecast</span><span>┄ Limiting curve</span></div>
+<svg id="hit-plot" viewBox="0 0 480 230" aria-hidden="true"></svg>
+<div class="hit-caption">Distance in multiples of the predicted median</div>
+<table aria-label="Coverage by radius" id="hit-summary">
+<thead><tr><th>Distance</th><th>Hits</th><th>Observed</th><th>Forecast</th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="dim" id="hit-explain" aria-live="polite"></p>
 </div>
 </section>
 <section id="routes" class="band split">

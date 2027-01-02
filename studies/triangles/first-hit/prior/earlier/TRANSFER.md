@@ -1,6 +1,6 @@
 # A first-radius law with a prime step and sifted readings
 
-This extends the congruence result in [RADIUS.md](RADIUS.md) to the **actual prime scales**. It keeps a weaker test on each reading. The strength of that test grows with the size of the scale. This is a proof draft for review. It uses Mitsui's theorem as stated in [W. Kai, Theorem 1.2.1, arXiv:2209.11816v3](https://arxiv.org/pdf/2209.11816v3#page=2). It does not rely on Hypothesis H of the radius note.
+This extends the congruence result in [RADIUS.md](../RADIUS.md) to the **actual prime scales**. It keeps a weaker test on each reading. The strength of that test grows with the size of the scale. This is a proof draft for review. It uses Mitsui's theorem as stated in [W. Kai, Theorem 1.2.1, arXiv:2209.11816v3](https://arxiv.org/pdf/2209.11816v3#page=2). It does not rely on Hypothesis H of the radius note.
 
 ### Statement
 

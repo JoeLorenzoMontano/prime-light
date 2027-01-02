@@ -1,0 +1,8 @@
+Verified both sides through order 13 and the upper side at order 14.
+Upper bound for discarded starts divided by the mean parameter 3.992494929830422e-05
+Upper maximum absolute error bound 0.0008954495968997565
+Through mean one 4.0000017918362184e-05
+Beyond mean 9.0 absolute error bound 0.0007713656051922293
+Lower maximum absolute error bound 0.0008843137392504016
+Through mean one 2.8049500493283353e-11
+Beyond mean 7.5 absolute error bound 0.0005530843701478336

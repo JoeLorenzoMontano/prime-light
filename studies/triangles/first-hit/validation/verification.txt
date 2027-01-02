@@ -1,0 +1,3 @@
+Checked 2304 scales, 6912 boxes, 17640 starts and 100572 prime readings, counting each depth separately.
+Direct residue enumeration matches every witness in 6912 boxes. Ten-prime audit stops at the primary cutoff.
+Primary: 1136/2304, forecast 1151.9945, reference SD 23.9619, residual -0.6675 reference SD. Flag = False.
