@@ -9,7 +9,6 @@ import numpy as np
 from sympy import isprime
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"paired"))
-from inputs import rates
 
 J, R, SIZE, SEED = 18, 215519, 1024, 20270101941
 
@@ -34,6 +33,7 @@ def jobs(rows):
 
 if __name__=='__main__':
     import hashlib
+    from inputs import rates
     rows=sample()
     if sys.argv[1:]==['jobs']:
         print(jobs(rows),end='')

@@ -1,0 +1,6 @@
+Scales 1024
+Occupied at 0.49 987
+Probes finding a composite 36
+99% upper bound on false first candidates 517
+99% lower bound on genuine first candidates 470
+99% lower bound as share of all scales 45.8984%
