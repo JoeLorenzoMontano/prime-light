@@ -1,0 +1,3 @@
+Weighted inclusion-exclusion bounds 42648
+First-ideal union probability 31057247/60466176
+Pairs of split-field sieve fractions 15

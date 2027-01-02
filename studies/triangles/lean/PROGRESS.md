@@ -24,6 +24,12 @@ The [script](check_progress.sh) enables warnings as errors. See the [full output
 
 This establishes **existence**. A formal proof of individual minimum radii would also have to exclude every earlier point. There is no assertion here about scales above 250,000.
 
+### A separate finite sample with many hits per scale
+
+For [2,048 preselected larger scales](../first-hit/genuine/README.md), [Genuine](Genuine.lean) and [GenuineReport](GenuineReport.lean) prove lower bounds of **4,715 genuine ten-prime starts, 10,922 ordered pairs and 1,839 covered scales** within radius 215,519. This is one sample in a larger shell. The certificate verifies each listed step and start, their distinctness and the totals. It does not show that the enumerator found every start. From this directory run `JOBS=6 bash check_genuine.sh` with Python 3 and Lean 4.19.0. The [driver](batch_genuine.py) builds 16 modules and the combined report. [Build record](records/genuine.txt).
+
+The [interval inequalities](Probe.lean) also pass Lean independently using `lean -DwarningAsError=true Probe.lean`. See [axiom list](records/probe.txt) and [the application](../first-hit/notes/hazards.md).
+
 ## 2. How checks of individual rows control errors
 
 Start with any finite list of grid points. For a first-radius search, order the entire box by increasing radius and break ties consistently. Discard inadmissible rows and rows that fail any specified proper-divisor test. Check up to $n$ remaining rows, always starting with the first one. If all ten numbers are prime, return that row. At the first failed reading remove every row sharing its center and repeat. Once the budget runs out, **return the first remaining row unchecked**, or report none if the list is empty.

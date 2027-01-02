@@ -1,0 +1,3 @@
+'PrimeLight.Probe.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.Probe.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.Probe.advance' depends on axioms: [propext, Classical.choice, Quot.sound]

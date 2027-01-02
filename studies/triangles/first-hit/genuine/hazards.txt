@@ -1,0 +1,16 @@
+steps 5
+order 1 initial 12146 actual 4715 estimate 4721.6853 bound 523.7340 hazard 0.9448341
+order 2 initial 72876 actual 10922 estimate 11000.7650 bound 5860.6567 hazard 0.9453973
+H2-H1 0.0005632 exact_log_ratio_change 0.0027392
+steps 25
+order 1 initial 12146 actual 4715 estimate 4710.3325 bound 108.5502 hazard 0.9472414
+order 2 initial 72876 actual 10922 estimate 10866.9402 bound 984.1863 hazard 0.9515171
+H2-H1 0.0042757 exact_log_ratio_change 0.0027392
+steps 50
+order 1 initial 12146 actual 4715 estimate 4719.4706 bound 58.5809 hazard 0.9453033
+order 2 initial 72876 actual 10922 estimate 10960.5021 bound 474.5461 hazard 0.9472306
+H2-H1 0.0019274 exact_log_ratio_change 0.0027392
+steps 250
+order 1 initial 12146 actual 4715 estimate 4717.4178 bound 14.6835 hazard 0.9457383
+order 2 initial 72876 actual 10922 estimate 10938.0113 bound 132.5979 hazard 0.9482577
+H2-H1 0.0025194 exact_log_ratio_change 0.0027392

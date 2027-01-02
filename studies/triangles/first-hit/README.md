@@ -17,6 +17,12 @@ The two checks use Lean 4.19.0 with native evaluation. The CSV records the searc
 
 The [combined theorem](../lean/Through250k.lean) now covers the entire range in one statement. Lean also checks an [error bound for the original ten-reading search](../lean/Original.lean) and a [conditional estimate of the empty fraction](../lean/Empty.lean). See [what is proved and how to rerun it](../lean/PROGRESS.md).
 
+## How often did genuine hits occur together?
+
+A [test fixed before searching](genuine/README.md) found 4,715 hits across 2,048 new prime scales, versus 4,573 expected from the finite model. There were 10,922 ordered pairs versus 10,257 expected. Nearly all the pair excess was accounted for by the extra hits in the planned decomposition. The joint test gave $p=0.07465$. [Lean verified lower bounds](../lean/GenuineReport.lean) on all three totals, including 1,839 scales with a hit. A separate prediction transferred failure rates from another group of scales and estimated 10.48% empty against 10.21% observed.
+
+The [mean and pair calculation](notes/hazards.md) asks how often a single reading fails when we sample one surviving row or a pair of survivors. A [draft proof](notes/early.md) estimates the first screening intervals. Later intervals with all earlier tests enforced are open. A [bound for early ranks](notes/prefix.md) uses the [single-prime comparison](notes/projections.md) to control how soon one or two genuine hits can occur. These arguments give no positive limiting frequency of ten-prime hits.
+
 ## What would close the gap?
 
 A proof needs to control **how often** a box contains a genuine hit as the scale increases. One [finite error bound](notes/empty.md) uses an upper bound on the number of pairs of hits and lower bounds on the number of hits contributed by searches above each count threshold. The first threshold already requires a lower bound on the average number of hits. These arithmetic estimates remain open.
