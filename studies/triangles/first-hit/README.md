@@ -68,6 +68,14 @@ The graph below uses the individual leading radius $\lfloor b_{10}(\log h)^5\rfl
 
 ![Observed and finite-model coverage at the scale-specific leading median](paired/coverage.svg)
 
+## Does isolation predict primality?
+
+On [1,024 further scales](isolation/README.md), the forecast gave 916.48 covered scales and 2,323.31 successful starts. We found **918 covered scales and 2,391 starts**. After rejecting small divisors through 997, 2,387 of those hits were the only remaining point at their norm. But 15,810,404 candidates were alone at their norm, about 6,624 for each isolated genuine hit.
+
+A follow-up checked divisors of each reading $n$ through $n^{0.4999}$. It found exactly the same 918 covered scales as the full prime test and still put three first hits too early. [All nine false starts and their factors](isolation/late_check.txt) are available for inspection.
+
+![Two ways the first radius can be wrong as the test approaches primality](isolation/errors.svg)
+
 ## Why counting successes can mislead
 
 A box can contain two ten-prime starts that share six of their readings. At scale 75,211 the starts $(448,0)$ and $(2240,0)$ do just that. The combined fourteen primes appear below.
@@ -93,6 +101,10 @@ A [translated-box argument](notes/shifted.md) gives a draft proof of positive co
 The [prime and semiprime tests](notes/parity.md) keep the original location and isolate sufficient lower estimates. We checked them on a restricted finite sample. A [separate integer argument](notes/recovery.md) recovered the exact count for each of 1,152 scales from per-scale summaries up to order seven at the stricter cutoff. Estimating those summaries for large scales remains open.
 
 A [fixed-start analysis](notes/origin.md) extends the draft result to smaller regions of placements and estimates the local factors even at the origin. Two new arguments keep the original box. The [radial calculation](notes/radial.md) counts positive changes of a divisor sum. The [equal-norm calculation](notes/norm.md) isolates genuine starts within groups using a much smaller initial divisor cutoff. Both leave the distribution of the later divisor tests open.
+
+The [isolation profile](notes/transition.md) gives a draft proof of a transition in the fraction of candidates alone at their norm. For a cutoff $y=\exp((\log R)^\alpha)$, the proposed dividing exponent is $(\log 2)/k$ at fixed depth with $k$ readings. A [counterexample to uniformity](notes/transition.md#6-why-averaging-over-the-prime-step-matters) explains the averaging over prime scales. No positive prime density follows from this result.
+
+The [endpoint bound](notes/endpoint.md) shows what would suffice for positive coverage in the original box. For each small fixed $\epsilon>0$, count starts whose readings $n$ have no divisor through $n^{1/2-\epsilon}$ other than one. A lower limiting mean of at least $c_t\sqrt{\epsilon}$ along a sequence of exponents approaching one half would suffice. Establishing that lower bound remains open. The [incidence argument](notes/incidence.md) gives an equivalent target using disjoint sets of prime labels.
 
 ## Mathematical drafts
 

@@ -1,0 +1,14 @@
+Checked job digest, all positive witnesses, all their norm groups and 12 independent rows.
+scales cutoff survivors single hits single_hits single_pct single_per_million shared_per_million
+64 19 1522362624 510328330 152 34 33.522127 0.066624 0.116597
+64 151 20513762 19937532 152 146 97.191008 7.322872 10.412509
+64 997 989201 987815 152 152 99.859887 153.874966 0.000000
+1024 151 328245485 319234782 2391 2307 97.254889 7.226656 9.322247
+1024 997 15832274 15810404 2391 2387 99.861864 150.976534 182.898948
+Retrospective single hits on all scales at 19, 151, 997: 758 2307 2387
+scales metric observed expected model_sd difference_in_sd
+1024 starts 2391 2323.312177 48.200749 1.404290
+1024 covered 918 916.475866 9.793170 0.155632
+Distinct reading primes among all hits: 23910 of 23910
+Distinct labels, one witness per covered scale: 10098 of 10098
+hits per scale, starting at zero: 106 223 269 212 120 59 27 7 1

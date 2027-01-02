@@ -2,6 +2,8 @@
 
 **Research draft.** Work with the original box at the origin and all ten genuine primes. Group the starts by $a^2+3b^2$ while keeping the original square for the radius. For almost every eligible scale, each genuine hit is alone in its group after testing prime divisors only up to $(\log h)^\epsilon$ for any fixed $\epsilon>0$. This is an isolation statement. The many isolated candidates which fail later must still be distinguished from primes.
 
+The [follow-up draft](transition.md) replaces the sufficient exponent from counting pairs by a transition for the fraction of isolated candidates. The [full candidate search](../isolation/README.md) measures how often isolated starts are genuine.
+
 ## 1. Statement
 
 Use the [ten-prime setup](../README.md#definition-and-conjecture). Write $L=2\log S$, $R=\lfloor TL^5\rfloor$ at fixed $T>0$ and take a uniform eligible prime step norm $h=c^2+3d^2$ in $(S^2,4S^2]$. Write $Y=\log y$, where $Y\to\infty$ and $y\le S$. In $B_R$ retain a start if it passes the size and distinctness tests, including exclusion of $h$, and no reading has a prime divisor at most $y$. For large $S$ every genuine start is retained because all ten readings are comparable to $S^2$.
