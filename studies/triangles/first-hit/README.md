@@ -31,6 +31,12 @@ The [signed triangular counts](tones/spacing.md) form arithmetic progressions on
 
 The [combined test](coordination/README.md) caught a composite that passed the earlier signed-count test even at coprime coordinates. It agreed with the direct search on all 57 hits across the 10,996 archived scales when capped at radius 512. A [mathematical argument](coordination/proof.md) shows why odd parity alone should recover every prime label in the conjectured box outside a vanishing fraction of scales. This leaves a precise correlation question for the grid counts. The [finite Lean check](../lean/ParityFinite.lean) covers grid norms through 10,000.
 
+## With four primes in place, what happens to the other six?
+
+A [new draft](notes/windows.md) keeps four to nine prime readings fixed and tests the remaining positions for factors in disjoint ranges. It bounds the average squared error over the choice of range on a theoretical count scale. This allows exceptional ranges and leaves open both the number of starting rows and what happens when we require all the tests in order.
+
+In a [replay of the 4,096-scale search](windows/README.md), 86,808 rows had four chosen readings prime. All six others were prime in 3,685 rows, compared with 3,714.48 expected by shuffling the six positions within each scale. This comparison is exploratory. [Lean checked a finite inequality](../lean/WindowGram.lean) used in the method.
+
 ## Do the two halves succeed on the same row?
 
 A [fresh search and planned test](halves/README.md) found 3,685 hits on 2,407 of 4,096 larger prime scales. Keeping five positions together on each side and randomly matching the two sides predicted 2,439 covered scales. The difference was −0.77 percentage points, with $p=0.2965$. [Two nine-prime rows](halves/example.svg) illustrate how opposite sides can succeed at different starts. Lean checked both examples and the new witness lower bounds.

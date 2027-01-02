@@ -1,0 +1,4 @@
+'PrimeLight.Isolation.generic_neighbor' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Isolation.rank_savings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.Isolation.diagonal_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.Isolation.abs_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

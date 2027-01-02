@@ -1,0 +1,13 @@
+common 0/1 selectors checked on four bits 65536
+adaptive selector squared sum vs even the full-mass bound 131072 65536
+odd parity projections of size seven uniform, all-pass count 0
+overlap checks 234
+scales rows complete 4096 711133 3685
+prefix eligible_rows flags proportional_flags energy_sum upper_sum
+4 86808 37217 37236.639019162 1.030272444 50.202351081
+5 51186 21861 21952.729751350 0.647329015 31.301525317
+6 30218 12947 12967.815883678 0.394363153 19.084649927
+7 17966 7802 7710.816459731 0.241084954 11.555433835
+8 10643 4656 4570.120927030 0.144358275 6.925486326
+9 6258 2677 2688.341121982 0.083508849 4.100162604
+exact scale and prefix inequalities 24576

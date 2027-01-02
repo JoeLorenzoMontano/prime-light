@@ -24,6 +24,12 @@ The [column experiment](../first-hit/columns/README.md) has a [separate build](.
 
 The [sign experiment](../first-hit/halves/README.md) has its own [witness build](../first-hit/halves/check_lean.sh) and [record](../first-hit/halves/lean.txt). This time 4,096 larger prime scales have at least 3,685 hits, 3,324 ordered pairs and 2,407 covered scales through radius 150,000. The [example build](../first-hit/halves/check_examples.sh) checks [two nine-prime rows](SignExample.lean), [the two-half algebra](HalfSwap.lean) and [the adjacent weight bounds](BlockBalance.lean). The two rows use native evaluation. The algebra assumes the displayed balance or ordering conditions. [TraceLimit](TraceLimit.lean) checks the exponent arithmetic in the [lower bound on the averaged trace](../first-hit/notes/trace_limit.md). These checks do not certify empty boxes, relative frequencies or asymptotic claims.
 
+[WindowGram](WindowGram.lean) verifies a finite bound on the sum of squared correlations for integer arrays with a shared selector. [Isolation](Isolation.lean) verifies exponent identities and the absolute sum for a single surviving term. The [first record](records/windowgram.txt) and [second record](records/isolation.txt) are checked by running the command below from this directory. The [new analytic estimates](../first-hit/notes/windows.md) and [empirical tables](../first-hit/windows/README.md) are outside these Lean statements.
+
+~~~bash
+bash ../first-hit/windows/lean.sh
+~~~
+
 ## Reproduce the build
 
 Run from this directory on Linux with Lean and leanc 4.19.0 on the path. The scripts use the standard library and a temporary build directory. The second command includes the first set of proofs and all ten-reading witness batches.

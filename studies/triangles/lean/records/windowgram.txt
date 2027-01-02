@@ -1,0 +1,2 @@
+'PrimeLight.WindowGram.symmetric_bound' depends on axioms: [propext, Quot.sound]
+'PrimeLight.WindowGram.energy' depends on axioms: [propext, Quot.sound]

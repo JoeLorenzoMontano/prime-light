@@ -1,0 +1,5 @@
+assignments 1260
+maximum matches and frequencies [(1, 1064), (2, 196)]
+new tests at rank zero, one external, one internal 28 20 14
+unmatched powers of L at ranks zero and one 8 4
+operator and integral exponents (2, 8, 0) (0, 0, 0)

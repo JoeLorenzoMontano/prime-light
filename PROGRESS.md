@@ -6,6 +6,12 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Can we predict joint success after four positions are prime?
+
+A [new estimate for review](studies/triangles/first-hit/notes/windows.md) keeps four through nine actual primes in a row and compares separate divisor tests on the remaining positions, averaging over the choice of test. [Lean checked a finite part](studies/triangles/lean/WindowGram.lean). The frequency of the starting rows and the effect of imposing every test in sequence remain open.
+
+The [replay](studies/triangles/first-hit/windows/README.md) found 86,808 rows with four specified prime readings in the previous 4,096-scale sample. Of those, 3,685 had all ten readings prime. Independently shuffling the remaining six columns within each scale predicted 3,714.48.
+
 ## Where do the two groups of five primes meet?
 
 A [test on 4,096 larger prime scales](studies/triangles/first-hit/halves/README.md) found 2,407 scales with a complete pattern. Matching two intact halves at random predicted about 2,439. Lean verified the new lower bounds and [two illustrative near misses](studies/triangles/first-hit/halves/example.svg). The [draft joint estimate](studies/triangles/first-hit/notes/joint.md) now handles two or three genuine prime positions when comparing divisor screens. The frequency of complete rows remains open.

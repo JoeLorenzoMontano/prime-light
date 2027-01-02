@@ -77,3 +77,5 @@ $$
 Substitute $R\asymp L^5$, $d_y=L^{-1+o(1)}$, $d_x=L^{-\alpha+o(1)}$ to prove (1).
 
 **Implication.** This estimate concerns the trace averaged *before* taking the $n$-th root. It does not preclude a smaller bound for the original signed average, or even for the average of the root. Removing diagonal terms from a trace without a replacement inequality would lose the operator bound. A successful extension needs to address that loss or avoid the repeated entries earlier.
+
+Two follow-up drafts study [taking the root first](isolated.md) and [stopping after two squarings](isolation.md). Both find obstructions for the upper weights. A [different comparison](windows.md) keeps the same rows and averages over separate divisor ranges instead.

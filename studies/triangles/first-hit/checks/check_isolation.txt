@@ -1,0 +1,1 @@
+rank-one systems 288288 max hard loss (7, (3, (-3, -5, -15), (0, 0, 1), 19)) alpha limit (Fraction(1, 4), (3, (-3, -5, -15), (0, 0, 1), 19, 7))
