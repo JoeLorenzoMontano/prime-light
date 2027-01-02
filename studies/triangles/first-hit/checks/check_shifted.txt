@@ -1,0 +1,10 @@
+one step 1 11 forms, 55 pairs of rank four
+one step 2 21 forms, 210 pairs of rank four
+one translation 1 11 forms, 55 pairs of rank four
+one translation 2 22 forms, 231 pairs of rank four
+p 2 one-copy fraction 1/2 averaged two-copy fraction 1/4
+p 3 one-copy fraction 2/3 averaged two-copy fraction 4/9
+p 5 one-copy fraction 23/25 averaged two-copy fraction 529/625
+p 7 one-copy fraction 1/49 averaged two-copy fraction 1/2401
+p 13 one-copy fraction 25/169 averaged two-copy fraction 625/28561
+p 19 one-copy fraction 81/361 averaged two-copy fraction 6561/130321

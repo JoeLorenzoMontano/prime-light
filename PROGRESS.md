@@ -12,7 +12,11 @@ The [finite check and first-hit study](studies/triangles/first-hit/README.md) se
 
 The [corrected screen](studies/triangles/bridge/fives/FILTER.md) lowered 1,235 earlier radii. In a separate four-band test of 3,008 scales, 1,505 had a ten-prime hit at the size-adjusted median cutoffs. Only 536 did so at the leading asymptotic cutoffs. A [second test](studies/triangles/first-hit/validation/README.md) with predictions committed in advance found 1,136 of 2,304 successes at the adjusted cutoffs, against 1,152 expected. At twice that distance 307 boxes still had no hit. The finite forecast predicted about 285 empty boxes and the limiting curve would give 144.
 
-The same approach underestimated the chance of finding two primes in very small boxes. Counting the exact grid points allowed by parity and divisibility by three cut mean absolute error by 67.9% on [4,096 further scales](studies/triangles/first-hit/validation/README.md#small-grids). The two-prime forecast still tends to be low.
+[Two more tests on 8,192 scales](studies/triangles/first-hit/density/README.md) found 1,009 hits on 2,048 scales at the adjusted median. At twice that radius the number of successful starts was 3.15% low. A follow-up on 6,144 other scales was 1.19% low at its fixed cutoffs. The original rate and a 3% reduction both fell inside that follow-up's two-deviation threshold.
+
+A [new proof draft](studies/triangles/first-hit/notes/shifted.md) gives a positive chance of a genuine hit at the predicted radius for typical translated boxes. The original location is still open. An [integer argument](studies/triangles/first-hit/notes/recovery.md) explains when seven moments plus the total determine the genuine count among patterns of primes and semiprimes. On a restricted sample this recovered all 1,152 counts exactly.
+
+The finite forecast underestimated the chance of finding two primes in very small boxes. Counting the exact grid points allowed by parity and divisibility by three cut mean absolute error by 67.9% on [4,096 further scales](studies/triangles/first-hit/validation/README.md#small-grids). The two-prime forecast still tends to be low.
 
 A [draft with a worked example](studies/triangles/first-hit/README.md#why-counting-successes-can-mislead) studies how shared primes affect those counts. Through scale 250,000, ten-prime successes at a start and at five times that start combine to give fourteen distinct primes. All 74 saved fourteen-prime examples passed the reverse check. This argument has no Lean certificate.
 

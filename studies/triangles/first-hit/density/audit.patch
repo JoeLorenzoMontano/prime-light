@@ -1,0 +1,12 @@
+--- audit.cpp
++++ audit.cpp
+@@ -135,3 +135,3 @@
+ void Pattern::check() {
+-    assert(j==12||j==18||j==23||j==26);
++    assert(j==13||j==17||j==20||j==24||j==27);
+     assert(h>1000000&&h<=(1LL<<58)&&h%7&&h%2&&h%3&&c>0&&d>0&&c<=536870912&&d<=310000000&&c*c+3*d*d==h);
+@@ -175,3 +175,3 @@
+     while(cin>>x.j>>x.h>>x.c>>x.d>>x.k>>x.cap)jobs.push_back(x);
+-    assert(cin.eof() && jobs.size()==6912);
++    assert(cin.eof() && jobs.size()==2048);
+     sort(jobs.begin(),jobs.end(),[](const Pattern& a,const Pattern& b){return a.cap>b.cap;});

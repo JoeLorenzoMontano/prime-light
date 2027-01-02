@@ -54,6 +54,12 @@ The continuous model consistently underestimated two-prime coverage in small box
 
 [Results, limitations and replay instructions](validation/README.md) · [Original plan](validation/PLAN.md) · [Ten-prime chart](validation/coverage.svg) · [Run the interactive chart](../../../README.md#explore-in-a-browser)
 
+## New tests on 8,192 more scales
+
+The [first stage and follow-up](density/README.md) compare the number of successful starts and the number of scales they cover. At the size-adjusted median, 1,009 of 2,048 scales had a hit (49.27%). The leading formula reached 425 (20.75%). At twice the adjusted median the total number of starts fell 3.15% below forecast, triggering the planned check. The shortfall on 6,144 additional scales was 1.19%. That test could not distinguish the original rate from a fixed 3% deficit.
+
+![Successful starts compared with the forecast in three samples](density/rate.svg)
+
 ## Why counting successes can mislead
 
 A box can contain two ten-prime starts that share six of their readings. At scale 75,211 the starts $(448,0)$ and $(2240,0)$ do just that. The combined fourteen primes appear below.
@@ -71,6 +77,12 @@ The broader [empty-box calculation](notes/correction.md) treats a weaker test th
 The [divisor calculation](notes/divisors.md) isolates a signed average that measures how a single divisibility test depends on the other tests in the box. At the conjectured limiting median, treating the tests for larger primes as independent would leave about 11% of boxes empty. The law predicts 50%. The missing estimate must account for about 39 percentage points. These are theoretical targets. The [arithmetic checks](checks/check_transfer.txt) verify the identities in a small model.
 
 [Why nine readings can miss the tenth](notes/nine.md) gives an example using artificial weights on prime values. It preserves averages involving up to nine distinct readings to high accuracy while giving every complete ten-prime pattern weight zero. This illustrates why a proof based only on those averages would be insufficient. The actual prime law remains open.
+
+## Progress on positive coverage
+
+A [translated-box argument](notes/shifted.md) gives a draft proof of positive coverage with genuine primes at the predicted radius for almost every placement drawn from a much wider region. This extra averaging leaves the original location unresolved.
+
+The [prime and semiprime tests](notes/parity.md) keep the original location and isolate sufficient lower estimates. We checked them on a restricted finite sample. A [separate integer argument](notes/recovery.md) recovered the exact count for each of 1,152 scales from per-scale summaries up to order seven at the stricter cutoff. Estimating those summaries for large scales remains open.
 
 ## Mathematical drafts
 
@@ -98,6 +110,10 @@ python3 -B checks/check_correction.py
 python3 -I -B checks/check_exceptions.py
 python3 -B checks/check_transfer.py
 python3 -B checks/check_nine.py
+python3 -I -B checks/check_parity.py | cmp checks/check_parity.txt -
+python3 -B checks/check_shifted.py | cmp checks/check_shifted.txt -
+python3 -B checks/occupancy.py | cmp checks/occupancy.txt -
+bash density/replay.sh quick
 python3 -B checks/overlap_figure.py | cmp notes/overlap.svg -
 python3 -B checks/check_orbits.py
 (cd sample && sha256sum -c fixed.sha256 && python3 -B analyze.py)

@@ -1,0 +1,3 @@
+502279 distinct surviving starts across 1152 scales.
+2550 all-prime starts agree by position, after the minimum reading cutoff.
+Both classifications verified by independent factorization on 1218 starts.

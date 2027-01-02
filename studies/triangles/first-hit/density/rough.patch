@@ -1,0 +1,22 @@
+--- count.cpp
++++ rough.cpp
+@@ -48,2 +48,3 @@
+ struct Job{
++    #include "rough.inc"
+     long long h,c,d;
+@@ -70,3 +71,4 @@
+     void run(){
+-        for(int k:{2,6,10}){
++        if((j0!=17&&j0!=20)||R10>316048)abort();
++        for(int k:{10}){
+             points.clear();k0=k;
+@@ -91,3 +93,3 @@
+             }
+-            record();
++            report();
+         }
+@@ -176,3 +178,3 @@
+                         }
+-                        if(j==nr)test(7*x,7*b);
++                        if(j==nr)rough(7*x,7*b);
+                     }

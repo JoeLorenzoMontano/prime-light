@@ -1,0 +1,7 @@
+14 starts 5215 forecast 5257.51 empty 541 forecast 554.868 conditional 562.444
+15 starts 5483 forecast 5569.844 empty 492 forecast 501.368 conditional 515.589
+Readings 106980 distinct 106968
+Total starts 10698 empty 1033 expected empty 1056.237 conditional 1078.032 conditional SD 23.65
+Factor 1 expected starts 10827.3539 z -1.2431 flag False
+Factor 0.97 expected starts 10502.5333 z 1.9073 flag False
+Ratio 0.988053
