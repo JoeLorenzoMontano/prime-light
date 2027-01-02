@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 402" width="1000" height="402" role="img" aria-labelledby="title desc">
+  <title id="title">Two starts with nine prime readings at scale 400,965,012,397</title>
+  <desc id="desc">Start one has all five negative readings prime and fails at positive 25,3. Start two fails at negative 25,1 and has all five positive readings prime. A complete hit must have all ten on the same row.</desc>
+  <defs>
+    <g id="yes"><circle r="19" fill="#0f7269"/><path d="M-8 0l5 6L9 -7" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/></g>
+    <g id="no"><rect x="-19" y="-19" width="38" height="38" rx="6" fill="#ae4619"/><path d="M-7 -7L7 7M-7 7L7 -7" stroke="white" stroke-linecap="round" stroke-width="4"/></g>
+    <g id="five">
+      <use xlink:href="#yes" x="0"/><use xlink:href="#yes" x="70"/><use xlink:href="#yes" x="140"/>
+      <use xlink:href="#yes" x="210"/><use xlink:href="#yes" x="280"/>
+    </g>
+    <g id="terms" text-anchor="middle" font-size="15" fill="#4a6171">
+      <text x="0">1, 1</text><text x="70">5, 1</text><text x="140">5, 3</text><text x="210">25, 1</text><text x="280">25, 3</text>
+    </g>
+    <style>
+      .focus{opacity:.95}
+      @media (prefers-reduced-motion:no-preference){
+        .focus{animation:focus 6s infinite}
+        .second{animation-delay:-3s}
+        @keyframes focus {0%,40%,100%{opacity:1}50%,90%{opacity:.2}}
+      }
+    </style>
+  </defs>
+  <rect width="1000" height="402" rx="18" fill="#f4f7f8"/>
+  <g font-family="DejaVu Sans, sans-serif" fill="#122f43">
+    <text x="34" y="47" font-size="27" font-weight="bold">Nine primes on each row</text>
+    <text x="966" y="45" font-size="18" text-anchor="end">Scale 400,965,012,397</text>
+    <path d="M34 69H966" stroke="#c2d0d5"/>
+    <g font-size="19" font-weight="bold">
+      <text x="34" y="112">Start</text><text x="437" y="112" text-anchor="middle">Negative half</text><text x="791" y="112" text-anchor="middle">Positive half</text>
+    </g>
+    <text x="34" y="143" font-size="16" fill="#4a6171">(a, b)</text>
+    <use xlink:href="#terms" x="297" y="143"/><use xlink:href="#terms" x="651" y="143"/>
+    <g fill="#c6efe6" stroke="#52af9e" stroke-width="2">
+      <rect class="focus" x="266" y="164" width="342" height="66" rx="12"/>
+      <rect class="focus second" x="620" y="245" width="342" height="66" rx="12"/>
+    </g>
+    <text x="34" y="203" font-size="20">(35,707, −57,197)</text>
+    <text x="34" y="284" font-size="20">(10,388, 147,770)</text>
+    <use xlink:href="#five" x="297" y="197"/>
+    <g transform="translate(651 197)">
+      <use xlink:href="#yes"/><use xlink:href="#yes" x="70"/><use xlink:href="#yes" x="140"/><use xlink:href="#yes" x="210"/><use xlink:href="#no" x="280"/>
+    </g>
+    <g transform="translate(297 278)">
+      <use xlink:href="#yes"/><use xlink:href="#yes" x="70"/><use xlink:href="#yes" x="140"/><use xlink:href="#no" x="210"/><use xlink:href="#yes" x="280"/>
+    </g>
+    <use xlink:href="#five" x="651" y="278"/>
+    <path d="M34 331H966" stroke="#c2d0d5"/>
+    <use xlink:href="#yes" transform="translate(49 364) scale(.65)"/>
+    <use xlink:href="#no" transform="translate(175 364) scale(.65)"/>
+    <g font-size="18">
+      <text x="72" y="370">Prime</text><text x="198" y="370">Composite</text>
+      <text x="966" y="370" text-anchor="end" font-weight="bold">All ten must be prime on the same row.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,3 @@
+'PrimeLight.SignExample.of_test' depends on axioms: [propext, Quot.sound]
+'PrimeLight.SignExample.negative_five' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.SignExample.positive_five' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]

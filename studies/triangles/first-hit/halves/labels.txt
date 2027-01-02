@@ -1,0 +1,2 @@
+rows positions primes extra_parity_squares other_composites
+711133 7111330 4206671 0 2904659

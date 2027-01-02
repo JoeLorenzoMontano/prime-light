@@ -1,0 +1,4 @@
+'PrimeLight.HalfSwap.first_balance' depends on axioms: [propext]
+'PrimeLight.HalfSwap.next_balance' depends on axioms: [propext]
+'PrimeLight.HalfSwap.cross' depends on axioms: [propext, Quot.sound]
+'PrimeLight.HalfSwap.correction' depends on axioms: [propext, Quot.sound]

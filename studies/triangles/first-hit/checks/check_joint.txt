@@ -1,0 +1,9 @@
+prime readings 2 choices 45 four-vertex labels 76
+alpha limit 7/16 bad context costs at boundary 12 11/2
+sample alpha 2/5 cycle length 100 ranks checked 99
+prime readings 3 choices 120 four-vertex labels 144
+alpha limit 1/14 bad context costs at boundary 14 19/2
+sample alpha 1/16 cycle length 186 ranks checked 185
+two primes plus marks 1 alpha limit 5/14 example 9/28 length 122
+two primes plus marks 2 alpha limit 1/4 example 9/40 length 206
+two primes plus marks 3 alpha limit 1/10 example 9/100 length 634

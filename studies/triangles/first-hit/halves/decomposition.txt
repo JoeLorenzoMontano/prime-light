@@ -1,0 +1,5 @@
+rational balance cases 19292
+covered actual sign_halves split_negative split_both
+2407.000000000 2438.733659442 2438.065948253 2436.267644037
+excess_empty between_signs within_negative within_positive total
+31.733659442 -0.667711188 -1.798304216 29.267644037

@@ -1,0 +1,4 @@
+'PrimeLight.BlockBalance.rates' depends on axioms: [propext, Quot.sound]
+'PrimeLight.BlockBalance.at_maximum' depends on axioms: [propext, Quot.sound]
+'PrimeLight.BlockBalance.avoidance' depends on axioms: [propext]
+'PrimeLight.BlockBalance.decomposition' depends on axioms: [propext, Quot.sound]

@@ -31,6 +31,12 @@ The [signed triangular counts](tones/spacing.md) form arithmetic progressions on
 
 The [combined test](coordination/README.md) caught a composite that passed the earlier signed-count test even at coprime coordinates. It agreed with the direct search on all 57 hits across the 10,996 archived scales when capped at radius 512. A [mathematical argument](coordination/proof.md) shows why odd parity alone should recover every prime label in the conjectured box outside a vanishing fraction of scales. This leaves a precise correlation question for the grid counts. The [finite Lean check](../lean/ParityFinite.lean) covers grid norms through 10,000.
 
+## Do the two halves succeed on the same row?
+
+A [fresh search and planned test](halves/README.md) found 3,685 hits on 2,407 of 4,096 larger prime scales. Keeping five positions together on each side and randomly matching the two sides predicted 2,439 covered scales. The difference was −0.77 percentage points, with $p=0.2965$. [Two nine-prime rows](halves/example.svg) illustrate how opposite sides can succeed at different starts. Lean checked both examples and the new witness lower bounds.
+
+The [joint proof draft](notes/joint.md) compares two screens while requiring two or three genuine primes on the same row. A [swap formula](notes/halfswap.md) and its [extension to four blocks](notes/blocks.md) separate the alignment discrepancy from the sizes of smaller groups. The argument preserves an unknown discrepancy when the screen changes. Controlling its limiting value remains open. A [lower bound](notes/trace_limit.md) shows why simply extending the same trace estimate to four genuine positions fails. A [calibrated comparison using composites](notes/band_marks.md) explains one limitation of matching the predicted probability curve.
+
 ## How often do the ten prime positions line up?
 
 A [test on 4,096 new prime scales](columns/README.md) found 3,352 hits on 2,285 scales at radius 120,000. Shuffling each position independently within each scale while preserving its own prime count predicted 2,320 covered scales. The planned comparison gave $p=0.268$. The leading formula alone predicted 3,651 covered scales and is inaccurate here. Lean checked lower bounds on the observed hits and coverage.

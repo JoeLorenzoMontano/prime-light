@@ -1,0 +1,4 @@
+'PrimeLight.TraceLimit.growth' depends on axioms: [propext, Quot.sound]
+'PrimeLight.TraceLimit.two' depends on axioms: [propext, Quot.sound]
+'PrimeLight.TraceLimit.three' depends on axioms: [propext, Quot.sound]
+'PrimeLight.TraceLimit.four' depends on axioms: [propext, Quot.sound]

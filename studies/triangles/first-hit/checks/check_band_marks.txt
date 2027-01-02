@@ -1,0 +1,6 @@
+Nontrivial partition shapes, labeled partitions 41 115974
+Sufficient even length with eight marks 1/2 138
+Sufficient even length with eight marks 1/10 714
+Sufficient even length with eight marks 1/100 7194
+Single-field exclusions checked
+Score identity or overlap bound for all graphs through four rows 5422

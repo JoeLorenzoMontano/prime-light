@@ -6,6 +6,10 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Where do the two groups of five primes meet?
+
+A [test on 4,096 larger prime scales](studies/triangles/first-hit/halves/README.md) found 2,407 scales with a complete pattern. Matching two intact halves at random predicted about 2,439. Lean verified the new lower bounds and [two illustrative near misses](studies/triangles/first-hit/halves/example.svg). The [draft joint estimate](studies/triangles/first-hit/notes/joint.md) now handles two or three genuine prime positions when comparing divisor screens. The frequency of complete rows remains open.
+
 ## How often do all ten positions succeed together?
 
 On [4,096 fresh prime scales](studies/triangles/first-hit/columns/README.md) we found 3,352 complete rows on 2,285 scales. Independently rearranging each position within each scale predicts 2,320 covered scales. The difference was 0.86 percentage points. The leading formula alone gave 3,651, a large overshoot at these sizes. Lean checked the witness lower bounds. The [new draft](studies/triangles/first-hit/notes/columns.md) separates two open questions about how many prime labels each position gets and whether the ten positions line up.

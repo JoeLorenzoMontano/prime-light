@@ -1,0 +1,13 @@
+steps screened minus plus 4096 711133 51408 51462
+method rows ordered_pairs covered percent
+observed 3685 3324 2407 58.764648
+halves 3722.155245 3416.220899 2438.733659 59.539396
+separate_columns 3731.274754 3433.183523 2442.009268 59.619367
+geometry 3723.056370 3418.344327 2438.609059 59.536354
+size_adjusted 3720.238086 3412.036070 2437.802772 59.516669
+lower_inclusive upper_inclusive two_sided sd
+0.148235694 0.859348693 0.296471387 29.914546715
+central_95_reference 2380 2497
+actual_minus_halves complete_rows minus_excess_after_first covered percentage_points
+-37.155245 5.421585 -31.733659 -0.774748
+poisson_from_halves 2336.786971
