@@ -41,6 +41,12 @@ A [second draft](notes/thinning.md) derives a geometric waiting law in a smaller
 
 On [2,048 fresh scales](rank/README.md) the search found 4,740 genuine hits on 1,837 scales. A test fixed in advance found a small excess of early hits relative to a simple conversion model. By rank 231 we saw 1,452 covered scales against 1,429 predicted. Conditioning on the hit total in each list brought the prediction to 1,449. The order alone showed little discrepancy at that rank. A [retrospective scan](rank/prefix.md) found a 2.41 percentage point discrepancy near the first third of the list across all 4,096 searches. At the individual leading median radii only 572 scales had a hit, close to the finite forecast of 567 and far from the limiting target of 1,024.
 
+**The early excess did not replicate.** A [test fixed in advance](third/README.md) on 3,072 new scales at exactly 34% of each list gave 1,632 searches with an early hit, against 1,622.43 expected conditional on the hit totals. The excess was 0.31 percentage points, with a one-sided probability of 0.352. The earlier exploratory excess at this exact fraction had been 2.35 points. The [animation](third/animate.py) follows one of the 6,821 new hits and explains the pooled comparison.
+
+## Can whole neighborhoods lack even a single prime?
+
+A [draft for the original grid](notes/patches.md) studies squares where every reading is composite. It gives a positive lower probability of a blank square at the origin at any fixed multiple of $\sqrt{\log S^2}$. In a much larger search, it gives a positive fraction of blank squares with probability tending to one. The fraction can depend on the chosen multiple. The [weight calculation](notes/holes.md) explains why the same method cannot rule out a full ten-prime hit at the proposed median radius. [Checks and a selected example](checks/check_patches.txt).
+
 ## Two versions with genuine prime readings
 
 Both drafts use [Kai’s theorem on simultaneous prime values](https://arxiv.org/pdf/2306.16983v5#page=54). The extra averaging makes a difference.
@@ -48,7 +54,9 @@ Both drafts use [Kai’s theorem on simultaneous prime values](https://arxiv.org
 * [Multiplying the entire grid](notes/scaled.md) by one independent point of prime norm gives the predicted first-hit law in grid steps and independent Poisson limits across finitely many fixed depths. The grid keeps its shape in the complex plane, while its physical spacing grows. [Arithmetic checks](checks/check_scaled.txt) include a ten-prime hit on a sublattice of index 31.
 * [Swapping whole bands](notes/bands.md) moves large neighborhoods together using a single random vector. All genuine hits in the large box remain present. The draft obtains the first-hit law in the rearranged order. [Finite checks](checks/check_bands.txt) test the swaps and local calculations.
 
-Neither argument allows dropping the extra variable. Both await independent mathematical review.
+Two extensions of the band argument consider [smaller displacements](notes/squeeze.md) and [swapping only a bounded expected number of pairs](notes/sparse.md). In the latter experiment the set of points passing an early screen stays exactly the same. The choice of pairs uses the actual step. The last section gives a signed comparison with the original first-hit probability and identifies the missing cancellation. [Small permutation tests](checks/check_sparse.txt).
+
+These drafts require an extra variable for the genuine-prime limit. All await independent mathematical review.
 
 ## First sample of 3,008 scales
 

@@ -1,0 +1,19 @@
+Origin signed / unique labels at radius 25, by depth
+0 1736 868
+1 5208 2560
+2 8680 4208
+3 12152 5856
+Outer tiles / distinct centers at radius 90 for ten readings, by tile radius
+1 1692 50760
+2 594 49350
+3 279 45570
+5 110 44560
+8 39 37740
+Local tests at 5: 336
+Illustrative window around the first covered band-18 scale
+h, a, b: 111575588911 76783 -143157
+a range 76753 76815 b range -143179 -143135
+Readings at the hit: 684114951907 120093399631 8927137768567 3429215873323 609108111943 466814484427 66274229758447 49495876817683 35395338010783 23972613337747
+Patches: 315 blank: 11
+Starts by number of prime readings, 0 through 10:
+2162 344 233 82 12 1 0 0 0 0 1

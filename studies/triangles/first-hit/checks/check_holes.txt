@@ -1,0 +1,4 @@
+Eligible prime scales in (250000, 1000000]: 28235
+No prime in the full square at radii 1 through 5: 10347 2089 596 12 1
+Local Euler identities checked: 2040
+Symmetric block-deletion inequalities checked: 48
