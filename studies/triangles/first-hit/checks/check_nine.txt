@@ -1,0 +1,5 @@
+Exact relation through degree 8, failing at 9. Primitive coefficients: 19531250 -19531250 500500 -500500 -13030875 13030875 11 -11 -37908 37908
+a mod 3 = 1, weighted shift = -32023728.
+a mod 3 = 2, weighted shift = 32023728.
+Nonconstant surviving frequencies are precisely the two signed multiples with absolute multiplier one.
+11180 position and tag checks using integer coordinates.

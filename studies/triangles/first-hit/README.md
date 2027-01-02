@@ -2,7 +2,7 @@
 
 Each point of a two-dimensional grid produces a list of numbers. Enlarge the box until all numbers at one point are distinct primes. Across many prime scales, how far do we usually have to look?
 
-**The prediction remains open.** The finite existence theorem below passed Lean. The proposed distribution and the analytic draft have no such proof. This is AI-assisted exploratory research, with no claim of novelty or independent peer review.
+**The prediction remains open.** The finite existence theorem below passed Lean. The proposed distribution and the analytic drafts have no such proof. This is AI-assisted exploratory research, with no claim of novelty or independent peer review.
 
 ## What Lean checked
 
@@ -60,9 +60,17 @@ A box can contain two ten-prime starts that share six of their readings. At scal
 
 ![Adjacent ten-prime starts at scale 75,211.](notes/overlap.svg)
 
-The [overlap argument in §7](notes/correction.md#7-what-survives-for-genuine-primes) shows that through scale 250,000, a fourteen-prime start at $Z$ is equivalent to ten-prime successes at both $Z$ and $5Z$. The only possible way for two such successes to share an extra prime requires $h\ge259{,}309$. Whether that exception can occur is open here. This argument is a mathematical draft separate from the finite Lean certificates. The [checker](checks/check_correction.py) verifies all 64 sign and position cases and all 74 recorded fourteen-prime examples.
+The [overlap argument in §7](notes/correction.md#7-what-survives-for-genuine-primes) shows that through scale 250,000, a fourteen-prime start at $Z$ is equivalent to ten-prime successes at both $Z$ and $5Z$. The only possible way for two such successes to share an extra prime requires $h\ge259{,}309$. The [checker](checks/check_correction.py) verifies all 64 sign and position cases and all 74 recorded fourteen-prime examples.
+
+**The extra coincidence really happens.** We found [two certified examples](notes/exceptions.md) at much larger scales. Both pairs share seven primes, so they have only thirteen distinct primes between them. At each scale we also certified a ten-prime hit closer to the origin. Neither exceptional pair gives the first hit. The argument about how rarely this happens is a draft separate from the integer certificates and the finite Lean proofs.
 
 The broader [empty-box calculation](notes/correction.md) treats a weaker test that rejects numbers with small prime factors. It separates the effect of overlaps from the effect of rounding a box to the integer grid. The remaining obstacle for genuine primes is estimating simultaneous successes at starts with disjoint positions.
+
+## What is missing for the ten-prime law?
+
+The [divisor calculation](notes/divisors.md) isolates a signed average that measures how a single divisibility test depends on the other tests in the box. At the conjectured limiting median, treating the tests for larger primes as independent would leave about 11% of boxes empty. The law predicts 50%. The missing estimate must account for about 39 percentage points. These are theoretical targets. The [arithmetic checks](checks/check_transfer.txt) verify the identities in a small model.
+
+[Why nine readings can miss the tenth](notes/nine.md) gives an example using artificial weights on prime values. It preserves averages involving up to nine distinct readings to high accuracy while giving every complete ten-prime pattern weight zero. This illustrates why a proof based only on those averages would be insufficient. The actual prime law remains open.
 
 ## Mathematical drafts
 
@@ -87,6 +95,9 @@ python3 -B checks/check_switch.py
 python3 -B checks/check_void.py
 python3 -B checks/check_adaptive.py
 python3 -B checks/check_correction.py
+python3 -I -B checks/check_exceptions.py
+python3 -B checks/check_transfer.py
+python3 -B checks/check_nine.py
 python3 -B checks/overlap_figure.py | cmp notes/overlap.svg -
 python3 -B checks/check_orbits.py
 (cd sample && sha256sum -c fixed.sha256 && python3 -B analyze.py)

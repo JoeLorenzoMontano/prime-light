@@ -14,9 +14,13 @@ The [corrected screen](studies/triangles/bridge/fives/FILTER.md) lowered 1,235 e
 
 The same approach underestimated the chance of finding two primes in very small boxes. Counting the exact grid points allowed by parity and divisibility by three cut mean absolute error by 67.9% on [4,096 further scales](studies/triangles/first-hit/validation/README.md#small-grids). The two-prime forecast still tends to be low.
 
-A [new draft with a worked example](studies/triangles/first-hit/README.md#why-counting-successes-can-mislead) studies how shared primes affect those counts. Through scale 250,000, ten-prime successes at a start and at five times that start combine to give fourteen distinct primes. All 74 saved fourteen-prime examples passed the reverse check. This argument has no Lean certificate.
+A [draft with a worked example](studies/triangles/first-hit/README.md#why-counting-successes-can-mislead) studies how shared primes affect those counts. Through scale 250,000, ten-prime successes at a start and at five times that start combine to give fourteen distinct primes. All 74 saved fourteen-prime examples passed the reverse check. This argument has no Lean certificate.
+
+We found [two larger scales](studies/triangles/first-hit/notes/exceptions.md) where those two starts share one additional prime and give **thirteen distinct primes**. Integer certificates verify both examples and an earlier ten-prime hit at each scale. A draft upper bound suggests the fraction of scales allowing this exception tends to zero, even over all radii.
 
 The [empty-box calculation](studies/triangles/first-hit/notes/correction.md) separates overlaps from grid effects for readings that avoid small divisors. A [separate estimate](studies/triangles/first-hit/notes/adaptive.md) allows up to 23 factors per reading with a different cutoff. The open problem is to estimate simultaneous primality for starts that share no positions.
+
+A [reduction to divisibility tests](studies/triangles/first-hit/notes/divisors.md) identifies the correction needed at the predicted median. Independence beyond the initial tests gives about 11% empty boxes, while the law calls for 50%. These are limiting calculations. The correction remains unproved. A [construction with artificial weights](studies/triangles/first-hit/notes/nine.md) shows how even very accurate averages for nine distinct readings can miss a dependence involving all ten.
 
 ## Review · When does a step force a composite or a repeated prime?
 

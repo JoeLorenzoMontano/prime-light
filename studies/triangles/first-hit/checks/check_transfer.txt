@@ -1,0 +1,2 @@
+19200 marked-start tests with rational arithmetic. Every independent centered average is zero.
+At T=log(2), c10=3.18774942, baseline=0.10974678, required correction=+0.39025322.

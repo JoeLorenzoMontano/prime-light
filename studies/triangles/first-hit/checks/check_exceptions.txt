@@ -1,0 +1,7 @@
+h=140073125250958909  c=340915991  d=89161674  starts (4245794,0), (21228970,0)
+10 + 10 primes with 7 in common, 13 distinct. Extra repeat 417966029916572227.
+Earlier hit (442015,830795) at radius 830795. No minimality claim.
+h=155001143267659693  c=366385409  d=83192298  starts (3961538,0), (19807690,0)
+10 + 10 primes with 7 in common, 13 distinct. Extra repeat 463041706887298579.
+Earlier hit (1315405,-1422897) at radius 1422897. No minimality claim.
+Certified 48 distinct primes in the examples. 355 total certificate nodes including 2.
