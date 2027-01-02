@@ -1,0 +1,2 @@
+'PrimeLight.MomentCoverage.point' depends on axioms: [propext, Quot.sound]
+'PrimeLight.MomentCoverage.coverage_bound' depends on axioms: [propext, Quot.sound]
