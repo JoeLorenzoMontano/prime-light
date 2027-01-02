@@ -1,0 +1,14 @@
+Earlier scales 10496 covered 8901 hits 19925 crosschecks 11
+screen ordered_pairs hits_at_risk scales_at_risk scales_with_an_isolated_hit
+7 347666 19901 8899 24
+floor(L) 42368 13358 7537 4523
+floor(L^2) 88 88 88 8882
+997 31 31 31 8897
+floor(L^3) 4 4 4 8901
+Paired scales 4480 covered 4181 hits 12243 crosschecks 2
+screen ordered_pairs hits_at_risk scales_at_risk scales_with_an_isolated_hit
+7 226228 12227 4181 16
+floor(L) 23124 7831 3671 2760
+floor(L^2) 25 25 25 4177
+997 24 24 24 4177
+floor(L^3) 1 1 1 4181

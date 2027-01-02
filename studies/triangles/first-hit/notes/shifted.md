@@ -150,6 +150,8 @@ The same two conclusions extend to each **fixed** depth with $k=4q+2$. Replace t
 
 ## 7. Why the origin is still open
 
+The [fixed-start calculation](origin.md) gives a proposed extension to smaller placement regions for ten readings and isolates the discrepancy that still needs control at the origin.
+
 The extra translation supplies a long averaging variable. Without it the direct first-moment argument would require resolving a main term of order $S^2(\log S)^{10}$ against an error bound of order $S^4/(\log S)^A$ for fixed $A$. Even in the translated problem, the argument for (3) cannot simply be repeated for two nearby starts. The two forms at the same position then differ only by a fixed offset and fail the joint rank hypothesis. This is why (4) is an upper bound. A positive density of successful translations gives no guarantee that a specific translation, such as zero, succeeds.
 
 [Finite checks](../checks/check_shifted.py) verify the pairwise rank condition in the four systems for ten readings and the local averaging identity for several small split, inert and ramified primes. They cannot verify the analytic estimates or single out the origin.

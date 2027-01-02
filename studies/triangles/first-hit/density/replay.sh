@@ -40,6 +40,7 @@ case "$1" in
     compile "$tmp/rough.cpp"
     python3 jobs.py rough | TRACE_ROUGH=1 "$tmp/scan" 2>"$tmp/trace" | sort -k1,1n -k2,2n | cmp histogram.txt -
     python3 rough_audit.py <"$tmp/trace" | cmp rough_audit.txt -
+    python3 -I -B ../checks/check_radial.py "$tmp/trace" | cmp ../checks/check_radial.txt -
     ;;
   followup)
     compile ../validation/count.cpp

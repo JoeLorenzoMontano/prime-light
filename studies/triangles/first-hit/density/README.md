@@ -49,7 +49,7 @@ After seeing the first stage we [fixed two new bands, cutoffs, input hashes and 
 | 15 | 3,072 | 140,000 | 5,483 | 5,569.84 | 492 |
 | Both | 6,144 | | 10,698 | 10,827.35 | 1,033 |
 
-The observed count was 1.19% low. Its deviations were **−1.24** relative to the unadjusted 64-node forecast and **+1.91** relative to a fixed 3% deficit. Both survived the two-deviation check. This gives no firm basis for applying a universal 3% reduction. The 32-node sum was 10,817.07. The conditional prediction of 1,078.03 empty boxes was about 1.90 reference deviations above the observation, a secondary result in the same direction as the first stage. Both new studies deserve a further check at larger scales. [Plan](FOLLOWUP.md) · [Forecasts](followup.csv) · [Output](followup_results.txt).
+The observed count was 1.19% low. Its deviations were **−1.24** relative to the unadjusted 64-node forecast and **+1.91** relative to a fixed 3% deficit. Both survived the two-deviation check. This gives no firm basis for applying a universal 3% reduction. The 32-node sum was 10,817.07. The conditional prediction of 1,078.03 empty boxes was about 1.90 reference deviations above the observation, a secondary result in the same direction as the first stage. The [later check at larger scales](../paired/README.md) found more starts than predicted. See also the [analysis of extra starts](calibration.md). [Plan](FOLLOWUP.md) · [Forecasts](followup.csv) · [Output](followup_results.txt).
 
 ## 4. A separate route to a lower bound
 

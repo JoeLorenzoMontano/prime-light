@@ -1,0 +1,9 @@
+66 pairs with full joint rank.
+p 2 averaged survival 1/2 admissible residues 2
+p 3 averaged survival 2/3 admissible residues 6
+p 5 averaged survival 23/25 admissible residues 25
+p 7 averaged survival 1/49 admissible residues 1
+p 11 averaged survival 113/121 admissible residues 121
+p 13 averaged survival 25/169 admissible residues 169
+p 19 averaged survival 81/361 admissible residues 361
+p 31 averaged survival 441/961 admissible residues 961

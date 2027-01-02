@@ -1,0 +1,6 @@
+Band 21 scales 4096 readings 111360 distinct 111360 fivefold pairs 0
+Band 21 origin only 1055 adjacent only 981 both 1083 neither 977
+Band 25 scales 384 readings 11070 distinct 11070 fivefold pairs 0
+Band 25 origin only 95 adjacent only 98 both 91 neither 100
+Band all origin only 1150 adjacent only 1079 both 1174 neither 1077
+Direct enumeration matched all 32 specified boxes.

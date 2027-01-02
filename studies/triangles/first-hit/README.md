@@ -54,11 +54,19 @@ The continuous model consistently underestimated two-prime coverage in small box
 
 [Results, limitations and replay instructions](validation/README.md) · [Original plan](validation/PLAN.md) · [Ten-prime chart](validation/coverage.svg) · [Run the interactive chart](../../../README.md#explore-in-a-browser)
 
-## New tests on 8,192 more scales
+## Tests on 8,192 more scales
 
 The [first stage and follow-up](density/README.md) compare the number of successful starts and the number of scales they cover. At the size-adjusted median, 1,009 of 2,048 scales had a hit (49.27%). The leading formula reached 425 (20.75%). At twice the adjusted median the total number of starts fell 3.15% below forecast, triggering the planned check. The shortfall on 6,144 additional scales was 1.19%. That test could not distinguish the original rate from a fixed 3% deficit.
 
 ![Successful starts compared with the forecast in three samples](density/rate.svg)
+
+## Does the origin behave differently?
+
+In a [paired study of 4,480 new scales](paired/README.md), the origin box won 1,150 of 2,229 comparisons where just one box had a hit. The finite model expected 1,142.70. Across the larger boxes we found 12,243 starts versus 12,059.20 predicted. A fixed 3% reduction missed by five reference deviations. The earlier [deficit of additional starts](density/calibration.md) did not repeat.
+
+The graph below uses the individual leading radius $\lfloor b_{10}(\log h)^5\rfloor$ across all 17,984 scales in the five sets of samples. This retrospective cutoff differs from the band-level medians above. At that radius the new sample covered 32.39% of scales, still far below the limiting target of 50%.
+
+![Observed and finite-model coverage at the scale-specific leading median](paired/coverage.svg)
 
 ## Why counting successes can mislead
 
@@ -83,6 +91,8 @@ The [divisor calculation](notes/divisors.md) isolates a signed average that meas
 A [translated-box argument](notes/shifted.md) gives a draft proof of positive coverage with genuine primes at the predicted radius for almost every placement drawn from a much wider region. This extra averaging leaves the original location unresolved.
 
 The [prime and semiprime tests](notes/parity.md) keep the original location and isolate sufficient lower estimates. We checked them on a restricted finite sample. A [separate integer argument](notes/recovery.md) recovered the exact count for each of 1,152 scales from per-scale summaries up to order seven at the stricter cutoff. Estimating those summaries for large scales remains open.
+
+A [fixed-start analysis](notes/origin.md) extends the draft result to smaller regions of placements and estimates the local factors even at the origin. Two new arguments keep the original box. The [radial calculation](notes/radial.md) counts positive changes of a divisor sum. The [equal-norm calculation](notes/norm.md) isolates genuine starts within groups using a much smaller initial divisor cutoff. Both leave the distribution of the later divisor tests open.
 
 ## Mathematical drafts
 
@@ -114,6 +124,9 @@ python3 -I -B checks/check_parity.py | cmp checks/check_parity.txt -
 python3 -B checks/check_shifted.py | cmp checks/check_shifted.txt -
 python3 -B checks/occupancy.py | cmp checks/occupancy.txt -
 bash density/replay.sh quick
+python3 -I -B checks/check_origin.py | cmp checks/check_origin.txt -
+python3 -I -B checks/check_radial.py
+bash paired/replay.sh quick
 python3 -B checks/overlap_figure.py | cmp notes/overlap.svg -
 python3 -B checks/check_orbits.py
 (cd sample && sha256sum -c fixed.sha256 && python3 -B analyze.py)
