@@ -1,0 +1,4 @@
+Small-prime congruences 3240
+Generic split, generic inert, exceptional pairs 2741 3107 392
+Single-position telescoping identities 16384
+Tail-to-moment and adjacent-difference laws 1023

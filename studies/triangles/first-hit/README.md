@@ -43,6 +43,14 @@ On [2,048 fresh scales](rank/README.md) the search found 4,740 genuine hits on 1
 
 **The early excess did not replicate.** A [test fixed in advance](third/README.md) on 3,072 new scales at exactly 34% of each list gave 1,632 searches with an early hit, against 1,622.43 expected conditional on the hit totals. The excess was 0.31 percentage points, with a one-sided probability of 0.352. The earlier exploratory excess at this exact fraction had been 2.35 points. The [animation](third/animate.py) follows one of the 6,821 new hits and explains the pooled comparison.
 
+The [full integer-radius comparison](curves/README.md) used these same 3,072 searches. At the largest shortfall, the size-adjusted model predicted 2,631.58 successful searches and we found 2,587. The gap of 1.45 percentage points was within the simulated 95% band for the whole curve. This was an exploratory comparison with the finite forecast.
+
+## What happens just before the final prime check?
+
+The [two-mark draft](notes/two-marks.md) bounds the probability of two different composite readings surviving a strict divisor screen. If the cutoff exponent is $\epsilon$ below one half, the bound is quadratic in $\epsilon$ after taking the large-shell limit. A [one-row correction](endpoint/README.md) consequently gives the true first radius except for an error probability of that order. The calculation keeps the original grid. It still needs a very strict screen and gives no distribution for the survivors themselves.
+
+On [1,024 further scales](endpoint/fresh/README.md) the first two candidates both failed in 28 of 760 searches with at least two candidates at exponent 0.495. The [fixed comparison](endpoint/fresh/PLAN.md) predicted 24.53. The first candidate's radius alone was wrong in 171 searches. The correction reduced this to 28. At exponent 0.499 the corresponding numbers were 30 and two, a descriptive comparison.
+
 ## Can whole neighborhoods lack even a single prime?
 
 A [draft for the original grid](notes/patches.md) studies squares where every reading is composite. It gives a positive lower probability of a blank square at the origin at any fixed multiple of $\sqrt{\log S^2}$. In a much larger search, it gives a positive fraction of blank squares with probability tending to one. The fraction can depend on the chosen multiple. The [weight calculation](notes/holes.md) explains why the same method cannot rule out a full ten-prime hit at the proposed median radius. [Checks and a selected example](checks/check_patches.txt).
@@ -55,6 +63,8 @@ Both drafts use [Kai’s theorem on simultaneous prime values](https://arxiv.org
 * [Swapping whole bands](notes/bands.md) moves large neighborhoods together using a single random vector. All genuine hits in the large box remain present. The draft obtains the first-hit law in the rearranged order. [Finite checks](checks/check_bands.txt) test the swaps and local calculations.
 
 Two extensions of the band argument consider [smaller displacements](notes/squeeze.md) and [swapping only a bounded expected number of pairs](notes/sparse.md). In the latter experiment the set of points passing an early screen stays exactly the same. The choice of pairs uses the actual step. The last section gives a signed comparison with the original first-hit probability and identifies the missing cancellation. [Small permutation tests](checks/check_sparse.txt).
+
+A [single-reading comparison](notes/last.md) keeps nine original primes and replaces only the last reading in each eligible row, using one shared random vector. Its conditional Poisson mean still depends on the unknown supply of those rows. Sections 5 and 6 give sufficient one-sided estimates for the unchanged search. Those estimates remain open. [Finite checks](checks/check_last.txt).
 
 These drafts require an extra variable for the genuine-prime limit. All await independent mathematical review.
 

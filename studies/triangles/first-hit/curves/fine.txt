@@ -1,0 +1,13 @@
+area cells=1024 edge quadrature=64 expected starts=6940.60651223
+condition=0 max_signed=-44.5765067758 fraction=-0.0145105816 at radius/cap=0.9176944444 count=2587 expected=2631.57650678
+radius/cap 0.25 511 522.52986288
+radius/cap 0.50 1488 1502.37017414
+radius/cap 0.75 2292 2294.57666934
+radius/cap 1.00 2741 2746.97103447
+reps 19999 exceed 10567 p 0.52840000 95pct_fraction 0.02424889
+condition=1 max_signed=-33.5299895432 fraction=-0.0109147101 at radius/cap=0.9176944444 count=2587 expected=2620.52998954
+radius/cap 0.25 511 514.06657860
+radius/cap 0.50 1488 1482.35971821
+radius/cap 0.75 2292 2275.48724370
+radius/cap 1.00 2741 2741.00000000
+reps 19999 exceed 15455 p 0.77280000 95pct_fraction 0.02199967

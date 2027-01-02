@@ -1,0 +1,11 @@
+area cells=512 edge quadrature=32 expected starts=6940.61624978
+condition=0 max_signed=-44.5777737362 fraction=-0.0145109941 at radius/cap=0.9176944444 count=2587 expected=2631.57777374
+radius/cap 0.25 511 522.53152899
+radius/cap 0.50 1488 1502.37143934
+radius/cap 0.75 2292 2294.57795734
+radius/cap 1.00 2741 2746.97190449
+condition=1 max_signed=-33.5308321876 fraction=-0.0109149844 at radius/cap=0.9176944444 count=2587 expected=2620.53083219
+radius/cap 0.25 511 514.06701837
+radius/cap 0.50 1488 1482.36016826
+radius/cap 0.75 2292 2275.48806804
+radius/cap 1.00 2741 2741.00000000
