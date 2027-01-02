@@ -33,6 +33,14 @@ $$
 
 The [precise statement](notes/result.md) defines the local factor $C_k$. Natural logarithms are used. The exponent $k/2$ comes from balancing about $2R^2$ opportunities against a conjectural density $C_k/(\log h)^k$. A Poisson approximation needs separate justification because some positions overlap. See [the overlap study](notes/orbits.md) and [a conditional moment argument](prior/RADIUS.md).
 
+## How many candidates come before the first hit?
+
+A [new proof draft](notes/clock.md) orders the starts left after an early divisor test. At the conjectured radius, the length of this list tracks the search area with fluctuations on the scale of the square root of its expected length. This reduces the first-radius conjecture to one open estimate on the rank of the first genuine hit. Section 6 uses a [bound for nearly equal prime factors](notes/gap.md) to state an equivalent target with divisor cutoffs strictly below the square root. [Section 7](notes/clock.md#7-a-comparison-that-preserves-the-actual-number-of-genuine-hits) derives the predicted waiting law after uniformly shuffling a much larger list with its actual number of genuine hits. Matching this probability in distance order remains open.
+
+A [second draft](notes/thinning.md) derives a geometric waiting law in a smaller box between two restricted divisor cutoffs. Continuing that argument to genuine primes would exceed the range of its estimates. The [finite checks](checks/check_clock.txt) verify local averages, a truncation bound and the rank identities.
+
+On [2,048 fresh scales](rank/README.md) the search found 4,740 genuine hits on 1,837 scales. A test fixed in advance found a small excess of early hits relative to a simple conversion model. By rank 231 we saw 1,452 covered scales against 1,429 predicted. Conditioning on the hit total in each list brought the prediction to 1,449. The order alone showed little discrepancy. At the individual leading median radii only 572 scales had a hit, close to the finite forecast of 567 and far from the limiting target of 1,024.
+
 ## First sample of 3,008 scales
 
 For ten primes each forecast picks its own radius targeting 50% coverage in each band. All cutoffs are rounded down. [Design](sample/design.md) · [Forecasts](sample/predictions.csv) · [Observed medians](sample/results.csv) · [First hits](sample/first.txt) · [Verification scope](sample/verification/README.md).
@@ -126,6 +134,7 @@ The [partial moment calculation](notes/frontier.md) locates the exact cutoffs in
 4. [A uniform bound for the 23-factor test](notes/void.md) gives a proposed two-sided approximation across radii for the weaker test in [BOUNDED_FACTORS](prior/BOUNDED_FACTORS.md). The numerical inequalities have a [rational certificate](checks/check_void.py). The underlying sieve proof is a draft.
 5. [An improved bound for the 23-factor test](notes/adaptive.md) uses an adaptive count of factor combinations. With the changed cutoff $y=S^{1/520}$ the draft gives a limiting absolute error at most 0.0002 for the probability of no such start. The [arithmetic certificate](checks/check_adaptive.py) verifies numerical bounds only. This is a different normalization from the ten-prime law.
 6. [Boundary and overlap corrections](notes/correction.md) gives a quantitative first-hit estimate in the residue model and for prime scales with a restricted divisor cutoff. See the [finite checks](checks/check_correction.txt).
+7. [Later genuine hits](notes/ranks.md) give a separate conditional criterion using the first three count moments and one-sided bounds on arrivals after the first. [Finite diagnostics](checks/check_ranks.txt) illustrate why the choice of normalization matters.
 
 Background documents in [prior](prior/) retain their original notation and section numbering. For context, compare [Kowalski on conditional Poisson statistics](https://arxiv.org/abs/0805.4682) and [Kai on linear patterns in number fields](https://arxiv.org/abs/2306.16983). Neither is being cited as a proof of this first-hit conjecture. There is no claimed implication for the Riemann hypothesis.
 
@@ -147,6 +156,7 @@ python3 -B checks/check_nine.py
 python3 -I -B checks/check_parity.py | cmp checks/check_parity.txt -
 python3 -B checks/check_shifted.py | cmp checks/check_shifted.txt -
 python3 -B checks/occupancy.py | cmp checks/occupancy.txt -
+bash rank/replay.sh --quick
 bash density/replay.sh quick
 python3 -I -B checks/check_origin.py | cmp checks/check_origin.txt -
 python3 -I -B checks/check_radial.py

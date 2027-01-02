@@ -1,0 +1,3 @@
+Full ordered residue pairs at five primes and three depths 529647
+Subset expansion bounds 820
+Rank laws checked through eight horizons 378

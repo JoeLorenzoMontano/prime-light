@@ -1,0 +1,5 @@
+Post hoc, scales and observed first-radius median 2048 125758.5
+cutoff min_r max_r hits covered leading_covered integrated32_covered integrated64_covered integrated64_hits
+leading_median 73861 95446 688 572 1023.992 567.280 567.277 664.320
+half_cap 126000 126000 1456 1030 1578.258 987.949 987.959 1353.539
+full_cap 252000 252000 4740 1837 2040.951 1832.727 1832.730 4643.985

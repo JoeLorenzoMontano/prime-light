@@ -1,0 +1,8 @@
+scales, min/max cap-free list, lists shorter than 231 2048 329 571 0
+retained, verified semiprime readings, genuine starts 888355 3630694 4740
+covered observed, model 1837 1827.00222
+covered by rank 231 observed, model 1452 1428.78021
+attempts, observed rate, specified p 268897 0.0053998371 0.0051647926
+primary D, null sd, D/sd +0.03086073 0.01840892 +1.67640
+simulations, at least observed, one-sided plus-one tail 99999 4646 0.04647
+conditional permutation expected covered by rank 231, sd, z 1448.59869 16.04346 +0.21201

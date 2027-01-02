@@ -2,7 +2,7 @@
 
 **Research draft.** At the original logarithmic radius the expected number of starts lost when a power cutoff increases is at most proportional to the change in the exponent, up to a vanishing error. This gives a sufficient test for genuine prime coverage even if the proposed lower bounds for retained counts themselves tend to zero. No such lower bounds near the endpoint are proved here.
 
-The [thin-annulus refinement](annulus.md) gives a stronger remainder when the two exponents are very close. The [one-probe criterion](first-probe.md) uses a different estimate at a single fixed cutoff.
+The [thin-annulus refinement](annulus.md) gives a stronger remainder when the two exponents are very close. The [positive gap argument](gap.md) removes the additive error at the endpoint after excluding square readings. The [one-probe criterion](first-probe.md) uses a different estimate at a single fixed cutoff.
 
 ## 1. Statement
 

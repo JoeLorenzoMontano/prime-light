@@ -1,0 +1,3 @@
+post hoc permutation expectation of attempts 272694.5070
+D observed, shuffle expectation, residual, conditional sd, standardized residual
+0.03086073 0.01962311 0.01123762 0.01424673 0.78878557

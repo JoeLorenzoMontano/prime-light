@@ -1,0 +1,3 @@
+Coordinate records (direct, rotated) 3854 3158
+Local residue points, levels and opposing level pairs 269464 22064 269464
+Energy moduli and primitive frequency pairs 99 280607
