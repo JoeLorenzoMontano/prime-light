@@ -36,6 +36,12 @@ bash ../first-hit/windows/lean.sh
 JOBS=4 bash ../first-hit/successive/lean.sh
 ~~~
 
+[RateProduct](RateProduct.lean) verifies a signed product error decomposition, a contraction bound and a sensitivity bound for the empty probability under independent row draws. The [forecast build](../first-hit/forecast/lean.sh) also checks lower bounds of 3,064 hits, 3,198 ordered pairs and 1,899 covered scales on 3,072 distinct eligible prime steps at radius 190,000. See the [build record](../first-hit/forecast/lean.txt) and [scope](../first-hit/forecast/README.md#what-changed-in-the-proof). Run from here with Lean 4.19.0 and leanc.
+
+~~~bash
+JOBS=5 bash ../first-hit/forecast/lean.sh
+~~~
+
 ## Reproduce the build
 
 Run from this directory on Linux with Lean and leanc 4.19.0 on the path. The scripts use the standard library and a temporary build directory. The second command includes the first set of proofs and all ten-reading witness batches.

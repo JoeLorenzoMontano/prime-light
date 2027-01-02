@@ -6,6 +6,10 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## How well did the eight survival predictions work?
+
+A [new forecast](studies/triangles/first-hit/forecast/README.md) used initial list sizes and no fitted survival rates. It predicted 1,898.90 covered scales out of 3,072 and found 1,899. The [chart](studies/triangles/first-hit/forecast/coverage.svg) shows why that agreement hides two offsetting errors. The full first-failure comparison gave $p=0.050785$. [A new argument](studies/triangles/first-hit/notes/first_rates.md) covers the early rates. We still need to explain the distribution of hits across scales and the later rates on prime steps.
+
 ## What changed when the tests ran in order?
 
 A [forecast on 2,048 new scales](studies/triangles/first-hit/successive/README.md) predicted 59.21% coverage from the earlier sample and each new scale's four-prime starting count. The search found 57.91%. A [new draft](studies/triangles/first-hit/notes/fine.md) reconstructs the endpoint asymptotically from position rates measured along the actual surviving lists. The distribution of those rates is unknown. In a separate replay stopping one interval early, simply checking for surviving rows made fewer coverage mistakes than the product of rates.

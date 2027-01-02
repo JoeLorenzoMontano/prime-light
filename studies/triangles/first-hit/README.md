@@ -31,6 +31,12 @@ The [signed triangular counts](tones/spacing.md) form arithmetic progressions on
 
 The [combined test](coordination/README.md) caught a composite that passed the earlier signed-count test even at coprime coordinates. It agreed with the direct search on all 57 hits across the 10,996 archived scales when capped at radius 512. A [mathematical argument](coordination/proof.md) shows why odd parity alone should recover every prime label in the conjectured box outside a vanishing fraction of scales. This leaves a precise correlation question for the grid counts. The [finite Lean check](../lean/ParityFinite.lean) covers grid norms through 10,000.
 
+## Can we forecast survival without training data?
+
+A [test fixed before searching](forecast/README.md) on 3,072 larger prime scales predicted 1,898.90 covered scales and found 1,899. There were 3,064 complete rows against 2,972 predicted. The [coverage breakdown](forecast/decomp.md) shows how the extra hits and their concentration on fewer scales offset each other. The planned first-failure test gave $p=0.050785$.
+
+The [new early estimate](notes/first_rates.md) supplies predicted rates at individual positions through shrinking exponents. A [waiting law for losses](notes/loss_clock.md) considers the next elimination. A [late estimate](notes/late_rates.md) requires a freely varying single reading. For the genuine search, [a signed identity](notes/calibration.md) separates the mean and the effect of dependence on coverage. The full late calibration remains open.
+
 ## Can we follow the rows that survive each round?
 
 The [forecast fixed before a new search](successive/README.md) used rates from the previous 4,096 scales and the number of four-prime rows on each of 2,048 new scales. It predicted 59.21% coverage and found 57.91%. [Lean checked](successive/lean.txt) 1,790 complete rows on 1,186 scales and a separate finite error bound.
