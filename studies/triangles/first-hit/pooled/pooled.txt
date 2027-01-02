@@ -1,0 +1,7 @@
+'PrimeLight.Pooled.single_expansion' does not depend on any axioms
+'PrimeLight.Pooled.double_expansion' does not depend on any axioms
+'PrimeLight.Pooled.first_le' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Pooled.ordered_ge' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Pooled.coverage' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Pooled.signed_coverage' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Pooled.linear_coverage' depends on axioms: [propext, Quot.sound]

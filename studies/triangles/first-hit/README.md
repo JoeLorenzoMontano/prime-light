@@ -4,6 +4,12 @@ Each point of a two-dimensional grid produces a list of numbers. Enlarge the box
 
 **The prediction remains open.** The finite existence theorem below passed Lean. The proposed distribution and the analytic drafts have no such proof. This is AI-assisted exploratory research, with no claim of novelty or independent peer review.
 
+## Can we avoid selecting the last row?
+
+A [fixed-cutoff test](pooled/README.md) used 512 new prime scales and radius 336,000. Lean checked at least 980 genuine rows on 432 scales and 1,970 ordered pairs. The planned two-moment test certified at least 286 scales, giving a 49.15% lower confidence bound for the finite shell. It fell short of a majority.
+
+The [signed count](pooled/MOMENTS.md) subtracts the number of flagged readings from the number of surviving rows. One quadratic average above 6 would suffice for median order at the stated normalization. A proof draft bounds the error in both factorial moments as the screen approaches the square root. The main arithmetic estimate remains open. [Sharp thresholds in the comparison model](pooled/FRONTIER.md) show exactly when two or three flag positions can force a majority at some fixed radius coefficient.
+
 ## What happens to the last candidate?
 
 At radius 265,000, a [new test](levels/README.md) found 2,571 ten-prime rows across 1,458 of 2,048 prime scales in $(2^{42},2^{44}]$. Lean checked the witness lower bounds. The precommitted one-reading audit gave a 47.04% lower confidence bound and failed to certify a majority. A [post-search three-position correction](levels/THREE.md) recovers a sample lower bound of 1,441 covered scales using the full labels.

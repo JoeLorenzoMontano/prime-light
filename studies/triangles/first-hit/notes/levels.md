@@ -15,13 +15,13 @@ $$
 
 In particular $N_a\gg_{t,\chi} L^{10\chi}$ outside this exceptional set. This uses a fixed relative tolerance. It gives no central limit theorem here. The [earlier clock estimate](clock.md) studies fluctuations when $1/a=L^{o(1)}$.
 
-**Late losses.** For fixed $A>0$ set $w=L^{-A-34}$ and partition $[a,1/2-w]$ into $\lceil(1/2-w-a)/w\rceil$ equal intervals. For each interval $(\beta_i,\beta_{i+1}]$ let $n_i=N_{\beta_i}$ on the current scale. Group its surviving positions by center $D=(m/r)Z$. All occurrences of a given center have the same reading. Indeed $3\nmid\operatorname{Re} Z$ by survival, so equality forces equal $|r|$, and positive real parts force equal signs of $r$. A row has no repeated center and a center belongs to at most ten rows. Write $m_{i,D}$ for the number of rows it belongs to now. Let $B_{i,D}=1$ if the common reading has any prime divisor in $(v^{\beta_i},v^{\beta_{i+1}}]$, and zero otherwise. For $k\ge1$ set
+**Late losses.** For fixed $A>0$ set $w=L^{-A-34}$ and partition $[a,1/2-w]$ into $\lceil(1/2-w-a)/w\rceil$ equal intervals. For each interval $(\beta_i,\beta_{i+1}]$ let $n_i=N_{\beta_i}$ on the current scale. Group its surviving positions by center $D=(m/r)Z$. All occurrences of a given center have the same reading. Indeed $3\nmid\operatorname{Re} Z$ by survival, so equality forces equal $|r|$, and positive real parts force equal signs of $r$. For this fixed signed $r$, each $m$ determines a unique start $Z=rD/m$. There are three possible multipliers for $|r|=1$ and two for $|r|=3$. Thus a center belongs to at most **three** rows, with no repetition in any row. Write $m_{i,D}$ for the number of rows it belongs to now. Let $B_{i,D}=1$ if the common reading has any prime divisor in $(v^{\beta_i},v^{\beta_{i+1}}]$, and zero otherwise. For $k\ge1$ set
 
 $$
  J_k=\sum_i\sum_D B_{i,D}\,\mathbf1_{\{n_i-m_{i,D}<k\le n_i\}}.
 $$
 
-No post-interval count is used in its summand. A center contributes when its failure alone would send the count below $k$. For $k=1$, an interval can contribute only when one center belongs to **every** remaining row, in particular when a single row remains. For $k=2$ at most eleven rows can be present. A center with several occurrences requires one divisor test.
+No post-interval count is used in its summand. A center contributes when its failure alone would send the count below $k$. For $k=1$, an interval can contribute only when one center belongs to **every** remaining row, so at most three rows can be present. For $k=2$ at most four rows can be present. A center with several occurrences requires one divisor test. [Section 9](#9-counting-individual-positions) reduces these two tests to lists of exactly one and two rows with a quantified error.
 
 With $K=\lfloor L^{5\chi}\rfloor$,
 
@@ -162,7 +162,7 @@ In a single stage put $b=\sum_D B_{i,D}$, let $n'$ be the next count, and let $j
 $$
  \mathbf1_{\{n_i\ge k\}}-\mathbf1_{\{n'\ge k\}}=j_k
 $$
-for every $k$, including when one shared center removes several rows. If $b\ge2$, each individual removal is contained in the union of removals, so the true crossing is one wherever $j_k>0$. At any one threshold the absolute discrepancy is at most $b-1\le\binom b2$ when $b\ge2$, since $0\le j_k\le b$. Both $\sum_k j_k$ and the true number of crossed levels are at most $10b$. The sum of absolute discrepancies is at most $20b\le40\binom b2$. This uses no probabilistic hypothesis.
+for every $k$, including when one shared center removes several rows. If $b\ge2$, each individual removal is contained in the union of removals, so the true crossing is one wherever $j_k>0$. At any one threshold the absolute discrepancy is at most $b-1\le\binom b2$ when $b\ge2$, since $0\le j_k\le b$. For the sum over thresholds, cancel one failed group's crossing indicators against the true crossings. The remaining true losses and remaining charges each sum to at most the total size of the other groups. Each group has size at most three, so the sum of absolute discrepancies is at most $6(b-1)\le6\binom b2$ for $b\ge1$. This uses no probabilistic hypothesis.
 
 Sum over the mesh. The initial list falls below $K$ with probability smaller than every fixed inverse power of $L$ by (1). The omitted terminal interval changes any threshold with probability at most the second bound in (7). Hence, even with weights $1+k$, the expected discrepancy through $K$ is at most
 $$
@@ -172,6 +172,48 @@ With the stated mesh, both terms are $O(L^{-A})$. This proves (2) and the weight
 
 ## 8. Formal scope and a fixed terminal cutoff
 
-[LevelLoss.lean](../../lean/LevelLoss.lean) verifies single-row flag accounting and telescoping of finite bounds, allowing different rows to carry the same flag. [SharedLoss.lean](../../lean/SharedLoss.lean) verifies the grouped version. In §7 one can improve 40 to 20. Keep one failed group of size $m$, whose crossing intervals lie inside the true losses. The excess and remaining true losses together have total at most twice the sum of the other group sizes, bounded by $20(b-1)$ when $b>0$. The two [formal](../levels/formal.txt) [records](../levels/shared.txt) do not include any distribution estimates.
+[LevelLoss.lean](../../lean/LevelLoss.lean) verifies single-row flag accounting and telescoping of finite bounds, allowing different rows to carry the same flag. [SharedLoss.lean](../../lean/SharedLoss.lean) verifies the grouped version. Its theorem `residual` gives the bound by twice the remaining group mass in §7. The recorded `all_levels` theorem uses the more general cap ten and constant twenty. The cap three and constant six here follow from the geometry in §1. The two [formal](../levels/formal.txt) [records](../levels/shared.txt) do not include any distribution estimates.
 
 For the [explicit final interval](../levels/TERMINAL.md), replace the endpoint $1/2-w$ by a fixed $b<1/2$ above the starting exponent and partition up to $b$ with maximum width $w$. Equations (2)–(3) then apply with $X$ replaced by $N_b$ and without the omitted-interval term. This use of $b$ denotes the terminal exponent, separate from the count of failed groups in §7.
+
+## 9. Counting individual positions
+
+Fix $0<\chi<1/5$ and use the mesh and $K$ from §1. Count flagged positions separately, including each occurrence of a shared reading, and use only intervals starting with exactly $k$ rows. This gives
+$$
+ J_k^*=\sum_i\mathbf1_{\{n_i=k\}}\sum_D m_{i,D}B_{i,D}.
+$$
+The inner sum can be taken directly over the ten positions of each remaining row. For genuine prime steps,
+$$
+ \mathbb E\sum_{k=1}^K(1+k)
+ \left|J_k^*-\mathbf1_{\{X<k\}}\right|
+ \ll_{t,\chi,A} L^{-A}+L^{-4+20\chi}. \tag{8}
+$$
+In particular, for any $0<\eta<4$, take $A\ge4$ and $0<\chi\le\eta/20$ to obtain $O(L^{-4+\eta})$. Both moment identities in (3) hold with $J_k^*$ and this error. The signed criterion (4) then uses only lists of exactly one and two rows. Estimating the average on these selected lists remains open.
+
+**Pairs at the initial cutoff.** Let $P_a$ count unordered pairs of distinct rows surviving at $a$ with at least one shared center. We claim
+$$
+ \mathbb E P_a\ll_{t,\chi} L^{-4+15\chi}. \tag{9}
+$$
+By §1 each such pair has starts $Z,5^u Z$ with $u=1$ or $2$ after ordering. At each sign the exponents of 5 for $|r|=1$ form $\{0,1,2\}$, and those for $|r|=3$ form $\{1,2\}$. The second row shifts both sets by $u$. Thus the two rows share six centers for $u=1$ or two for $u=2$, leaving $M=14$ or $18$ distinct centers respectively.
+
+Apply the [square over ideals](../prior/PRIME_UPPER.md#3-a-square-over-ideals) to one reading at each distinct center and the step, with dimension $d=M+1$ and support
+$$
+ D_0=\exp(L^{1-\chi})=S^{o(1)}.
+$$
+Every initial survivor avoids the forbidden classes at all supported prime ideals. Indeed $D_0\le v^a$ for every reading, the underlying rational prime is at most the ideal norm, and the prime step exceeds $D_0$. Take a sufficiently large fixed small-prime cutoff $z$ as in that proof. Its boundary estimate $O_{z,d,\epsilon}((SD_0+D_0^2)D_0^{2\epsilon})$ is $S^{1+o(1)}$ for fixed $\epsilon>0$. The [denominator estimate](../prior/PRIME_UPPER.md#4-size-of-the-denominator) gives $G\gg_{z,d}(\log D_0)^d/W_z$, where
+$$
+ W_z=\prod_{\substack{p>z\\p\mid\Delta}}(1-d/p)^{-2}
+$$
+and $\Delta$ is the product of norms of cleared nonzero center differences including differences from zero. The main term of the squared sum is $O(S^2 G)$ and $G\ge1$. Bounding positive steps by the full lattice count, dividing by $G^2$ and then by $\gg S^2/L$ prime steps gives for each pair
+$$
+ \Pr(\text{both survive at }a)
+ \ll_{z,d} W_z L^{-M+(M+1)\chi}+S^{-1+o(1)}.
+$$
+Each cleared difference is a fixed nonzero integer multiple of $Z$. Hence the [one-variable packing estimate](../prior/PRIME_UPPER.md#5-averaging-and-overlaps) gives $\sum_Z W_z\ll_t L^{10}$ over the box for each dilation. Since $M\ge14$ and $\chi<1$, summing proves (9).
+
+**Accounting for repeated positions.** A failed group of size $m$ contributes one unit to each of the $m$ levels ending at $n_i$ in $J_k$, and $m$ units to level $n_i$ in $J_k^*$. Its unweighted absolute difference over all levels is $2(m-1)\le2\binom m2$. Each pair in this last count was present at $a$. Each common center can fail only once along the mesh because all rows containing it then disappear. Each pair has at most six common centers. Consequently, on every scale,
+$$
+ \sum_{k\le K}(1+k)|J_k^*-J_k|
+ \le 12(1+K)P_a.
+$$
+Taking expectations, using (9) and $K\le L^{5\chi}$, then applying the weighted form of (2) proves (8). The factor $1+K$ can be omitted for unweighted sums, giving an error $O(L^{-A}+L^{-4+15\chi})$ for the two individual thresholds in (4).

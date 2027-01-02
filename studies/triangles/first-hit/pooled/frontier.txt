@@ -1,0 +1,9 @@
+two-position beta (472250764945/10^12, 472250764946/10^12)
+cubic u in (0.1050630581820, 0.1050630581821)
+three-position beta (470684370706/10^12, 470684370707/10^12)
+positive coverage beta (434276143181/10^12, 434276143182/10^12)
+dual inequalities and 206 mixed projection tests passed
+s=2 mean between 1804902 and 1804903 millionths
+s=2 diagonal between 2238240 and 2238241 millionths
+s=2 coverage floor between 594867 and 594868 millionths
+s=2 excess cross budget between 1138405 and 1138406 millionths

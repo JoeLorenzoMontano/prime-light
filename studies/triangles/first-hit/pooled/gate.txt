@@ -1,0 +1,4 @@
+'PrimeLight.CubicGate.expansion' does not depend on any axioms
+'PrimeLight.CubicGate.gate' depends on axioms: [propext]
+'PrimeLight.CubicGate.square_bound' depends on axioms: [propext, Quot.sound]
+'PrimeLight.CubicGate.miss_bound' depends on axioms: [propext, Quot.sound]

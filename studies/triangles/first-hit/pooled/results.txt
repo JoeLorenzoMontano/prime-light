@@ -1,0 +1,11 @@
+scales radius 512 336000
+marks d=0..10 980 450 80 10 0 0 0 0 0 0 0
+survivors flags signed signed_square positive 1520 640 880 2738 397
+diagonal cross 1100 1638
+signed mean, variance 55/32 2451/1024
+cross/N - (signed/N)^2 251/1024
+primary numerator / 12, ceiling 3422 286
+one-sided finite 99% lower 0.491532312 greater than half False
+secondary sum P, sum Q, ceiling 980 22229/10 305
+genuine rows pairs covered 980 1970 432
+signed deficit in rows, absolute second factorial discrepancy 100 212

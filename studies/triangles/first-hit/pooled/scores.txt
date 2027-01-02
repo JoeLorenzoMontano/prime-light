@@ -1,0 +1,2 @@
+'PrimeLight.PooledData.primary' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.PooledData.secondary' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]

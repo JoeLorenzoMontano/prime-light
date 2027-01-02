@@ -1,0 +1,2 @@
+512-bin check matched all fixed-screen counts and marks
+false rows, multiple flagged positions 540 90

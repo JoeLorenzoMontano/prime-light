@@ -1,0 +1,3 @@
+sums A0 A1 A2 1520 1456 12550/9
+sums B00 B10 B11 4738 45411/10 217629/50
+single contribution, cross, difference 5060 1638 3422
