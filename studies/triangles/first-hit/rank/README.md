@@ -19,6 +19,8 @@ All 2,048 lists were longer than 231. The scanner retained 888,355 starts in tot
 
 **Count versus order.** Holding each list's hit total fixed and permuting the labels leaves a gap of just 3.40 covered scales at rank 231, or 0.21 conditional standard deviations. A [post hoc calculation](shuffle.py) applies that comparison to the primary statistic itself. Under the shuffle, the first-hit probability at $i$ on a list with $x>0$ hits is $\binom{A-i}{x-1}/\binom Ax$. Including the no-hit mass through the cutoff gives [expected $D=0.01962$](shuffle.txt). The observed value is 0.79 conditional standard deviations above that. Thus much of the discrepancy is consistent with the observed number of hits per list. We have little evidence for an unusual ordering given those counts.
 
+**A wider, retrospective comparison.** At rank 231 the conditional ordering gap was small. A [scan across the fractions of each list](prefix.md) found larger departures at other cutoffs. After pooling all 4,096 searches, the observed coverage exceeded the shuffle prediction by as much as 2.41 percentage points near the first third of the list. The simulation accounts for scanning fractions, while the broader analysis choices were made after seeing the data.
+
 ### What happened to the radius?
 
 As a descriptive check after the primary test, we used the [existing size-adjusted forecast](../model.md) without fitting any parameters to this sample. The table counts scales with at least one hit. Predictions are rounded to the nearest scale.
@@ -77,3 +79,5 @@ The first repeats the statistics from the checked-in lists, the fixed job hash a
 * [Exploratory extraction](extract.py) compares every genuine coordinate against the archived witnesses. [List sizes and ranks](ranks.txt) use pairs of columns for each cutoff in the order shown in the table. [Scorer](score.py) and [full results](results.txt) include finite checks with exact small subsets and censored lists.
 * [Fixed plan](PLAN.md) · [Sample generator](plan.py) · [Full search](../isolation/pool.cpp) · [Factor recording](../isolation/near.inc) · [Verification](verify.py) · [New list counts, first ranks and genuine coordinates](follow.txt) · [Scorer](follow.py) · [Primary output](follow-results.txt).
 * [Independent four-box check](subset.txt) uses the [alternative walk](../isolation/direct.cpp) with [cube-root tests](../probe/check_subset.py) and the band guard set to 19. All remaining boxes depend on the main enumeration for completeness. The second calculation of the readings and SymPy checks verify the retained rows. They cannot reveal omitted rows.
+
+[Animation source and data](movie/README.md) reproduce the individual search, the sample and the comparison of the original and scaled grids.

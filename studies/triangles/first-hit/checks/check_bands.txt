@@ -1,0 +1,3 @@
+Display points, swap domain and within-band displacements 465 909 27870
+Pairwise full ranks in doubled examples 127756
+Local translation tests 1272

@@ -39,7 +39,16 @@ A [new proof draft](notes/clock.md) orders the starts left after an early diviso
 
 A [second draft](notes/thinning.md) derives a geometric waiting law in a smaller box between two restricted divisor cutoffs. Continuing that argument to genuine primes would exceed the range of its estimates. The [finite checks](checks/check_clock.txt) verify local averages, a truncation bound and the rank identities.
 
-On [2,048 fresh scales](rank/README.md) the search found 4,740 genuine hits on 1,837 scales. A test fixed in advance found a small excess of early hits relative to a simple conversion model. By rank 231 we saw 1,452 covered scales against 1,429 predicted. Conditioning on the hit total in each list brought the prediction to 1,449. The order alone showed little discrepancy. At the individual leading median radii only 572 scales had a hit, close to the finite forecast of 567 and far from the limiting target of 1,024.
+On [2,048 fresh scales](rank/README.md) the search found 4,740 genuine hits on 1,837 scales. A test fixed in advance found a small excess of early hits relative to a simple conversion model. By rank 231 we saw 1,452 covered scales against 1,429 predicted. Conditioning on the hit total in each list brought the prediction to 1,449. The order alone showed little discrepancy at that rank. A [retrospective scan](rank/prefix.md) found a 2.41 percentage point discrepancy near the first third of the list across all 4,096 searches. At the individual leading median radii only 572 scales had a hit, close to the finite forecast of 567 and far from the limiting target of 1,024.
+
+## Two versions with genuine prime readings
+
+Both drafts use [Kai’s theorem on simultaneous prime values](https://arxiv.org/pdf/2306.16983v5#page=54). The extra averaging makes a difference.
+
+* [Multiplying the entire grid](notes/scaled.md) by one independent point of prime norm gives the predicted first-hit law in grid steps and independent Poisson limits across finitely many fixed depths. The grid keeps its shape in the complex plane, while its physical spacing grows. [Arithmetic checks](checks/check_scaled.txt) include a ten-prime hit on a sublattice of index 31.
+* [Swapping whole bands](notes/bands.md) moves large neighborhoods together using a single random vector. All genuine hits in the large box remain present. The draft obtains the first-hit law in the rearranged order. [Finite checks](checks/check_bands.txt) test the swaps and local calculations.
+
+Neither argument allows dropping the extra variable. Both await independent mathematical review.
 
 ## First sample of 3,008 scales
 
@@ -157,6 +166,9 @@ python3 -I -B checks/check_parity.py | cmp checks/check_parity.txt -
 python3 -B checks/check_shifted.py | cmp checks/check_shifted.txt -
 python3 -B checks/occupancy.py | cmp checks/occupancy.txt -
 bash rank/replay.sh --quick
+bash rank/prefix.sh
+python3 -B checks/check_scaled.py | cmp checks/check_scaled.txt -
+python3 -B checks/check_bands.py | cmp checks/check_bands.txt -
 bash density/replay.sh quick
 python3 -I -B checks/check_origin.py | cmp checks/check_origin.txt -
 python3 -I -B checks/check_radial.py

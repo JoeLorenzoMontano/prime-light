@@ -1,0 +1,4 @@
+Two-copy nonzero minor tests 1190
+Ten-position unit identities 568096
+First selected example h, H, A, N(A), Z, AZ 888552782209 (218569, 529396) (2, 3) 31 (66241, 13713) (9065, 226149)
+Distinct archived hits with a tested multiplier 1650
