@@ -1,0 +1,11 @@
+support log_y <= 59 transfer limit 59.7
+CDF lower bounds F10(27), F20(29.5) 999999998678587494 996973967376421665 units 1000000000000000000
+mean deficit, excess, pair upper factor 6.60706255e-09 2.64282502e-09 1.00303522
+cap 9 discard ceiling 0.897122725 mean floor 0.102877268
+mu=1000 coverage floor 71 / 1000
+cap 10 discard ceiling 0.387795647 mean floor 0.612204346
+mu=1000 coverage floor 580 / 1000
+cap 11 discard ceiling 0.155206804 mean floor 0.844793189
+mu=1000 coverage floor 813 / 1000
+cap 12 discard ceiling 0.058065067 mean floor 0.941934926
+mu=1000 coverage floor 910 / 1000

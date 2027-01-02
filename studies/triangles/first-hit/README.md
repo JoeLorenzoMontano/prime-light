@@ -4,6 +4,12 @@ Each point of a two-dimensional grid produces a list of numbers. Enlarge the box
 
 **The prediction remains open.** The finite existence theorem below passed Lean. The proposed distribution and the analytic drafts have no such proof. This is AI-assisted exploratory research, with no claim of novelty or independent peer review.
 
+## How much genuine survival can we certify?
+
+A [new precommitted test](survival/README.md) found 2,030 hits on 1,290 of 2,048 prime scales at radius 190,000. Lean checked lower bounds on hits, ordered pairs and coverage. Under uniform sampling without replacement the simultaneous 99% lower bounds for the finite shell were 0.859 hits per scale and 59.39% coverage. The [survival inequalities](survival/HAZARDS.md) isolate a missing estimate for the limiting genuine mean. The [two-gap argument](notes/gap_pairs.md) uses the triangular geometry to bound simultaneous very late failures.
+
+A [separate proof draft](survival/FACTORS.md) reaches median order $(\log h)^5$ with a genuine prime scale and **at most ten prime factors per reading**, subject to a small-factor cutoff and squarefreeness. It permits composite readings. The original ten-prime law remains conjectural.
+
 ## What Lean checked
 
 For every prime $h\equiv1\pmod 6$ through 250,000, at least one point within radius 520,184 produces ten primes. The [10,996 witnesses](../data/full_range.csv) can be checked without trusting the search that found them.

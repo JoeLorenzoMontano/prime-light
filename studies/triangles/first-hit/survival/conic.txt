@@ -1,0 +1,3 @@
+'PrimeLight.GapConic.gram' depends on axioms: [propext, Quot.sound]
+'PrimeLight.GapConic.projection' depends on axioms: [propext, Quot.sound]
+'PrimeLight.GapConic.conic' depends on axioms: [propext, Quot.sound]

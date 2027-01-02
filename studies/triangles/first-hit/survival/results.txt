@@ -1,0 +1,11 @@
+forecast overlap 0
+placement overlap 0
+stages 385749 220836 124250 68331 36472 19159 9563 4547 2030
+steps hits ordered_pairs occupied 2048 2030 1998 1290
+sample mean factorial2 coverage 0.9912109375 0.9755859375 0.6298828125
+cap 3 sum 1981 mean 0.96728515625 99% joint lower 0.859387934
+cap 1 sum 1290 mean 0.6298828125 99% joint lower 0.593917072
+reference hits, inclusive upper tail 1992.313562 0.20146357
+independent rows reference ordered_pairs occupied 1958.674615 1270.003748
+at observed hit rate, uniform assignment without replacement
+ordered_pairs occupied 2032.479261 1284.229488

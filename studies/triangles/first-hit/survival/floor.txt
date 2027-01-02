@@ -1,0 +1,5 @@
+'PrimeLight.HazardFloor.factors' depends on axioms: [propext]
+'PrimeLight.HazardFloor.step' depends on axioms: [propext, Quot.sound]
+'PrimeLight.HazardFloor.floor_bound' depends on axioms: [propext, Quot.sound]
+'PrimeLight.HazardFloor.exact_floor' depends on axioms: [propext, Quot.sound]
+'PrimeLight.HazardFloor.measured_floor' depends on axioms: [propext, Quot.sound]
