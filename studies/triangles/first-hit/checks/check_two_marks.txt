@@ -1,0 +1,4 @@
+Frequency differences checked 2976
+Split local factors checked 150
+Inverse-graph fourth moments checked 9
+Overlapping candidate cases checked 2616

@@ -1,0 +1,5 @@
+epsilon_1000 retained hits covered N B shared_first_pair raw_wrong once_wrong
+5 2699 2218 889 760 28 0 171 28
+Primary probability per pair, expected count, two-sided tail: 0.032276659991 24.530261594 0.528902706305
+1 2305 2218 889 675 2 0 30 2
+10 3261 2218 889 844 92 0 301 92
