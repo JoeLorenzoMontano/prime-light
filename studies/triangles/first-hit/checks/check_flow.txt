@@ -1,0 +1,4 @@
+prime scales=289, depth=0, radius=3
+intervals=2, count TV=0.151128, bound=0.885813, scalar remainder=0.059392, bound=1.377451
+intervals=5, count TV=0.050621, bound=0.311419, scalar remainder=0.011473, bound=0.483076
+intervals=10, count TV=0.024229, bound=0.159170, scalar remainder=0.005472, bound=0.246090

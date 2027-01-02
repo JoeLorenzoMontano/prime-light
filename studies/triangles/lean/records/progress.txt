@@ -1,0 +1,50 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'PrimeLight.Endpoint.nodup_distinct' depends on axioms: [propext]
+'PrimeLight.Endpoint.exact_of_budget' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Endpoint.error_requires_more' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Endpoint.sample_pair_bound' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Endpoint.screen_preserves' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.truncated' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.marked_lower' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.tail_bound' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.adjacent' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.recurrence' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.advance' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Empty.propagate' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Empty.partition' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Empty.void' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.short_le' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.short_tail' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Recurrence.short_pairs' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Eighteen.prime_of_check' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Eighteen.first_witness' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Eighteen.second_witness' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Eighteen.second_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.AllTen.every_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.AllTen.every_prime_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.TenEndpoint.recover_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.TenEndpoint.passes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.TenEndpoint.screen_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.TenEndpoint.radius_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.TenEndpoint.one_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.TenEndpoint.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.TenEndpoint.valid_of_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.TenEndpoint.first_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.TenEndpoint.original_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+E4 OK
+E3 OK
+E0 OK
+E2 OK
+E1 OK
+E5 OK
+L0 OK
+L2 OK
+L1 OK
+L3 OK
+L4 OK
+L5 OK
+'PrimeLight.Revised.corrected_bound' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+RevisedTen OK
+("extended scales and radius bound", 8440, 520184)
+'PrimeLight.Extension.extended_bound' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.through_250000' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

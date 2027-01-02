@@ -15,6 +15,16 @@ For every prime $h\equiv1\pmod 6$ through 250,000, at least one point within rad
 
 The two checks use Lean 4.19.0 with native evaluation. The CSV records the search's first radius. Lean verifies existence inside a box, leaving the exclusion of smaller boxes to the search. The [earlier screening error](../bridge/fives/FILTER.md) missed valid starts. Its correction reduced 1,235 radii through 50,000. [Reproduce the checks](#replay).
 
+The [combined theorem](../lean/Through250k.lean) now covers the entire range in one statement. Lean also checks an [error bound for the original ten-reading search](../lean/Original.lean) and a [conditional estimate of the empty fraction](../lean/Empty.lean). See [what is proved and how to rerun it](../lean/PROGRESS.md).
+
+## What would close the gap?
+
+A proof needs to control **how often** a box contains a genuine hit as the scale increases. One [finite error bound](notes/empty.md) uses an upper bound on the number of pairs of hits and lower bounds on the number of hits contributed by searches above each count threshold. The first threshold already requires a lower bound on the average number of hits. These arithmetic estimates remain open.
+
+A [second route](notes/flow.md) follows one reading through short intervals of possible divisors. It would suffice to control its chance of failing when a random selection isolates its row. The draft shows how errors accumulate across intervals and leaves the needed conditional rates open. In a [retrospective comparison](notes/flow.md#7-replaying-the-ten-reading-search-and-transferring-rates-between-bands), using measured rates from one band to estimate the empty fraction in the other gave absolute errors of 0.160 and 0.072 percentage points. Each calculation still requires the target band’s initial counts.
+
+The [inspection replay](endpoint/README.md#5-checking-additional-rows) measures how extra row checks affect the first radius. Analytic drafts bound the error [at individual radii and for several inspections](notes/local.md) and give [two randomized estimates](notes/ordered.md). These comparisons still depend on knowing which rows survive a substantial divisor screen.
+
 ## Definition and conjecture
 
 Write $h=c^2+3d^2$ with positive integers $c,d$. At integer coordinates $a>0,b$ measure radius by $\max(a,|b|)$. Compute

@@ -72,3 +72,20 @@ For full regeneration, set the two trace paths to the raw traces of the [earlier
 ~~~bash
 python3 -B collect.py "$TRACE18" "$TRACE19" | cmp near.txt -
 ~~~
+
+## 5. Checking additional rows
+
+After a failed test, repeat the same shared-center deletion up to $n$ times. If no genuine row has been verified at that point, return the first remaining row unchecked or none if empty. The [Lean proof](../../lean/Original.lean) shows that an error requires at least $n+1$ distinct composite centers. [Proof details and assumptions](../../lean/PROGRESS.md). An [analytic extension](../notes/local.md) estimates the arithmetic probability of this event.
+
+Here are the numbers of **incorrect first radii out of 3,072 searches**. This retrospective replay uses the same two search caps as before. Missing hits and spurious hits inside the cap count as errors.
+
+| Divisor exponent | No checks | One | Two | Three | Four | Five |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.499 | 105 | 2 | 1 | 0 | 0 | 0 |
+| 0.495 | 512 | 72 | 13 | 2 | 0 | 0 |
+| 0.490 | 958 | 258 | 60 | 17 | 3 | 1 |
+| 0.475 | 1,878 | 1,132 | 658 | 351 | 185 | 89 |
+
+A cutoff of 0.499 tests divisors almost to the square root of each reading. That is a strong screen in its own right. Three extra inspections fixed the last error on this sample only. The looser cutoffs show why the distinction matters.
+
+Run [budget.py](budget.py) with Python and SymPy from this directory. It rechecks the saved positions, reconstructs the failures and verifies the inequality at each budget. It does not repeat the original grid search. See [all nine cutoffs](budget.txt).

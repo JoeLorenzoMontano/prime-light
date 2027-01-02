@@ -1,5 +1,7 @@
 # Divisor sums and the gap between factors
 
+See [the proof status and replay instructions](PROGRESS.md) for the combined witness theorem, the ordered screening rule and the conditional probability bound. Run `JOBS=5 bash check_progress.sh` to reproduce the [full build](records/progress.txt).
+
 ## Ten prime readings through 250,000
 
 [RevisedTen.lean](RevisedTen.lean) proves the existence of a start within 390,866 for the first 2,556 eligible prime scales. [Extension.lean](Extension.lean) gives the bound 520,184 for the next 8,440 scales through 250,000. Each result concerns a common start giving ten distinct prime readings, all above 7 and different from the scale. The first-hit distribution and the minimality of individual reported radii remain outside these statements.
