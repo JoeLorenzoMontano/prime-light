@@ -1,0 +1,7 @@
+# Independent rate check after a flag
+
+The 2,048-scale [first stage](PLAN.md) found 4,269 genuine ten-prime starts at the largest cutoffs versus 4,407.94 predicted, about 3.15% low. All five bands were low. At the corresponding cutoffs the earlier 2,304-scale study was about 2.64% low. The follow-up checks whether that shortfall repeats on new data. The first stage has been opened. This record fixes the follow-up before its search, without independent registration.
+
+Use 3,072 new scales in each of bands 14 and 15, seed 20270101588, radii 130,000 and 140,000 fixed near twice the respective size-adjusted medians. These bands were selected for computational cost and do not intersect either previous ten-prime study or the first stage. [Input hashes and predictions](followup.csv) come from [this generator](followup.py). Count every success as before. Independently verify the witnesses.
+
+The sole primary outcome is the pooled count of successful starts at the fixed cutoffs. Use the 64-node integrated forecast, $\Lambda=10827.353942$ after rounding. Compare the observed total $M$ to both $\Lambda$ and $0.97\Lambda$ using $(M-\mu)/\sqrt{\mu}$ for each model mean $\mu$. Flag absolute deviations above two as before. These comparisons test the unadjusted forecast and a fixed illustrative 3% deficit. They can flag both, one or neither. Do not pool this comparison with the observations that motivated it. The 32-node calculation, coverage, conditional occupancy and band splits are descriptive. Interpret a result only at these finite scales.
