@@ -1,0 +1,5 @@
+'PrimeLight.GridParity.parity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.GridParity.not_divisible' depends on axioms: [propext]
+'PrimeLight.GridParity.reject_power' depends on axioms: [propext, Quot.sound]
+'PrimeLight.GridParity.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.GridParity.row' depends on axioms: [propext, Classical.choice, Quot.sound]

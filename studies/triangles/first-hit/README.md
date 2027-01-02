@@ -27,6 +27,10 @@ The [mean and pair calculation](notes/hazards.md) asks how often a single readin
 
 The [signed triangular counts](tones/spacing.md) form arithmetic progressions on each successful stage, with step magnitude $12d$ and alternating direction. On a separate sample of 2,048 prime scales the [fixed Riemann score](tones/README.md) won 893 of 1,769 comparisons, consistent with chance. Previously measured failure rates predicted 4,644 hits from the new screened totals. The search found 4,629. [Lean checked](tones/lean.txt) the witness lower bounds and the coordinate algebra. A [draft estimate](notes/logmass.md) gives partial information about large prime factors simultaneously in all ten readings.
 
+## Can another grid count remove the errors?
+
+The [combined test](coordination/README.md) caught a composite that passed the earlier signed-count test even at coprime coordinates. It agreed with the direct search on all 57 hits across the 10,996 archived scales when capped at radius 512. A [mathematical argument](coordination/proof.md) shows why odd parity alone should recover every prime label in the conjectured box outside a vanishing fraction of scales. This leaves a precise correlation question for the grid counts. The [finite Lean check](../lean/ParityFinite.lean) covers grid norms through 10,000.
+
 ## What would close the gap?
 
 A proof needs to control **how often** a box contains a genuine hit as the scale increases. One [finite error bound](notes/empty.md) uses an upper bound on the number of pairs of hits and lower bounds on the number of hits contributed by searches above each count threshold. The first threshold already requires a lower bound on the average number of hits. These arithmetic estimates remain open.

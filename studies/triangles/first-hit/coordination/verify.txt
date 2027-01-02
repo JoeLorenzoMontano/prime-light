@@ -1,0 +1,17 @@
+49 signed_count 9 predicted 2
+archived censored radii matched 10996
+combined wave radii matched 10996
+scale c d false_radius archived_radius 16447 118 29 91 171500
+a b 91 91
+m r x y n T prime primitive_positive_count
+1 -1 178 -27 33871 356 1 1
+1 1 4 209 131059 8 1 1
+5 -3 716 101 543259 -1432 1 1
+5 -1 542 337 634471 -1084 1 1
+5 1 368 573 1120411 -736 0 4
+composite {19: 1, 109: 1, 541: 1} primitive_reps [(644, 485), (472, 547), (368, 573), (172, 603)]
+5 3 194 809 2001079 -388 1 1
+25 -3 2536 1921 17502019 5072 1 1
+25 -1 2362 2157 19536991 4724 1 1
+25 1 2188 2393 21966691 4376 1 1
+25 3 2014 2629 24791119 4028 1 1

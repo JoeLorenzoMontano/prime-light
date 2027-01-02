@@ -4,6 +4,8 @@
 
 The [additional wave comparison](../first-hit/tones/README.md) has a [separate build](../first-hit/tones/check_lean.sh) and [run record](../first-hit/tones/lean.txt). [ToneSpacing](ToneSpacing.lean) checks the consequences of the coordinate formula and the example at 13. [Mirror](Mirror.lean) checks cancellation for the raw readings. The wave formulas and analytic estimates are separate.
 
+[ParityFinite](ParityFinite.lean) checks the two grid statistics against the divisor definition of a prime through 10,000. [GridParity](GridParity.lean) proves their joint implication under explicit representation and recurrence inputs. [AngleLock](AngleLock.lean) verifies uniqueness in the signed-count argument. See the [scope and separate build](../first-hit/coordination/README.md#what-lean-verified) for these three files.
+
 ## Reproduce the build
 
 Run from this directory on Linux with Lean and leanc 4.19.0 on the path. The scripts use the standard library and a temporary build directory. The second command includes the first set of proofs and all ten-reading witness batches.

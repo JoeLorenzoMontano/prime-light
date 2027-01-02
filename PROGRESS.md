@@ -6,6 +6,10 @@ Eight frequencies led us back to a nearly circular wall and a wave speed almost 
 
 Everything here comes from mathematical models, numerical solvers and simulated signals. We have no measurements from a physical prototype.
 
+## Can grid counts recognize a whole row?
+
+The [two-count test](studies/triangles/first-hit/coordination/README.md) combines the signed triangular coefficient with the parity of a grid count. The signed test alone accepted a composite in an otherwise successful row at scale 16,447. Together the counts matched the prime labels at all tested grid points through one billion. Lean verified the finite grid rule through 10,000. A [proof draft](studies/triangles/first-hit/coordination/proof.md) reduces the first-hit law to a question about odd counts occurring together. That limiting frequency remains open.
+
 ## What survived from the original frequencies?
 
 The [signed counts from triangular waves](studies/triangles/first-hit/tones/spacing.md) change in equal steps on each successful stage. At scale 13 the step is 24 and reverses after each stretch. The prime gaps themselves vary. A [separate test of 1,000 Riemann tones](studies/triangles/first-hit/tones/README.md) picked the genuine row in 50.48% of comparisons, consistent with chance. Lean verified the spacing arithmetic and at least 4,629 hits across 2,048 further scales.

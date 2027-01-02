@@ -1,0 +1,5 @@
+'PrimeLight.AngleLock.off_axis' depends on axioms: [propext]
+'PrimeLight.AngleLock.collinear' depends on axioms: [propext, Quot.sound]
+'PrimeLight.AngleLock.same_norm' depends on axioms: [propext, Quot.sound]
+'PrimeLight.AngleLock.unique' depends on axioms: [propext, Quot.sound]
+'PrimeLight.AngleLock.unique_of_prime' depends on axioms: [propext, Quot.sound]

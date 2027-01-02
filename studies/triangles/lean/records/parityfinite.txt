@@ -1,0 +1,2 @@
+'PrimeLight.ParityFinite.test_iff' depends on axioms: [propext, Quot.sound]
+'PrimeLight.ParityFinite.through_10000' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
