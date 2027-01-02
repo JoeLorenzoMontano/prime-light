@@ -1,0 +1,18 @@
+N g M support_prime support_lattice 58 8 847 57.875 115.875
+mean_deficit mean_excess pair_ceiling 1.697586802e-08 6.790347197e-09 1.00475402
+costs summed over ten readings 0.7211588972013387 0.27318136928179
+cap9 mean >= 2788 /10000 coverage >= 240 /1000
+cap10 mean >= 7268 /10000 coverage >= 688 /1000
+cap10_at_most_two_tens mean >= 5774 /10000 coverage >= 539 /1000
+aggregate threshold 85 cost 0.031122808640032296
+cap10_and_total84 mean >= 6956 /10000 coverage >= 657 /1000
+mixed_and_total84 mean >= 5463 /10000 coverage >= 508 /1000
+aggregate threshold 83 cost 0.04727015458565778
+cap10_and_total82 mean >= 6795 /10000 coverage >= 641 /1000
+mixed_and_total82 mean >= 5302 /10000 coverage >= 492 /1000
+aggregate threshold 81 cost 0.07078331795911293
+cap10_and_total80 mean >= 6560 /10000 coverage >= 618 /1000
+mixed_and_total80 mean >= 5067 /10000 coverage >= 468 /1000
+aggregate threshold 79 cost 0.10358446594177885
+cap10_and_total78 mean >= 6232 /10000 coverage >= 585 /1000
+mixed_and_total78 mean >= 4739 /10000 coverage >= 435 /1000

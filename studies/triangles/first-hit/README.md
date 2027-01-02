@@ -4,6 +4,12 @@ Each point of a two-dimensional grid produces a list of numbers. Enlarge the box
 
 **The prediction remains open.** The finite existence theorem below passed Lean. The proposed distribution and the analytic drafts have no such proof. This is AI-assisted exploratory research, with no claim of novelty or independent peer review.
 
+## What happens to the last candidate?
+
+At radius 265,000, a [new test](levels/README.md) found 2,571 ten-prime rows across 1,458 of 2,048 prime scales in $(2^{42},2^{44}]$. Lean checked the witness lower bounds. The precommitted one-reading audit gave a 47.04% lower confidence bound and failed to certify a majority. A [post-search three-position correction](levels/THREE.md) recovers a sample lower bound of 1,441 covered scales using the full labels.
+
+The [crossing argument](notes/levels.md) follows the last few rows and treats shared readings explicitly. A [last-interval estimate](levels/TERMINAL.md) gives concrete sufficient targets for the genuine median. The large-shell lower bound is open. A separate [sieve draft](levels/CAPS.md) allows at most two readings with ten factors, at most nine factors in the remaining readings, and at most 84 across the row.
+
 ## How much genuine survival can we certify?
 
 A [new precommitted test](survival/README.md) found 2,030 hits on 1,290 of 2,048 prime scales at radius 190,000. Lean checked lower bounds on hits, ordered pairs and coverage. Under uniform sampling without replacement the simultaneous 99% lower bounds for the finite shell were 0.859 hits per scale and 59.39% coverage. The [survival inequalities](survival/HAZARDS.md) isolate a missing estimate for the limiting genuine mean. The [two-gap argument](notes/gap_pairs.md) uses the triangular geometry to bound simultaneous very late failures.

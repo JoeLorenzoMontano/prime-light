@@ -1,0 +1,6 @@
+missing singles pairs triples 10 835 312 74
+selected actual true, covered 1449 1458
+linear coverage floor 1203 of 2048 0.58740234
+quadratic coverage floor 1265.4 of 2048 0.61787109
+cubic coverage floor 1441 of 2048 0.70361328
+cubic excess 8

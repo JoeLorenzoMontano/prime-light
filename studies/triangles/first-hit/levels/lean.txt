@@ -1,0 +1,34 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'PrimeLight.RateProduct.rates' depends on axioms: [propext, Quot.sound]
+'PrimeLight.RateProduct.telescope' depends on axioms: [propext, Quot.sound]
+'PrimeLight.RateProduct.contraction' depends on axioms: [propext, Quot.sound]
+'PrimeLight.RateProduct.empty' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Eighteen.prime_of_check' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Eighteen.first_witness' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Eighteen.second_witness' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Eighteen.second_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.AllTen.every_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.AllTen.every_prime_scale' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'PrimeLight.Genuine.valid_of_check' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Genuine.monotone' depends on axioms: [propext, Quot.sound]
+'PrimeLight.Genuine.of_checks' depends on axioms: [propext, Quot.sound]
+Genuine OK
+GenuinePart1 OK
+GenuinePart4 OK
+GenuinePart2 OK
+GenuinePart0 OK
+GenuinePart3 OK
+GenuinePart5 OK
+GenuinePart6 OK
+GenuinePart7 OK
+GenuinePart9 OK
+GenuinePart8 OK
+GenuinePart10 OK
+GenuinePart11 OK
+GenuinePart13 OK
+GenuinePart14 OK
+GenuinePart12 OK
+GenuinePart15 OK
+'PrimeLight.GenuineData.result' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+GenuineReport OK
+Scales, hits, ordered pairs, covered 2048 2571 3338 1458

@@ -1,0 +1,7 @@
+small mean parameter numerator denominator 1 326998425600
+s=2 truncated moment error upper bounds in units of 1e-6, rounded up
+width 10^- 20 moment 1 <= 67
+width 10^- 20 moment 2 <= 359520543947684677581
+width 10^- 42 moment 1 <= 1
+width 10^- 42 moment 2 <= 1
+coverage, signed crossing and two-moment thresholds passed

@@ -1,0 +1,4 @@
+'PrimeLight.SharedLoss.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.SharedLoss.stage_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.SharedLoss.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.SharedLoss.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]

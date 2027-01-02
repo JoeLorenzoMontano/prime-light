@@ -1,0 +1,9 @@
+First N eligible proposals with replacement were distinct.
+selected by number of composite readings 1449 401 138 42 8 0 0 0 0 0 0
+total composite positions, expected probe flags 835 83.5
+sample coverage floor from all selected positions 1203 of 2048
+genuine selected witnesses, direct 99% shell lower 1449 0.673988812
+precommitted probe upper false count at observed flags 76 1001
+exploratory flag count including index-zero misses 77
+iid reference lower tail at half coverage 0.004434705
+exploratory iid inversion, rejected coverage through 514 /1000

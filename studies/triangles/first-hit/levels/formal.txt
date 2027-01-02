@@ -1,0 +1,7 @@
+'PrimeLight.LevelLoss.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.LevelLoss.of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.LevelLoss.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.LevelLoss.stage_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.LevelLoss.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.LevelLoss.sequence_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.LevelLoss.pooled' depends on axioms: [propext, Classical.choice, Quot.sound]

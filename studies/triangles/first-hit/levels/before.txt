@@ -1,0 +1,3 @@
+square positions on retained rows 1
+b=1/2-10^-20 rows pairs covered 2571 3338 1458
+full rows pairs covered 2571 3338 1458
