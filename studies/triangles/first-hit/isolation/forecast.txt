@@ -1,0 +1,3 @@
+j radius scales quadrature expected_starts expected_covered
+19 252000 1024 32 2323.278610 916.474230
+19 252000 1024 64 2323.312177 916.475866
