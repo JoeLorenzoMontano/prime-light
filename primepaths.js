@@ -194,7 +194,12 @@ function showScales(data,wide){
   };
   box.oninput=pick.oninput=draw;
   const [last,ten,random]=get('quick').children;
-  last.onclick=()=>{two=true;box.value=14;pick.value=index(3343);draw();};
+  last.onclick=()=>{
+    two=true;
+    box.value=data.limits.length+wide.limits.length-1;
+    pick.value=wide.starts.findIndex(([a,b])=>Math.max(a,Math.abs(b))===wide.limits.at(-1));
+    draw();
+  };
   ten.onclick=()=>{two=true;box.value=6;pick.value=index(2467);draw();};
   random.onclick=()=>{
     const choices=scanAt(data,+box.value,two,wide).points.filter(p=>p.count&&p.h!==data.rows[+pick.value][0]);

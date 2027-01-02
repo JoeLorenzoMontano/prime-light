@@ -98,7 +98,7 @@ Both files compile independently with Lean 4.19 and Std. Run `lean -DwarningAsEr
 
 ## Choosing the scale first
 
-[Scales.lean](Scales.lean) verifies a six-prime run within coordinate limit 1,036 at each eligible prime multiplier in the range 13 through 10,000. It also verifies 23 distinct multipliers with ten primes through 3,360. [AllTen.lean](AllTen.lean) verifies ten prime values through 591,745 for every such multiplier. The multiplier is excluded from the readings. Each file proves an existence theorem with all values distinct within the run. The [first-success search](../bridge/MINIMUM.md) and asymptotic arguments are separate.
+[Scales.lean](Scales.lean) verifies a six-prime run within coordinate limit 1,036 at each eligible prime multiplier in the range 13 through 10,000. It also verifies 23 distinct multipliers with ten primes through 3,360. [AllTen.lean](AllTen.lean) retains the original witnesses for ten primes within radius 591,745. This earlier bound remains valid. The multiplier is excluded from the readings. Each file proves an existence theorem with all values distinct within the run. The [first-success search](../bridge/MINIMUM.md) and asymptotic arguments are separate.
 
 With Lean and leanc 4.19.0 on Linux, use the following commands in this folder. The second check builds a shared library from [Fast.lean](Fast.lean) for the proved machine-integer trial loop. The finite computations trust Lean's native evaluation and the compiler. Both every_scale declarations printed only propext, Quot.sound and Lean.ofReduceBool as dependencies.
 
@@ -109,9 +109,13 @@ LEAN_PATH=/tmp/prime-light-lean lean -DwarningAsError=true Scales.lean
 sh check_ten.sh
 ~~~
 
+[RevisedTen.lean](RevisedTen.lean) verifies `PrimeLight.Revised.corrected_bound` for all 2,556 eligible primes through 50,000 with radius 390,866. It combines the separate scale-7 example with the [610 revised rows](../bridge/fives/revised/base.txt) and [1,945 additional rows](../bridge/fives/revised/fresh.txt). Run `sh check_recovery.sh` with Lean 4.19.0. The theorem uses `native_decide` and reports `propext`, `Lean.ofReduceBool` and `Quot.sound`. It proves existence. The [minimum search](../bridge/MINIMUM.md) separately checks smaller boxes.
+
 ## The smallest eligible prime and the general obstruction
 
 At $h=7$ the original filter on midpoints would discard all successes. The separate witness in [AllTen.lean](AllTen.lean) gives ten distinct primes above 7. The theorem `every_prime_scale` combines it with the 610 earlier witnesses and covers all primes $h\le10000$ with $h\equiv1\pmod6$. Run the same `sh check_ten.sh` as above. The computational checks use native evaluation.
+
+[SevenFilter.lean](SevenFilter.lean) gives the exact test for avoiding divisibility by 7 after one or more centered fivefold stretches. For prime scales other than 7 both midpoint coordinates must be multiples of 7. For $(c,d)=(2,1)$ at scale 7, the test is $7\nmid b$ and $a\equiv-2b\pmod 7$. Run `lean -DwarningAsError=true SevenFilter.lean`.
 
 [Obstruction.lean](Obstruction.lean) proves that $h=N(H)>1$ dividing any coefficient $m$ forces $h$ to divide the corresponding reading. A prime reading distinct from $h$ is then impossible. Run `lean -DwarningAsError=true Obstruction.lean`. The general proof and its specialization to 7 use only `propext` and `Quot.sound`. This part uses no native evaluation.
 
@@ -126,3 +130,7 @@ $$
 In the paper, use $A=C_0 W$, $m=\mu$, weight $\Lambda_K(H)$ and score $F(H)$. The Lean theorem assumes the explicit arithmetic properties in `Laws`, which hold over the reals. The file includes an integer instance as an example. The real instance, the number field estimates and the asymptotic conclusion remain outside this formalization.
 
 Run `lean -DwarningAsError=true OrderedMoments.lean` with Lean 4.19.0. The axiom check lists only `propext` and `Quot.sound`.
+
+## Three stretches on the recovered scale ranges
+
+[Third.lean](Third.lean) uses the same exact arithmetic checks on [21 examples](../bridge/fives/third.txt) at 21 distinct prime scales, including 16 above 10,000. The proof checks the bounds, distinctness and primality of the 14 readings at each start. It uses native evaluation. Run `sh check_recovery.sh` from this directory on Linux with Lean 4.19.0. See the [counting experiment](../bridge/fives/RESEARCH.md) for the separate question of completeness.

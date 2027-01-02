@@ -34,7 +34,7 @@ bool probable(U x){
         if(y==1||y==x-1)continue;
         int i=1;
         for(;i<s&&y!=x-1;i++)y=__uint128_t(y)*y%x;
-        if(i==s)return false;
+        if(y!=x-1)return false; // The last allowed square may reach -1.
     }
     return true;
 }

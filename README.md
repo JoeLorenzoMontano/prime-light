@@ -4,7 +4,7 @@ Can a few ringing tones tell you the shape of the wall that produced them? Prime
 
 **[Read the current findings and next experiments](PROGRESS.md)** · [Wall search](studies/shape-search/README.md) · [Wave speed and optics](studies/wave-speed/README.md) · [Three walls](studies/three-walls/README.md)
 
-**[Choose the scale first](primepaths.html#scales)** · All 611 eligible prime multipliers through 10,000 give ten distinct primes within two centered fivefold stretches for suitable starts. [Why the type of stretch matters](studies/triangles/bridge/REVIEW.md). [Results](studies/triangles/bridge/README.md) · [Lean verification](studies/triangles/lean/AllTen.lean) · [Almost every scale](studies/triangles/bridge/TYPICAL.md).
+**[Choose the scale first](primepaths.html#scales)** · All 2,556 eligible prime multipliers through 50,000 have starts giving ten distinct primes in two centered fivefold stretches. The [corrected search](studies/triangles/bridge/MINIMUM.md) reaches every scale by coordinate radius 390,866. [Why the type of stretch matters](studies/triangles/bridge/REVIEW.md). [Results](studies/triangles/bridge/README.md) · [Lean verification](studies/triangles/lean/RevisedTen.lean) · [Almost every scale](studies/triangles/bridge/TYPICAL.md).
 
 **[Eighteen primes on a longer edge](primepaths.html)** · Three verified examples survive four fivefold stretches. The shortest-edge search now excludes smaller parents through 22.5 quadrillion. [Results and proofs](studies/triangles/paths/README.md) · [Exact route counts](studies/triangles/paths/TOTAL.md) · [Lean verification](studies/triangles/lean/Eighteen.lean).
 

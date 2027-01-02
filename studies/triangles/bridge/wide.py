@@ -21,7 +21,7 @@ def summary(write):
         assert (h,c,d)==(p,e,f) and a>0 and c*c+3*d*d==h
         r=max(a,abs(b))
         assert (r<=3360)==(h in small) and (h not in small or small[h]==(a,b))
-        assert 0<max(map(abs,pair))<=r<=591745
+        assert 0<max(map(abs,pair))<=r<=390866
         first.append(max(map(abs,pair)))
         second.append(r)
         wide.append([a,b])
@@ -34,7 +34,9 @@ def summary(write):
         print(median(arr),max(arr),results[arr.index(max(arr))][0])
     rho = float(np.corrcoef(rankdata(first),rankdata(second))[0,1])
     print('Spearman correlation with average ranks',rho)
-    limits=[6720,13440,26880,53760,107520,215040,430080,max(second)]
+    # Put the final two hits on separate slider stops.
+    limits=[6720,13440,26880,53760,107520,215040,*sorted(second)[-2:]]
+    assert all(a<b for a,b in zip(limits,limits[1:]))
     print([sum(v<=s for v in second) for s in limits])
     extras=[]
     for line in (HERE / 'deeper.txt').read_text().splitlines():

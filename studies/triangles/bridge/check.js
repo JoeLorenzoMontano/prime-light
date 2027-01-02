@@ -32,10 +32,17 @@ for(const two of [false,true]){
 assert.equal(scanAt(data,6,true).lit,23);
 console.log('Both lengths and all seven box limits verified, including every displayed witness.');
 const wide=JSON.parse(fs.readFileSync(path.join(__dirname,'../../../wider.js'),'utf8').trim().slice('const wideData='.length,-1));
+assert.deepEqual(wide.limits,[6720,13440,26880,53760,107520,215040,375718,390866]);
+assert.equal(wide.starts.length,data.rows.length);
+const lastIndex=wide.starts.findIndex(([a,b])=>Math.max(a,Math.abs(b))===wide.limits.at(-1));
+assert.equal(data.rows[lastIndex][0],6637);
+assert.equal(Math.max(...data.rows[lastIndex][4].map(Math.abs)),98);
+assert.deepEqual(wide.starts[lastIndex],[384944,-390866]);
 for(let i=7;i<=14;i++){
   assert.equal(scanAt(data,i,false,wide).lit,610);
   const res=scanAt(data,i,true,wide);
-  assert.equal(res.lit,[31,52,94,168,297,507,600,610][i-7]);
+  assert.equal(res.lit,[36,79,146,270,457,585,609,610][i-7]);
+  assert.equal(!!res.points[lastIndex].pair,i===14);
   for(const {h,c,d,pair} of res.points){
     if(!pair)continue;
     const [a,b]=pair,rows=rowValues(a,b,c,d,true);

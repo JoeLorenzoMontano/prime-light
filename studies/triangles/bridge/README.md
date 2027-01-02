@@ -1,8 +1,10 @@
 # Choose the step first
 
-[Explore the lights](../../../primepaths.html#scales) · [Original 610 witnesses](minima.txt) · [First-success search](MINIMUM.md) · [Lean theorem](../lean/AllTen.lean) · [Earlier 18-prime examples](../paths/README.md)
+[Explore the lights](../../../primepaths.html#scales) · [610 revised starts](minima.txt) · [1,945 additional starts](fives/revised/fresh.txt) · [First-success search](MINIMUM.md) · [Lean theorem](../lean/RevisedTen.lean) · [Earlier 18-prime examples](../paths/README.md)
 
-Can a step chosen in advance support a complete prime pattern? **Two centered fivefold stretches work for all 611 eligible primes through 10,000.** The original experiment studied 610 scales starting at 13. A separate calculation covers 7, where the search filter changes. The tables and ranks below refer to the original 610.
+Can a step chosen in advance support a complete prime pattern? **Two centered fivefold stretches work for all 2,556 eligible prime scales through 50,000.** Lean 4.19.0 checked a start within coordinate radius 390,866 at each scale. The first 611 scales include 7 and the original 610 primes from 13 through 10,000. The 1,945 additional scales above 10,000 all worked within radius 367,997.
+
+**Correction.** A screening error discarded some genuine primes. All earlier starts remain valid, but the [corrected search](MINIMUM.md) found smaller radii for 293 of the original 610 scales and 942 of the 1,945 additional scales. Lean checks existence. The first radii depend on the separate search of smaller boxes.
 
 [Review and references](REVIEW.md) · [Alternative proof of the analytic reduction](REDUCTION.md) · [Local tests](audit.py) · [Lean obstruction](../lean/Obstruction.lean)
 
@@ -25,11 +27,13 @@ $$
 Use offsets $k=\pm1$ at $m=1$ and $k=\pm1,\pm3$ at $m=5,25,\ldots$. A stretch keeps the two middle positions to start the next round. We require every listed value to be prime, greater than 7, different from $h$, and distinct within that run. The numbers need not be consecutive or in increasing order.
 
 * With $r\le1036$ there is a start for each eligible $h$ giving all **six** primes through $m=5$.
-* With $r\le591745$ there is a start for each eligible $h$ giving all **ten** primes through $m=25$.
+* With $r\le390866$ there is a start for each eligible $h$ giving all **ten** primes through $m=25$.
 
-These two existence statements passed Lean 4.19.0 with warnings treated as errors. [Scales.lean](../lean/Scales.lean) and [AllTen.lean](../lean/AllTen.lean) include the data and quantify over the whole range of prime multipliers. The latter uses a [proved odd-divisor scan](../lean/Fast.lean) on machine integers with explicit range checks. Both use native evaluation, so the compiler and evaluator are trusted. An independent C++ verifier reconstructs the rows from the previous pair and checks by trial division.
+These two existence statements passed Lean 4.19.0 with warnings treated as errors. [Scales.lean](../lean/Scales.lean) covers the six-prime results for these 610 scales. [RevisedTen.lean](../lean/RevisedTen.lean) covers ten primes through scale 50,000. The latter uses a [proved odd-divisor scan](../lean/Fast.lean) on machine integers with explicit range checks. Both use native evaluation, so the compiler and evaluator are trusted. An independent C++ verifier reconstructs the rows from the previous pair and checks by trial division.
 
 ## What changed as the box grew?
+
+These counts and ranks cover only the 610 scales from 13 through 10,000.
 
 | Coordinate limit | Scales giving six | Total six-prime starts | Scales giving ten |
 |---:|---:|---:|---:|
@@ -40,19 +44,20 @@ These two existence statements passed Lean 4.19.0 with warnings treated as error
 | 1,120 | 610 | 4,244 | 9 |
 | 2,240 | 610 | 9,937 | 15 |
 | 3,360 | 610 | 16,734 | 23 |
-| 107,520 | 610 | uncounted | 297 |
-| 215,040 | 610 | uncounted | 507 |
-| 591,745 | 610 | uncounted | 610 |
+| 107,520 | 610 | uncounted | 457 |
+| 215,040 | 610 | uncounted | 585 |
+| 375,718 | 610 | uncounted | 609 |
+| 390,866 | 610 | uncounted | 610 |
 
 Through 3,360 there were exactly 23 ten-prime starts at 23 different scales. Two programs using different sieves and formulas reproduced the same 4,270 six-prime counts, the first witness at each scale and the complete list of 23. For larger limits we sought just the nearest successful start for each remaining scale. [MINIMUM.md](MINIMUM.md) explains the exhaustive search and its dependency on the code. The minimum claims go beyond the Lean statements.
 
-The first six-prime hit had median radius 154 across the 610 scales. For ten primes the median was 110,166. The Spearman correlation of these two lists of radii was **0.0312** using average ranks for ties. In this range, ranking a scale as easy for the first stretch told us little about its rank on the second. This descriptive statistic does not establish independence or a law.
+The first six-prime hit had median radius 154 across the 610 scales. For ten primes the median was 60,389. The Spearman correlation of these two lists of radii was **0.0356** using average ranks for ties. In this range, ranking a scale as easy for the first stretch told us little about its rank on the second. This descriptive statistic does not establish independence or a law.
 
-The clearest example is $h=3343=34^2+3\cdot27^2$. It gave six primes already at $(49,7)$, but was the last scale to give ten, at $(591745,336007)$. In the other direction, $h=613$ was the last to give six at radius 1,036 and gave ten at 119,714, close to the median.
+At $h=6637=17^2+3\cdot46^2$, six primes appeared at $(98,42)$. Ten took the largest radius in the study, 390,866, at $(384944,-390866)$. In the other direction, $h=613$ was the last to give six at radius 1,036 and gave ten at radius 24,997.
 
 ## Deeper runs
 
-A targeted [three-round search](fourteen.cpp) using these same scales and limit 331,968 found [two examples](deeper.txt). We recomputed each from scratch, tested all 18 values including a fourth row, and used exact integer trial division in [deeper.cpp](deeper.cpp). Neither is a full four-round success.
+The earlier [three-round search](fourteen.cpp) at limit 331,968 supplied [two verified examples](deeper.txt). The original screen could miss other starts. We recomputed each from scratch, tested all 18 values including a fourth row, and used exact integer trial division in [deeper.cpp](deeper.cpp). Neither is a full four-round success.
 
 | $h$ | Midpoint | $(c,d)$ | First 14 | Last four, in order |
 |---:|---|---|---|---|
@@ -73,7 +78,7 @@ Our [targeted four-round search](scan.cpp) recovered the earlier example at $h=1
 
 The last argument counts two independent starts sharing a step. The common step is invertible in each local test in which its norm is nonzero. This makes the two success rates multiply exactly there, so the main terms cancel in a variance calculation. [local.py](local.py) checks this identity for the 18-position list at every prime through 43. The written argument covers all primes. The analytic work is separate from the finite certificates and has no external peer review or claim of priority.
 
-**Next test.** Compare the first two rounds on a fresh range of scales while holding the search rule fixed. For a third stretch, first predict the expected coverage as a function of the box size from local densities and the actual sizes of the values. Test that prediction on a separate range before using it to steer an 18-prime search. The current 610 scales are exploratory data.
+**Prediction test.** In the region $3360 < R \le 663936$, the model predicted 14.45 three-stretch starts among the 1,945 upper-range scales. We found 16. The [data, method and next forecast](fives/RESEARCH.md) cover all starts in the specified region and distinguish them from the nearest start at each scale. The next forecast is 62.68 three-stretch starts among the 8,440 eligible scales above 50,000 through 250,000.
 
 ## Reproduce
 
@@ -92,7 +97,7 @@ g++ -O3 -std=c++17 deeper.cpp -o /tmp/deeper
 python3 seeds.py < ../../../scales.js | cut -d' ' -f1-3 > /tmp/steps
 g++ -O3 -std=c++17 -fopenmp fourteen.cpp -o /tmp/fourteen
 OMP_NUM_THREADS=5 /tmp/fourteen < /tmp/steps | sort -n > /tmp/deeper-found
-cmp deeper.txt /tmp/deeper-found
+# Check any additional starts separately. The two archived rows remain in deeper.txt.
 
 g++ -O3 -std=c++17 -fopenmp scan.cpp -o /tmp/scan18
 /tmp/scan18 97 97 146000000 1

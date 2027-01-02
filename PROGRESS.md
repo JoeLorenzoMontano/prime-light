@@ -8,15 +8,19 @@ Everything here comes from mathematical models, numerical solvers and simulated 
 
 ## Review · When does a step force a composite or a repeated prime?
 
-At the smallest eligible scale, 7, two centered stretches by five produce ten distinct primes from $(1340,100)$ with $(c,d)=(2,1)$. That brings the verified total to **611 of 611 eligible primes through 10,000**. A sevenfold stretch at this same scale always fails because it forces a multiple of 7. [Lean covers the obstruction](studies/triangles/lean/Obstruction.lean) and [the finite successes](studies/triangles/lean/AllTen.lean). The earlier search table below still starts at 13.
+At the smallest eligible scale, 7, two centered stretches by five produce ten distinct primes from $(1340,100)$ with $(c,d)=(2,1)$. This case completes the first 611 eligible primes through 10,000. A sevenfold stretch at this same scale always fails because it forces a multiple of 7. [Lean covers the obstruction](studies/triangles/lean/Obstruction.lean) and [the original 611 successes](studies/triangles/lean/AllTen.lean).
 
 The [review and new bounds](studies/triangles/bridge/REVIEW.md) explain why the stronger every-scale claim fails in general. They also bound the fraction of scales reachable with a small search. Ford, Green, Konyagin and Tao already used the shared-prime second moment for integer progressions. Our argument adapts it to these norm patterns. We make no claim of priority or external validation.
 
 ## Update · Which step sizes support a full pattern?
 
-[Light up the grid](primepaths.html#scales) · [Study and data](studies/triangles/bridge/README.md) · [Lean theorem](studies/triangles/lean/AllTen.lean)
+[Light up the grid](primepaths.html#scales) · [Study and data](studies/triangles/bridge/README.md) · [Lean verification](studies/triangles/lean/RevisedTen.lean)
 
-We chose the step before looking for primes. Through coordinate limit 3,360 just 23 of the 610 eligible prime multipliers from 13 through 10,000 yielded ten primes. After widening the box all 610 worked. Lean checked existence through limit 591,745. The separate minimum search found that a scale's rank for the first stretch told us little about its rank for the second. A further run at 7,129 reached 16 of 18 primes, with both outer entries composite.
+**All 2,556 eligible prime scales through 50,000** have a ten-prime start by coordinate radius **390,866**. The largest computed first radius occurs at scale 6,637. The 1,945 additional scales above 10,000 all worked by 367,997.
+
+An error in the earlier primality screen discarded valid starts. The [corrected search](studies/triangles/bridge/MINIMUM.md) lowered 293 of the 610 radii for scales 13 through 10,000. The original witnesses remain valid. Another 942 radii fell on the 1,945 additional scales. Proving a start exists requires checking one example, while establishing its minimum radius also requires excluding every closer start. The revised rank correlation between the six-prime and ten-prime radii is 0.0356 for these 610 scales. A further run at 7,129 reached 16 of 18 primes, with both outer entries composite.
+
+The [three-stretch experiment](studies/triangles/bridge/fives/RESEARCH.md) found 21 valid starts at 21 scales in the specified region. Of these, 16 came from the range above 10,000, compared with a precomputed forecast of 14.45.
 
 We also have three mathematical arguments for review. [Two prescribed positions](studies/triangles/bridge/RANK.md) can be prime while the horizontal displacement stays fixed and the step approaches vertical. [A second-moment calculation](studies/triangles/bridge/TYPICAL.md) using Kai's preprint suggests almost every sufficiently large eligible prime multiplier works for each fixed, locally admissible pattern. [A proposed shortest-step refinement](studies/triangles/paths/SWITCH.md) aims for one prime and one number with at most two prime factors. These arguments leave the shortest-step 18-prime question open. The experiment concerns the triangular grid, with no inference about the Riemann hypothesis.
 

@@ -1,0 +1,1 @@
+Fresh range (10000,50000], 1945 eligible. Compare cumulative two-round success by 107520,215040,591745 to 297/610, 507/610,610/610. Falsification focus: is any fresh radius larger than 591745? No tuning. Also test reference intensity integral via local densities. Original radius 3360 is seed region.
