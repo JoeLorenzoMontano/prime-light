@@ -6,6 +6,22 @@ The [additional wave comparison](../first-hit/tones/README.md) has a [separate b
 
 [ParityFinite](ParityFinite.lean) checks the two grid statistics against the divisor definition of a prime through 10,000. [GridParity](GridParity.lean) proves their joint implication under explicit representation and recurrence inputs. [AngleLock](AngleLock.lean) verifies uniqueness in the signed-count argument. See the [scope and separate build](../first-hit/coordination/README.md#what-lean-verified) for these three files.
 
+The [column experiment](../first-hit/columns/README.md) has a [separate build](../first-hit/columns/check_lean.sh) and [witness record](../first-hit/columns/lean.txt). It checks 4,096 distinct eligible prime scales, at least 3,352 hits, 2,792 ordered pairs and 2,285 covered scales at radius 120,000. It cannot certify that a box is empty.
+
+[TraceModSix](TraceModSix.lean) checks the exponent restriction given the prime-power recurrence inputs. [CycleLoss](CycleLoss.lean) checks arithmetic under explicit support and loss assumptions from the [cycle draft](../first-hit/notes/cycles.md). The asymptotic comparisons are outside these checks. To repeat the [remainder](records/tracemodsix.txt) and [cycle](records/cycleloss.txt) builds from here with Lean 4.19.0, run the following in a subshell.
+
+~~~bash
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -rf "$work"' EXIT
+  export LEAN_PATH="$work"
+  lean -DwarningAsError=true -o "$work/GridParity.olean" GridParity.lean
+  lean -DwarningAsError=true TraceModSix.lean
+  lean -DwarningAsError=true CycleLoss.lean
+)
+~~~
+
 ## Reproduce the build
 
 Run from this directory on Linux with Lean and leanc 4.19.0 on the path. The scripts use the standard library and a temporary build directory. The second command includes the first set of proofs and all ten-reading witness batches.

@@ -1,0 +1,2 @@
+'PrimeLight.GridParity.trace_mod_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeLight.GridParity.first_possible_power' depends on axioms: [propext, Classical.choice, Quot.sound]

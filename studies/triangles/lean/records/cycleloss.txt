@@ -1,0 +1,4 @@
+'PrimeLight.CycleLoss.length_valid' depends on axioms: [propext]
+'PrimeLight.CycleLoss.clean_cut' depends on axioms: [propext, Quot.sound]
+'PrimeLight.CycleLoss.saving' depends on axioms: [propext, Quot.sound]
+'PrimeLight.CycleLoss.original' depends on axioms: [propext, Quot.sound]

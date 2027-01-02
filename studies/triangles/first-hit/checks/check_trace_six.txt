@@ -1,0 +1,7 @@
+passing higher power 7 7 823543 752
+passing higher power 13 7 62748517 -6424
+passing higher power 19 7 893871739 -9568
+higher powers checked 1807
+oriented points 48
+extra row 63391 29 119 [823543]
+scales radius matching_sites extra_rows extra_rows_clear_of_7 10996 512 66487 1 0

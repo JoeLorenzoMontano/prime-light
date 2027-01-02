@@ -1,0 +1,5 @@
+1 unit classes 54 degree 18
+5 unit classes 54 degree 2
+symmetric eigenvalues [(-1/5, 25), (1/10, 26), (7/10, 2), (1, 1)]
+loss exponents 25/3 56/3
+lower limit of weighted average at least 94/245

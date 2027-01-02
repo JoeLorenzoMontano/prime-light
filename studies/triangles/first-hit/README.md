@@ -31,6 +31,14 @@ The [signed triangular counts](tones/spacing.md) form arithmetic progressions on
 
 The [combined test](coordination/README.md) caught a composite that passed the earlier signed-count test even at coprime coordinates. It agreed with the direct search on all 57 hits across the 10,996 archived scales when capped at radius 512. A [mathematical argument](coordination/proof.md) shows why odd parity alone should recover every prime label in the conjectured box outside a vanishing fraction of scales. This leaves a precise correlation question for the grid counts. The [finite Lean check](../lean/ParityFinite.lean) covers grid norms through 10,000.
 
+## How often do the ten prime positions line up?
+
+A [test on 4,096 new prime scales](columns/README.md) found 3,352 hits on 2,285 scales at radius 120,000. Shuffling each position independently within each scale while preserving its own prime count predicted 2,320 covered scales. The planned comparison gave $p=0.268$. The leading formula alone predicted 3,651 covered scales and is inaccurate here. Lean checked lower bounds on the observed hits and coverage.
+
+A [draft proof](notes/cycles.md) compares the normalized count at each prime position under two different divisor screens, including its [fluctuations](notes/cycles.md#6-transferring-fluctuations). The [coverage argument](notes/columns.md) separates the unknown column sizes from the unknown frequency of ten successes in one row. A [two-prime lower bound](notes/pair.md) works when the step itself may be composite. A [second grid check](notes/trace_six.md) removes the square errors and gives a bound on joint errors from higher powers. The first possible extra exponent is seven.
+
+An [alternative criterion](notes/singletons.md) would give the entire limiting count distribution from two bounded statistics involving exactly one randomly retained hit. Both required estimates are open.
+
 ## What would close the gap?
 
 A proof needs to control **how often** a box contains a genuine hit as the scale increases. One [finite error bound](notes/empty.md) uses an upper bound on the number of pairs of hits and lower bounds on the number of hits contributed by searches above each count threshold. The first threshold already requires a lower bound on the average number of hits. These arithmetic estimates remain open.

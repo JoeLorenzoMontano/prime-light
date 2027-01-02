@@ -1,0 +1,16 @@
+additional_square_flags 8
+prime
+steps candidates hits pairs covered 4096 653098 3352 2792 2285
+shuffle_expected_hits_pairs_covered Poisson_given_mean 3430.486701 2888.149805 2320.126840 2289.596142
+finite_bound_over_scales 72.409442
+maximum_mean maximum_per_scale_Poisson_gap 1.767478 0.012155
+actual_minus_shuffle_pp sd_scales lower_inclusive upper_inclusive two_sided -0.857588873 31.247829406 0.133932304 0.872846372 0.267864609
+central_95_reference 2259 2381
+parity
+steps candidates hits pairs covered 4096 653098 3352 2792 2285
+shuffle_expected_hits_pairs_covered Poisson_given_mean 3430.553378 2888.252967 2320.157486 2289.626182
+finite_bound_over_scales 72.411793
+maximum_mean maximum_per_scale_Poisson_gap 1.767478 0.012155
+model expected_hits expected_pairs expected_covered
+integrated 3426.23926 2885.18857 2317.36470
+leading 9322.72354 21726.34994 3650.86717
