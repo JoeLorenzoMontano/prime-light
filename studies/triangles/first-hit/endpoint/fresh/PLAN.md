@@ -1,0 +1,11 @@
+# Two consecutive failures near the prime cutoff
+
+The [analysis of the earlier lists](../../third/README.md) and a subsequent exploratory look at stricter screens motivated a new test. This is a finite comparison with an independent-label model. It does not test an asymptotic upper bound with unknown constants.
+
+## Frozen design
+
+Draw 1,024 eligible scales in band 18 at the existing radius 215,519 with [draw.py](draw.py), excluding the 9,472 earlier rank, validation and follow-up scales. The job file from running that script with argument 18 has SHA-256 dd88c03ab971d3c86e04d01f9aeae5ac2dc6efb7ecfe88a509b8f2b99869518e. Use the entire sample and the same [endpoint scanner](../../isolation/pool.cpp). Use the original ten distinct readings above seven and different from the scale. Remove proper prime divisors through 997 and through each reading's cube root. Further require each least prime divisor to exceed the reading raised to $\beta=99/200$. Order candidates by radius, then by $a$, then by $b$.
+
+**Primary test.** Among the $N$ searches with at least two remaining candidates, count the searches $B$ where the first and second are both false, meaning each has at least one composite reading. Include ties in radius, with no shared-center exclusion. Under the [comparison model](../../notes/marked.md), the chance of a genuine candidate is $p=(1+\log((1-\beta)/\beta))^{-10}$. Conditional on the retained list lengths, use independent marks across all sites and scales in the reference law. Thus $B$ is compared with a binomial of size $N$ and probability $(1-p)^2$. Use the smaller inclusive tail doubled and capped at one, with a two-sided 0.05 threshold. There is one test, no pooling with earlier searches and no early stopping.
+
+Also report descriptive first-radius error counts before and after checking only the first surviving candidate. Stop at its first composite in the scanner's position order. If one is found, remove all candidates sharing that center and return the next surviving radius without checking it. Use infinity if needed. Include the same summaries at $\beta=499/1000$ and $49/100$. Verify the late labels and independently enumerate the first four boxes. These descriptive analyses do not enter the primary score.
