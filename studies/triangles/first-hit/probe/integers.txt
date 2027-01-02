@@ -1,0 +1,5 @@
+Exhaustive histograms checked through total 8: 75582
+beta single_lower paired_lower paired_upper exact_count covered_lower covered_upper exact_status
+0.47 747 1869 2485 611 811 938 897
+0.475 1123 2077 2322 839 878 929 973
+0.49 2020 2213 2217 1020 918 920 1022

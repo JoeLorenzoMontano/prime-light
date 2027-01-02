@@ -1,0 +1,5 @@
+2106 signed cyclic tests of the zero-increment inequality passed
+729 planar cubes passed [(0, 1), (1, 104), (2, 528), (3, 96)]
+6561 planar cubes passed [(0, 1), (1, 320), (2, 5088), (3, 1152)]
+Ten readings, exponents by nullity [923, 932, 940, 946, 948, 942, 920, 866, 748, 502, 0]
+Full boxes 237/256 single prime 457/512

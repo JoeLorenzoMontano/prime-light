@@ -1,0 +1,17 @@
+positions18.txt scales, exact by totals, exact by positions, exact coverage statuses
+1024 1020 1024 1024
+starts interval 2216 2216
+covered interval 919 919
+cases ambiguous by totals: h lower upper triangle_cap mandatory
+160030579903 1 1 0 0
+194940221011 3 3 0 0
+196265866207 3 3 0 0
+254661394063 0 0 1 1
+positions19.txt scales, exact by totals, exact by positions, exact coverage statuses
+1024 1021 1024 1024
+starts interval 2391 2391
+covered interval 918 918
+cases ambiguous by totals: h lower upper triangle_cap mandatory
+922339730527 3 3 1 1
+930857225533 1 1 0 0
+350100725683 4 4 1 1

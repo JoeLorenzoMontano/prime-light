@@ -2,6 +2,8 @@
 
 **Research draft.** At the original logarithmic radius the expected number of starts lost when a power cutoff increases is at most proportional to the change in the exponent, up to a vanishing error. This gives a sufficient test for genuine prime coverage even if the proposed lower bounds for retained counts themselves tend to zero. No such lower bounds near the endpoint are proved here.
 
+The [thin-annulus refinement](annulus.md) gives a stronger remainder when the two exponents are very close. The [one-probe criterion](first-probe.md) uses a different estimate at a single fixed cutoff.
+
 ## 1. Statement
 
 Use the [ten-prime setup](../README.md#definition-and-conjecture) and a uniform eligible prime step from the shell. Write $L=2\log S$, $0<t\le T$ with $T$ fixed and $R=\lfloor tL^5\rfloor$. Retain the usual size, distinctness and exclusion tests. For $0<\beta\le 1/2$ let $X_\beta$ count starts in $B_R$ at which every reading $n_i$ has no rational prime divisor at most $n_i^\beta$. Thus $X_{1/2}$ counts genuine hits. Write $(X)_j$ for a falling factorial.

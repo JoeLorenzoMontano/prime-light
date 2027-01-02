@@ -76,6 +76,14 @@ A follow-up checked divisors of each reading $n$ through $n^{0.4999}$. It found 
 
 ![Two ways the first radius can be wrong as the test approaches primality](isolation/errors.svg)
 
+## What can one reading or one pair establish?
+
+The [one-reading audit](probe/README.md) used another 1,024 scales. Before opening the full results, we obtained a 99% lower confidence bound of 470 genuine first candidates after a strong screen. Full verification found 656. Over the entire search we found **2,216 genuine starts covering 919 scales**, against 2,280 and 912 forecast. The confidence bound applies only to the random probes on this sample.
+
+After opening the data we asked which summaries would have sufficed to recover the genuine counts. At exponent 0.49, keeping failure counts by position and by pair of positions resolved every scale in this sample and the previous one. At exponent 0.47, dividing the boxes into 16 equal-area bands resolved every band count in both samples. The [reconstruction draft](notes/position-pairs.md) bounds the chance of ambiguity, leaving the distribution of these summaries as the open question.
+
+![Unresolved counts by number of distance bands](probe/bands.svg)
+
 ## Why counting successes can mislead
 
 A box can contain two ten-prime starts that share six of their readings. At scale 75,211 the starts $(448,0)$ and $(2240,0)$ do just that. The combined fourteen primes appear below.
@@ -105,6 +113,10 @@ A [fixed-start analysis](notes/origin.md) extends the draft result to smaller re
 The [isolation profile](notes/transition.md) gives a draft proof of a transition in the fraction of candidates alone at their norm. For a cutoff $y=\exp((\log R)^\alpha)$, the proposed dividing exponent is $(\log 2)/k$ at fixed depth with $k$ readings. A [counterexample to uniformity](notes/transition.md#6-why-averaging-over-the-prime-step-matters) explains the averaging over prime scales. No positive prime density follows from this result.
 
 The [endpoint bound](notes/endpoint.md) shows what would suffice for positive coverage in the original box. For each small fixed $\epsilon>0$, count starts whose readings $n$ have no divisor through $n^{1/2-\epsilon}$ other than one. A lower limiting mean of at least $c_t\sqrt{\epsilon}$ along a sequence of exponents approaching one half would suffice. Establishing that lower bound remains open. The [incidence argument](notes/incidence.md) gives an equivalent target using disjoint sets of prime labels.
+
+The [thin-annulus calculation](notes/annulus.md) reduces the error in the cutoff bound from $1/L$ to $S^{-1/2+\eta}$. A [one-position argument](notes/first-probe.md) would give positive coverage at a fixed screen if a positive fraction of scales retained a start and the first survivor's probability of a composite at a random position stayed strictly below 10%. Both estimates over growing scales remain open.
+
+The [partial moment calculation](notes/frontier.md) locates the exact cutoffs in the independent comparison model. The [marked construction](notes/marked.md) explains how agreement on an entire interval of weaker tests can still miss the true count. The [small-box norm calculation](notes/cubes.md) identifies a separate obstruction. Extending the power-sized Gowers estimate directly to the conjectured radius fails because of repeated vertices.
 
 ## Mathematical drafts
 
