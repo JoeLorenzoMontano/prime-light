@@ -54,12 +54,24 @@ The continuous model consistently underestimated two-prime coverage in small box
 
 [Results, limitations and replay instructions](validation/README.md) · [Original plan](validation/PLAN.md) · [Ten-prime chart](validation/coverage.svg) · [Run the interactive chart](../../../README.md#explore-in-a-browser)
 
+## Why counting successes can mislead
+
+A box can contain two ten-prime starts that share six of their readings. At scale 75,211 the starts $(448,0)$ and $(2240,0)$ do just that. The combined fourteen primes appear below.
+
+![Adjacent ten-prime starts at scale 75,211.](notes/overlap.svg)
+
+The [overlap argument in §7](notes/correction.md#7-what-survives-for-genuine-primes) shows that through scale 250,000, a fourteen-prime start at $Z$ is equivalent to ten-prime successes at both $Z$ and $5Z$. The only possible way for two such successes to share an extra prime requires $h\ge259{,}309$. Whether that exception can occur is open here. This argument is a mathematical draft separate from the finite Lean certificates. The [checker](checks/check_correction.py) verifies all 64 sign and position cases and all 74 recorded fourteen-prime examples.
+
+The broader [empty-box calculation](notes/correction.md) treats a weaker test that rejects numbers with small prime factors. It separates the effect of overlaps from the effect of rounding a box to the integer grid. The remaining obstacle for genuine primes is estimating simultaneous successes at starts with disjoint positions.
+
 ## Mathematical drafts
 
 1. [Large-box argument](notes/result.md) and [local uniformity](notes/uniform.md). The proposed bound for almost all eligible scales is $h^{3/8+\epsilon}$ for every fixed positive $\epsilon$. Even if valid, this still greatly exceeds the conjectured radius. The new two-dimensional uniformity step especially needs scrutiny.
 2. [Dilations](notes/coeff.md), [higher degrees](notes/peel.md), [high frequencies](notes/high.md), [Möbius](notes/mobius.md), [zero density](notes/density.md) and [low frequencies](notes/twists.md) supply Parts III–VIII.
 3. [Almost primes](notes/switch.md) works at the desired order of radius with a weaker test. All ten readings may be composite. [Growing depth](notes/depth.md) bounds certain chains of overlapping tests.
 4. [A uniform bound for the 23-factor test](notes/void.md) gives a proposed two-sided approximation across radii for the weaker test in [BOUNDED_FACTORS](prior/BOUNDED_FACTORS.md). The numerical inequalities have a [rational certificate](checks/check_void.py). The underlying sieve proof is a draft.
+5. [An improved bound for the 23-factor test](notes/adaptive.md) uses an adaptive count of factor combinations. With the changed cutoff $y=S^{1/520}$ the draft gives a limiting absolute error at most 0.0002 for the probability of no such start. The [arithmetic certificate](checks/check_adaptive.py) verifies numerical bounds only. This is a different normalization from the ten-prime law.
+6. [Boundary and overlap corrections](notes/correction.md) gives a quantitative first-hit estimate in the residue model and for prime scales with a restricted divisor cutoff. See the [finite checks](checks/check_correction.txt).
 
 Background documents in [prior](prior/) retain their original notation and section numbering. For context, compare [Kowalski on conditional Poisson statistics](https://arxiv.org/abs/0805.4682) and [Kai on linear patterns in number fields](https://arxiv.org/abs/2306.16983). Neither is being cited as a proof of this first-hit conjecture. There is no claimed implication for the Riemann hypothesis.
 
@@ -73,6 +85,9 @@ python3 -B finite/verify14.py
 python3 -B checks/check_patterns.py
 python3 -B checks/check_switch.py
 python3 -B checks/check_void.py
+python3 -B checks/check_adaptive.py
+python3 -B checks/check_correction.py
+python3 -B checks/overlap_figure.py | cmp notes/overlap.svg -
 python3 -B checks/check_orbits.py
 (cd sample && sha256sum -c fixed.sha256 && python3 -B analyze.py)
 (cd sample/verification && sha256sum -c inputs.sha256 && bash run.sh && bash middle.sh)

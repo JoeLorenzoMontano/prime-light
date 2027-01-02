@@ -99,6 +99,11 @@ for below, table in ((False, upper), (True, lower)):
     print("Through mean one", float(max(checks[:100])))
     assert max(checks) < F(885 if below else 896, 10**6)
     assert max(checks[:100]) < (F(1, 10**9) if below else F(41, 10**6))
+    if not below:
+        # The separate check_adaptive.py certifies this smaller loss at N=360.
+        new_loss = F(104, 10**7)
+        improved = [v-i*step*(loss-new_loss) for i,v in enumerate(checks[:100], 1)]
+        assert max(improved) < F(11, 10**6)
     edge = F(len(table),2)
     tail = 1/exp_lower(edge)
     if not below:

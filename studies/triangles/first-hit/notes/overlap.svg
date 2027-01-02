@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="496" viewBox="0 0 920 496" role="img" aria-labelledby="title desc">
+<title id="title">Two ten-prime starts share six primes</title>
+<desc id="desc">At scale 75211, starts (448,0) and (2240,0) give four primes unique to each start and six in common. The fourteen values appear by position and offset.</desc>
+<rect width="920" height="496" rx="16" fill="#0b1322"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="34" y="45" font-size="28" font-weight="700" fill="#f2f6ff" text-anchor="start">Two ten-prime starts share six primes</text>
+<text x="35" y="79" font-size="18" font-weight="400" fill="#c4d1e3" text-anchor="start">Scale 75,211   ·   First start (448, 0)   ·   Second start (2,240, 0)</text>
+<rect x="36" y="107" width="16" height="16" rx="3" fill="#ffbe82"/>
+<text x="62" y="121" font-size="18" font-weight="700" fill="#ffbe82" text-anchor="start">First only  ·  4</text>
+<rect x="320" y="107" width="16" height="16" rx="3" fill="#66eee0"/>
+<text x="346" y="121" font-size="18" font-weight="700" fill="#66eee0" text-anchor="start">Both starts  ·  6</text>
+<rect x="612" y="107" width="16" height="16" rx="3" fill="#c7b1ff"/>
+<text x="638" y="121" font-size="18" font-weight="700" fill="#c7b1ff" text-anchor="start">Second only  ·  4</text>
+<path d="M34 146H886" stroke="#34465e"/>
+<text x="43" y="179" font-size="17" font-weight="400" fill="#c4d1e3" text-anchor="middle">r</text>
+<text x="178" y="179" font-size="17" font-weight="400" fill="#c4d1e3" text-anchor="middle">1× start</text>
+<text x="381" y="179" font-size="17" font-weight="400" fill="#c4d1e3" text-anchor="middle">5× start</text>
+<text x="584" y="179" font-size="17" font-weight="400" fill="#c4d1e3" text-anchor="middle">25× start</text>
+<text x="787" y="179" font-size="17" font-weight="400" fill="#c4d1e3" text-anchor="middle">125× start</text>
+<text x="43" y="224" font-size="18" font-weight="600" fill="#c4d1e3" text-anchor="middle">+3</text>
+<rect x="285" y="193" width="192" height="50" rx="9" fill="#ffbe82" fill-opacity=".10" stroke="#ffbe82" stroke-width="1.2"/>
+<text x="381" y="224" font-size="18" font-weight="700" fill="#ffbe82" text-anchor="middle">798,697</text>
+<rect x="488" y="193" width="192" height="50" rx="9" fill="#66eee0" fill-opacity=".10" stroke="#66eee0" stroke-width="1.2"/>
+<text x="584" y="224" font-size="18" font-weight="700" fill="#66eee0" text-anchor="middle">96,222,697</text>
+<rect x="691" y="193" width="192" height="50" rx="9" fill="#c7b1ff" fill-opacity=".10" stroke="#c7b1ff" stroke-width="1.2"/>
+<text x="787" y="224" font-size="18" font-weight="700" fill="#c7b1ff" text-anchor="middle">2,981,790,697</text>
+<text x="43" y="284" font-size="18" font-weight="600" fill="#c4d1e3" text-anchor="middle">+1</text>
+<rect x="82" y="253" width="192" height="50" rx="9" fill="#ffbe82" fill-opacity=".10" stroke="#ffbe82" stroke-width="1.2"/>
+<text x="178" y="284" font-size="18" font-weight="700" fill="#ffbe82" text-anchor="middle">9,697</text>
+<rect x="285" y="253" width="192" height="50" rx="9" fill="#66eee0" fill-opacity=".10" stroke="#66eee0" stroke-width="1.2"/>
+<text x="381" y="284" font-size="18" font-weight="700" fill="#66eee0" text-anchor="middle">3,160,033</text>
+<rect x="488" y="253" width="192" height="50" rx="9" fill="#66eee0" fill-opacity=".10" stroke="#66eee0" stroke-width="1.2"/>
+<text x="584" y="284" font-size="18" font-weight="700" fill="#66eee0" text-anchor="middle">115,249,633</text>
+<rect x="691" y="253" width="192" height="50" rx="9" fill="#c7b1ff" fill-opacity=".10" stroke="#c7b1ff" stroke-width="1.2"/>
+<text x="787" y="284" font-size="18" font-weight="700" fill="#c7b1ff" text-anchor="middle">3,084,145,633</text>
+<text x="43" y="344" font-size="18" font-weight="600" fill="#c4d1e3" text-anchor="middle">-1</text>
+<rect x="82" y="313" width="192" height="50" rx="9" fill="#ffbe82" fill-opacity=".10" stroke="#ffbe82" stroke-width="1.2"/>
+<text x="178" y="344" font-size="18" font-weight="700" fill="#ffbe82" text-anchor="middle">842,977</text>
+<rect x="285" y="313" width="192" height="50" rx="9" fill="#66eee0" fill-opacity=".10" stroke="#66eee0" stroke-width="1.2"/>
+<text x="381" y="344" font-size="18" font-weight="700" fill="#66eee0" text-anchor="middle">7,326,433</text>
+<rect x="488" y="313" width="192" height="50" rx="9" fill="#66eee0" fill-opacity=".10" stroke="#66eee0" stroke-width="1.2"/>
+<text x="584" y="344" font-size="18" font-weight="700" fill="#66eee0" text-anchor="middle">136,081,633</text>
+<rect x="691" y="313" width="192" height="50" rx="9" fill="#c7b1ff" fill-opacity=".10" stroke="#c7b1ff" stroke-width="1.2"/>
+<text x="787" y="344" font-size="18" font-weight="700" fill="#c7b1ff" text-anchor="middle">3,188,305,633</text>
+<text x="43" y="404" font-size="18" font-weight="600" fill="#c4d1e3" text-anchor="middle">-3</text>
+<rect x="285" y="373" width="192" height="50" rx="9" fill="#ffbe82" fill-opacity=".10" stroke="#ffbe82" stroke-width="1.2"/>
+<text x="381" y="404" font-size="18" font-weight="700" fill="#ffbe82" text-anchor="middle">13,297,897</text>
+<rect x="488" y="373" width="192" height="50" rx="9" fill="#66eee0" fill-opacity=".10" stroke="#66eee0" stroke-width="1.2"/>
+<text x="584" y="404" font-size="18" font-weight="700" fill="#66eee0" text-anchor="middle">158,718,697</text>
+<rect x="691" y="373" width="192" height="50" rx="9" fill="#c7b1ff" fill-opacity=".10" stroke="#c7b1ff" stroke-width="1.2"/>
+<text x="787" y="404" font-size="18" font-weight="700" fill="#c7b1ff" text-anchor="middle">3,294,270,697</text>
+<text x="460" y="465" font-size="17" font-weight="400" fill="#c4d1e3" text-anchor="middle">Each column multiplies the first starting point. Each row uses a different offset r.</text>
+</g></svg>

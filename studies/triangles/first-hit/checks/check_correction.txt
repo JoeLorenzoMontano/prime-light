@@ -1,0 +1,7 @@
+1764 unit-step/start tests modulo 7. All 64 sign and position cases checked.
+Only possible extra equality has b=0, d=21a. This does not prove attainability.
+Every possible exception has scale at least 259309.
+74 actual fourteen-prime examples split into two ten-prime starts sharing six primes.
+78732 finite orbit tests for run endings and disjointness.
+63380 field residue pairs for the variance argument.
+21 grid totals match exact unit-step enumeration at 5, 7 and 13.

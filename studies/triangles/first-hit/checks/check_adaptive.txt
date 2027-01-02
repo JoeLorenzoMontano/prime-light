@@ -1,0 +1,8 @@
+N 360 discard bound 1.0338205196251644e-05
+N 520 discard bound 1.433632439187351e-05
+Upper maximum absolute error bound 0.00017720632914807843
+Through mean one 1.4400001718281848e-05
+Beyond mean 11.0 absolute error bound 0.00019112722837287777
+Lower maximum absolute error bound 4.2020694334693434e-05
+Through mean one 1.7182822247356519e-12
+Beyond mean 9.0 absolute error bound 0.00012340980408667956

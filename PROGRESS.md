@@ -12,7 +12,11 @@ The [finite check and first-hit study](studies/triangles/first-hit/README.md) se
 
 The [corrected screen](studies/triangles/bridge/fives/FILTER.md) lowered 1,235 earlier radii. In a separate four-band test of 3,008 scales, 1,505 had a ten-prime hit at the size-adjusted median cutoffs. Only 536 did so at the leading asymptotic cutoffs. A [second test](studies/triangles/first-hit/validation/README.md) with predictions committed in advance found 1,136 of 2,304 successes at the adjusted cutoffs, against 1,152 expected. At twice that distance 307 boxes still had no hit. The finite forecast predicted about 285 empty boxes and the limiting curve would give 144.
 
-The same approach underestimated the chance of finding two primes in very small boxes. Counting the exact grid points allowed by parity and divisibility by three cut mean absolute error by 67.9% on [4,096 further scales](studies/triangles/first-hit/validation/README.md#small-grids). The two-prime forecast still tends to be low. The next mathematical question is how simultaneous successes at distinct starting points affect the probability that a box remains empty. The [weaker test allowing up to 23 prime factors](studies/triangles/first-hit/notes/void.md) has a draft argument for this probability.
+The same approach underestimated the chance of finding two primes in very small boxes. Counting the exact grid points allowed by parity and divisibility by three cut mean absolute error by 67.9% on [4,096 further scales](studies/triangles/first-hit/validation/README.md#small-grids). The two-prime forecast still tends to be low.
+
+A [new draft with a worked example](studies/triangles/first-hit/README.md#why-counting-successes-can-mislead) studies how shared primes affect those counts. Through scale 250,000, ten-prime successes at a start and at five times that start combine to give fourteen distinct primes. All 74 saved fourteen-prime examples passed the reverse check. This argument has no Lean certificate.
+
+The [empty-box calculation](studies/triangles/first-hit/notes/correction.md) separates overlaps from grid effects for readings that avoid small divisors. A [separate estimate](studies/triangles/first-hit/notes/adaptive.md) allows up to 23 factors per reading with a different cutoff. The open problem is to estimate simultaneous primality for starts that share no positions.
 
 ## Review · When does a step force a composite or a repeated prime?
 
